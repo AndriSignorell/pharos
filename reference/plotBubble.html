@@ -15,7 +15,7 @@ and the size of each bubble increases with area."><meta property="og:image" cont
 
     <a class="navbar-brand me-2" href="../index.html">pharos</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.10</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.11</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -68,6 +68,8 @@ and the size of each bubble increases with <code>area</code>.</p>
 <span>  ylab <span class="op">=</span> <span class="st">""</span>,</span>
 <span>  xlim <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  ylim <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  xax <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  yax <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  add <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  col <span class="op">=</span> <span class="cn">NA</span>,</span>
 <span>  border <span class="op">=</span> <span class="cn">NULL</span>,</span>
@@ -123,7 +125,17 @@ and the size of each bubble increases with <code>area</code>.</p>
 
 
 <dt id="arg-xlim-ylim">xlim, ylim<a class="anchor" aria-label="anchor" href="#arg-xlim-ylim"></a></dt>
-<dd><p>axis limits.</p></dd>
+<dd><p>axis limits. If <code>NULL</code> (default), they are computed
+from the data and the bubble radii.</p></dd>
+
+
+<dt id="arg-xax-yax">xax, yax<a class="anchor" aria-label="anchor" href="#arg-xax-yax"></a></dt>
+<dd><p>control the x- and the y-axis. <code>NULL</code> (default) draws
+the axis with default settings, <code>FALSE</code> suppresses it. A string is
+taken as the format of the tick labels, <code>yax = "%"</code> is short for
+<code>yax = list(fmt = "%")</code>. A named list may mix arguments for <code><a href="fm.html">fm()</a></code>
+(<code>fmt</code>, <code>digits</code>, <code>bigMark</code>, ...) and for <code><a href="https://rdrr.io/r/graphics/axis.html" class="external-link">graphics::axis()</a></code>
+(<code>las</code>, <code>col</code>, <code>cex</code>, ...), e.g. <code>xax = list(bigMark = "'", las = 1)</code>.</p></dd>
 
 
 <dt id="arg-add">add<a class="anchor" aria-label="anchor" href="#arg-add"></a></dt>
@@ -193,6 +205,8 @@ bubble gets a radius of <code>0.35 * cex</code> inches, the others
 size differences, so that small bubbles remain visible. Radii are
 converted to user coordinates separately for both axes, so the bubbles
 are drawn as circles regardless of the aspect ratio.</p>
+<p>If <code>xlim</code> or <code>ylim</code> is not given, the limits are derived from the data
+plus the bubble radii, so that bubbles at the edges are not clipped.</p>
 <p>Bubbles are drawn in order of decreasing area, so small bubbles are not
 hidden behind large ones.</p>
 <p>Graphical elements such as grids are controlled via the unified plot

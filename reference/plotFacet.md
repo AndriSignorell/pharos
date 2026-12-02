@@ -18,6 +18,8 @@ plotFacet(
   ylab = "",
   xlim = NULL,
   ylim = NULL,
+  xax = NULL,
+  yax = NULL,
   horiz = 1,
   vert = NULL,
   col = NULL,
@@ -67,6 +69,16 @@ plotFacet(
   *list* of length 2 vectors, one per sample, does the same with limits
   you choose; a list of length 1 is recycled. See the section on free
   scales.
+
+- xax, yax:
+
+  control the x- and the y-axis. `NULL` (default) draws the axis with
+  default settings, `FALSE` suppresses it. A string is taken as the
+  format of the tick labels, `yax = "%"` is short for
+  `yax = list(fmt = "%")`. A named list may mix arguments for
+  [`fm()`](fm.md) (`fmt`, `digits`, `bigMark`, ...) and for
+  [`graphics::axis()`](https://rdrr.io/r/graphics/axis.html) (`las`,
+  `col`, `cex`, ...), e.g. `xax = list(bigMark = "'", las = 1)`.
 
 - horiz:
 
@@ -124,10 +136,13 @@ plotFacet(
   `c(bottom, left, top, right)`, default `c(2.5, 2.5, 0.5, 0.5)` (the
   bottom and left margins hold the axis annotation of the outer panels);
   `oma`, the outer margins in lines, holding `xlab`, `ylab` and `main`,
-  default `c(3, 3, 4, 1.2)`; and `cex`, the character expansion used
-  inside the panels (axis annotation, strip labels, panel content) and
-  as unit for the panel margin lines, default 0.66, matching R's own
-  reduction in multi-figure layouts (set deterministically after each
+  default `c(3, 3, 4, 1.2)` with a title and `c(3, 3, 1.2, 1.2)` without
+  one (`main` `""`, `NA`, `FALSE` or `NULL`), so that no empty title
+  space is left, consistent with the other plot functions; and `cex`,
+  the character expansion used inside the panels (axis annotation, strip
+  labels, panel content) and as unit for the panel margin lines, default
+  0.66, matching R's own reduction in multi-figure layouts (set
+  deterministically after each
   [`plot.new()`](https://rdrr.io/r/graphics/frame.html), see Details).
   `pch` defaults to 16 and is passed to `FUN`.
 

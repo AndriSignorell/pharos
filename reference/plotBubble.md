@@ -18,6 +18,8 @@ plotBubble(
   ylab = "",
   xlim = NULL,
   ylim = NULL,
+  xax = NULL,
+  yax = NULL,
   add = FALSE,
   col = NA,
   border = NULL,
@@ -73,7 +75,18 @@ plotBubble(
 
 - xlim, ylim:
 
-  axis limits.
+  axis limits. If `NULL` (default), they are computed from the data and
+  the bubble radii.
+
+- xax, yax:
+
+  control the x- and the y-axis. `NULL` (default) draws the axis with
+  default settings, `FALSE` suppresses it. A string is taken as the
+  format of the tick labels, `yax = "%"` is short for
+  `yax = list(fmt = "%")`. A named list may mix arguments for
+  [`fm()`](fm.md) (`fmt`, `digits`, `bigMark`, ...) and for
+  [`graphics::axis()`](https://rdrr.io/r/graphics/axis.html) (`las`,
+  `col`, `cex`, ...), e.g. `xax = list(bigMark = "'", las = 1)`.
 
 - add:
 
@@ -143,6 +156,9 @@ for strictly area-proportional circles) dampens the size differences, so
 that small bubbles remain visible. Radii are converted to user
 coordinates separately for both axes, so the bubbles are drawn as
 circles regardless of the aspect ratio.
+
+If `xlim` or `ylim` is not given, the limits are derived from the data
+plus the bubble radii, so that bubbles at the edges are not clipped.
 
 Bubbles are drawn in order of decreasing area, so small bubbles are not
 hidden behind large ones.

@@ -222,6 +222,7 @@ Formatting of values and confidence intervals, units, and table helpers.
   tapply-Like Lists
 - [`Prefix`](Prefix.md) : Metric Prefixes
 - [`exportPlot()`](exportPlot.md) : Export a Plot to Graphics Files
+- [`outDir()`](outDir.md) : Construct a Path in the Output Directory
 
 ## Strings
 

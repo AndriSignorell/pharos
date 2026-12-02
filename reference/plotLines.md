@@ -60,8 +60,14 @@ plotLines(
 
 - xax, yax:
 
-  axis specification passed to
-  [`graphics::axis()`](https://rdrr.io/r/graphics/axis.html).
+  control the x- and the y-axis. `NULL` (default) draws the axis with
+  default settings, `FALSE` suppresses it. A string is taken as the
+  format of the tick labels, `yax = "%"` is short for
+  `yax = list(fmt = "%")`. A named list may mix arguments for
+  [`fm()`](fm.md) (`fmt`, `digits`, `bigMark`, ...) and for
+  [`graphics::axis()`](https://rdrr.io/r/graphics/axis.html) (`las`,
+  `col`, `cex`, ...), e.g. `yax = list(fmt = "%", digits = 0)`. See
+  Details for a date axis and for row names.
 
 - lty:
 
@@ -122,7 +128,14 @@ Invisibly returns a list containing:
 
 If `y` is missing, `x` is interpreted as a matrix and each column is
 drawn as a separate line. Row names are used for the x-axis labels if
-available. The legend labels default to the column names of the data.
+available; they are category names, so the format arguments in `xax` do
+not apply to them, its [`axis()`](https://rdrr.io/r/graphics/axis.html)
+arguments do. The legend labels default to the column names of the data.
+
+If `x` is a `Date` or `POSIXct` vector, the x-axis ticks fall on
+calendar boundaries (years, months, days, ...) and the date patterns of
+[`fm()`](fm.md) can be used to label them, e.g. `xax = "yyyy"` or
+`xax = list(fmt = "MMM yy")`.
 
 ## See also
 
@@ -152,5 +165,12 @@ plotLines(m, points = TRUE)
 
 # custom legend
 plotLines(m, legend = list(cex = 0.8))
+
+
+# formatted axes: shares in percent over a date axis
+d <- seq(as.Date("2011-01-01"), by = "year", length.out = 9)
+s <- prop.table(matrix(runif(27, 1, 5), ncol = 3,
+                       dimnames = list(NULL, c("A", "B", "C"))), 1)
+plotLines(d, s, yax = list(fmt = "%", digits = 0), xax = "yyyy")
 
 ```

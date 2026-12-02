@@ -17,7 +17,7 @@ y coordinates. Multiple series are displayed as stacked areas."><meta property="
 
     <a class="navbar-brand me-2" href="../index.html">pharos</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.10</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.11</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -67,8 +67,11 @@ The function accepts either a matrix of values or separate <code>x</code> and
 <span>  ylab <span class="op">=</span> <span class="st">""</span>,</span>
 <span>  xlim <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  ylim <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  xax <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  yax <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  prop <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  col <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  border <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  grid <span class="op">=</span> <span class="va">.useTheme</span>,</span>
 <span>  legend <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  stamp <span class="op">=</span> <span class="va">.useTheme</span>,</span>
@@ -111,6 +114,16 @@ x positions and columns to individual areas.</p></dd>
 <dd><p>limits for the y-axis.</p></dd>
 
 
+<dt id="arg-xax-yax">xax, yax<a class="anchor" aria-label="anchor" href="#arg-xax-yax"></a></dt>
+<dd><p>control the x- and the y-axis. <code>NULL</code> (default) draws
+the axis with default settings, <code>FALSE</code> suppresses it. A string is
+taken as the format of the tick labels, <code>yax = "%"</code> is short for
+<code>yax = list(fmt = "%")</code>. A named list may mix arguments for <code><a href="fm.html">fm()</a></code>
+(<code>fmt</code>, <code>digits</code>, <code>bigMark</code>, ...) and for <code><a href="https://rdrr.io/r/graphics/axis.html" class="external-link">graphics::axis()</a></code>
+(<code>las</code>, <code>col</code>, <code>cex</code>, ...), e.g. <code>yax = list(fmt = "%", digits = 0)</code>.
+See Details for a date axis and for row names.</p></dd>
+
+
 <dt id="arg-prop">prop<a class="anchor" aria-label="anchor" href="#arg-prop"></a></dt>
 <dd><p>logical indicating whether rows should be converted to
 proportions so that stacked areas sum to one.</p></dd>
@@ -118,6 +131,15 @@ proportions so that stacked areas sum to one.</p></dd>
 
 <dt id="arg-col">col<a class="anchor" aria-label="anchor" href="#arg-col"></a></dt>
 <dd><p>fill colours used for the areas.</p></dd>
+
+
+<dt id="arg-border">border<a class="anchor" aria-label="anchor" href="#arg-border"></a></dt>
+<dd><p>controls the line along the upper edge of each area.
+<code>TRUE</code> (default) draws a thin line in a darker shade of the area's
+fill, which keeps neighbouring bands of similar colour apart.
+<code>FALSE</code>, <code>NULL</code> or <code>NA</code> draw none. A named list is passed to
+<code><a href="https://rdrr.io/r/graphics/lines.html" class="external-link">graphics::lines()</a></code> (<code>col</code>, <code>lwd</code>, <code>lty</code>); <code>col</code> may be a vector,
+recycled over the areas, e.g. <code>list(col = "white", lwd = 1.5)</code>.</p></dd>
 
 
 <dt id="arg-grid">grid<a class="anchor" aria-label="anchor" href="#arg-grid"></a></dt>
@@ -158,7 +180,12 @@ is drawn as a separate stacked area.</p>
 on top of each other.</p>
 <p>If <code>prop = TRUE</code>, each row is converted to proportions before plotting,
 so the stacked areas sum to one.</p>
-<p>Row names are used as x-axis labels when available and <code>y</code> is omitted.</p>
+<p>Row names are used as x-axis labels when available and <code>y</code> is omitted.
+They are category names, so the format arguments in <code>xax</code> do not apply
+to them, its <code><a href="https://rdrr.io/r/graphics/axis.html" class="external-link">axis()</a></code> arguments do.</p>
+<p>If <code>x</code> is a <code>Date</code> or <code>POSIXct</code> vector, the x-axis ticks fall on
+calendar boundaries (years, months, days, ...) and the date patterns of
+<code><a href="fm.html">fm()</a></code> can be used to label them, e.g. <code>xax = "yyyy"</code>.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
@@ -182,18 +209,23 @@ so the stacked areas sum to one.</p>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu">plotArea</span><span class="op">(</span><span class="va">VADeaths</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="plotArea-1.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="fu">plotArea</span><span class="op">(</span></span></span>
-<span class="r-in"><span>  <span class="va">WorldPhones</span>,</span></span>
-<span class="r-in"><span>  col <span class="op">=</span> <span class="fu"><a href="pal.html">pal</a></span><span class="op">(</span><span class="st">"helsana"</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="co"># white separators instead of the darker edges</span></span></span>
+<span class="r-in"><span><span class="fu">plotArea</span><span class="op">(</span><span class="va">VADeaths</span>, border <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>col <span class="op">=</span> <span class="st">"white"</span>, lwd <span class="op">=</span> <span class="fl">1.5</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="plotArea-2.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu">plotArea</span><span class="op">(</span></span></span>
 <span class="r-in"><span>  <span class="va">WorldPhones</span>,</span></span>
-<span class="r-in"><span>  prop <span class="op">=</span> <span class="cn">TRUE</span>,</span></span>
-<span class="r-in"><span>  col <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/grDevices/palettes.html" class="external-link">rainbow</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">ncol</a></span><span class="op">(</span><span class="va">WorldPhones</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span>  col <span class="op">=</span> <span class="fu"><a href="pal.html">pal</a></span><span class="op">(</span><span class="st">"helsana"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="plotArea-3.png" alt="" width="700" height="433"></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="fu">plotArea</span><span class="op">(</span></span></span>
+<span class="r-in"><span>  <span class="va">WorldPhones</span>,</span></span>
+<span class="r-in"><span>  prop <span class="op">=</span> <span class="cn">TRUE</span>,</span></span>
+<span class="r-in"><span>  col <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/grDevices/palettes.html" class="external-link">rainbow</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">ncol</a></span><span class="op">(</span><span class="va">WorldPhones</span><span class="op">)</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>  yax <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>fmt <span class="op">=</span> <span class="st">"%"</span>, digits <span class="op">=</span> <span class="fl">0</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="op">)</span></span></span>
+<span class="r-plt img"><img src="plotArea-4.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fl">1</span><span class="op">:</span><span class="fl">20</span></span></span>
 <span class="r-in"><span><span class="va">y</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">cbind</a></span><span class="op">(</span></span></span>
@@ -203,7 +235,7 @@ so the stacked areas sum to one.</p>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu">plotArea</span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="plotArea-4.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="plotArea-5.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>

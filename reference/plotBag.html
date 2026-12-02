@@ -19,7 +19,7 @@ inflated by factor, not drawn) are flagged as outliers."><meta property="og:imag
 
     <a class="navbar-brand me-2" href="../index.html">pharos</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.10</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.11</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -84,6 +84,8 @@ inflated by <code>factor</code>, not drawn) are flagged as outliers.</p>
 <span>  ylab <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  xlim <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  ylim <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  xax <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  yax <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  factor <span class="op">=</span> <span class="fl">3</span>,</span>
 <span>  eps <span class="op">=</span> <span class="fl">0.00000001</span>,</span>
 <span>  dither <span class="op">=</span> <span class="cn">FALSE</span>,</span>
@@ -154,6 +156,15 @@ of the formula, resp. the column names of <code>x</code> (empty if it has none).
 <dd><p>numeric vectors of length 2 specifying axis limits.
 <code>NULL</code> (default) uses the range of the data, extended to the fence if
 it is drawn.</p></dd>
+
+
+<dt id="arg-xax-yax">xax, yax<a class="anchor" aria-label="anchor" href="#arg-xax-yax"></a></dt>
+<dd><p>control the x- and the y-axis. <code>NULL</code> (default) draws
+the axis with default settings, <code>FALSE</code> suppresses it. A string is
+taken as the format of the tick labels, <code>yax = "%"</code> is short for
+<code>yax = list(fmt = "%")</code>. A named list may mix arguments for <code><a href="fm.html">fm()</a></code>
+(<code>fmt</code>, <code>digits</code>, <code>bigMark</code>, ...) and for <code><a href="https://rdrr.io/r/graphics/axis.html" class="external-link">graphics::axis()</a></code>
+(<code>las</code>, <code>col</code>, <code>cex</code>, ...), e.g. <code>xax = list(bigMark = "'", las = 1)</code>.</p></dd>
 
 
 <dt id="arg-factor">factor<a class="anchor" aria-label="anchor" href="#arg-factor"></a></dt>

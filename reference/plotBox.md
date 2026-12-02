@@ -19,6 +19,7 @@ plotBox(
   xlab = "",
   ylab = "",
   ylim = NULL,
+  yax = NULL,
   col = NULL,
   grid = TRUE,
   means = TRUE,
@@ -102,6 +103,16 @@ plotBox(
   (the x-axis if `horiz = TRUE`, as in
   [`graphics::boxplot()`](https://rdrr.io/r/graphics/boxplot.html)). If
   `NULL` (default), the range of `x` is used.
+
+- yax:
+
+  controls the numeric axis. `NULL` (default) or `TRUE` draws it with
+  default settings, `FALSE` suppresses it. A string is taken as the
+  format of the tick labels, `yax = "%"` is short for
+  `yax = list(fmt = "%")`. A named list may mix arguments for
+  [`fm()`](fm.md) (`fmt`, `digits`, `bigMark`, ...) and for
+  [`graphics::axis()`](https://rdrr.io/r/graphics/axis.html) (`las`,
+  `col`, `cex`, ...).
 
 - col:
 

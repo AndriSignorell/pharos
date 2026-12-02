@@ -13,6 +13,8 @@ plot(
   ylab = "Difference",
   xlim = NULL,
   ylim = NULL,
+  xax = NULL,
+  yax = NULL,
   pch = 16,
   col = NULL,
   grid = TRUE,
@@ -51,6 +53,16 @@ plot(
 - ylim:
 
   Y-axis limits.
+
+- xax, yax:
+
+  control the x- and the y-axis. `NULL` (default) draws the axis with
+  default settings, `FALSE` suppresses it. A string is taken as the
+  format of the tick labels, `yax = "%"` is short for
+  `yax = list(fmt = "%")`. A named list may mix arguments for
+  [`fm()`](fm.md) (`fmt`, `digits`, `bigMark`, ...) and for
+  [`graphics::axis()`](https://rdrr.io/r/graphics/axis.html) (`las`,
+  `col`, `cex`, ...), e.g. `xax = list(bigMark = "'", las = 1)`.
 
 - pch:
 

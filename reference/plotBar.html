@@ -17,7 +17,7 @@ and connecting lines for stacked barplots."><meta property="og:image" content="/
 
     <a class="navbar-brand me-2" href="../index.html">pharos</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.10</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.11</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -100,21 +100,12 @@ behaviour.</p></dd>
 
 
 <dt id="arg-yax">yax<a class="anchor" aria-label="anchor" href="#arg-yax"></a></dt>
-<dd><p>controls drawing of the numeric axis.</p>
-<p>Supported values are</p><dl><dt><code>TRUE</code></dt>
-<dd><p>draw axis using package defaults</p></dd>
-
-<dt><code>FALSE</code></dt>
-<dd><p>suppress axis</p></dd>
-
-<dt><code>NULL</code></dt>
-<dd><p>do not draw a numeric axis at all</p></dd>
-
-<dt><code>list(...)</code></dt>
-<dd><p>custom axis parameters passed to the axis drawing routine</p></dd>
-
-
-</dl></dd>
+<dd><p>controls the numeric axis. <code>NULL</code> (default) or <code>TRUE</code> draws
+it with default settings, <code>FALSE</code> suppresses it. A string is taken as
+the format of the tick labels, <code>yax = "%"</code> is short for
+<code>yax = list(fmt = "%")</code>. A named list may mix arguments for <code><a href="fm.html">fm()</a></code>
+(<code>fmt</code>, <code>digits</code>, <code>bigMark</code>, ...) and for <code><a href="https://rdrr.io/r/graphics/axis.html" class="external-link">graphics::axis()</a></code>
+(<code>las</code>, <code>col</code>, <code>cex</code>, ...).</p></dd>
 
 
 <dt id="arg-beside">beside<a class="anchor" aria-label="anchor" href="#arg-beside"></a></dt>
@@ -303,7 +294,7 @@ explicit argument  &gt;  function-specific default  &gt;  active theme (getTheme
 <span class="r-in"><span>        horiz<span class="op">=</span><span class="cn">TRUE</span>, </span></span>
 <span class="r-in"><span>        text<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>border<span class="op">=</span><span class="cn">FALSE</span>, cex<span class="op">=</span><span class="fl">0.8</span>, col<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"blue"</span>, <span class="st">"green"</span>,<span class="st">"orange"</span><span class="op">)</span><span class="op">)</span>, </span></span>
 <span class="r-in"><span>        mar<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>right<span class="op">=</span><span class="fl">5</span><span class="op">)</span>, </span></span>
-<span class="r-in"><span>        yax <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>fmt<span class="op">=</span><span class="st">"%"</span>, d<span class="op">=</span><span class="fl">0</span>, big<span class="op">=</span><span class="st">","</span>, </span></span>
+<span class="r-in"><span>        yax <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>fmt<span class="op">=</span><span class="st">"%"</span>, digits<span class="op">=</span><span class="fl">0</span>, bigMark<span class="op">=</span><span class="st">","</span>,</span></span>
 <span class="r-in"><span>                   col<span class="op">=</span><span class="st">"red"</span>, col.axis<span class="op">=</span><span class="st">"blue"</span>, lwd<span class="op">=</span><span class="fl">2</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="plotBar-11.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>

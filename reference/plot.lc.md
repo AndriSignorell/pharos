@@ -19,6 +19,8 @@ plot(
   ylab = NULL,
   xlim = NULL,
   ylim = NULL,
+  xax = NULL,
+  yax = NULL,
   general = FALSE,
   col = NULL,
   line = TRUE,
@@ -66,6 +68,16 @@ plot(x, col = NULL, general = FALSE, ylim = NULL, ...)
   and `plot.LcList()`. Default `NULL`, which resolves to `c(0, 1)` for
   `xlim` and, for `ylim`, to `c(0, 1)` for the standard and
   `c(0, max(L))` for the generalized curve.
+
+- xax, yax:
+
+  control the x- and the y-axis. `NULL` (default) draws the axis with
+  default settings, `FALSE` suppresses it. A string is taken as the
+  format of the tick labels, `yax = "%"` is short for
+  `yax = list(fmt = "%")`. A named list may mix arguments for
+  [`fm()`](fm.md) (`fmt`, `digits`, `bigMark`, ...) and for
+  [`graphics::axis()`](https://rdrr.io/r/graphics/axis.html) (`las`,
+  `col`, `cex`, ...), e.g. `xax = list(bigMark = "'", las = 1)`.
 
 - general:
 

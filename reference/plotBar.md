@@ -46,25 +46,13 @@ plotBar(
 
 - yax:
 
-  controls drawing of the numeric axis.
-
-  Supported values are
-
-  `TRUE`
-
-  :   draw axis using package defaults
-
-  `FALSE`
-
-  :   suppress axis
-
-  `NULL`
-
-  :   do not draw a numeric axis at all
-
-  `list(...)`
-
-  :   custom axis parameters passed to the axis drawing routine
+  controls the numeric axis. `NULL` (default) or `TRUE` draws it with
+  default settings, `FALSE` suppresses it. A string is taken as the
+  format of the tick labels, `yax = "%"` is short for
+  `yax = list(fmt = "%")`. A named list may mix arguments for
+  [`fm()`](fm.md) (`fmt`, `digits`, `bigMark`, ...) and for
+  [`graphics::axis()`](https://rdrr.io/r/graphics/axis.html) (`las`,
+  `col`, `cex`, ...).
 
 - beside:
 
@@ -262,7 +250,7 @@ plotBar(VADeaths/1e3,  box=FALSE, bg="lightyellow", main="VADeaths",
         horiz=TRUE, 
         text=list(border=FALSE, cex=0.8, col=c("blue", "green","orange")), 
         mar=c(right=5), 
-        yax = list(fmt="%", d=0, big=",", 
+        yax = list(fmt="%", digits=0, bigMark=",",
                    col="red", col.axis="blue", lwd=2))
 
 ```

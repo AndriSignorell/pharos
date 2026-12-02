@@ -49,8 +49,8 @@ plotFreqDist(
 
 - xlim:
 
-  range of the x-axis. `NULL` (default) uses a pretty range of the
-  non-missing values in `x`.
+  range of the x-axis. `NULL` (default) uses the range of the histogram
+  breaks, extended by 5% on both sides.
 
 - heights:
 
@@ -62,8 +62,8 @@ plotFreqDist(
 - hist:
 
   controls the histogram panel. `TRUE` (default) uses package defaults;
-  `FALSE`/`NA` suppresses the panel (`xlim` then falls back to the
-  pretty range of the data); a list overrides specific arguments
+  `FALSE`/`NA` suppresses the panel (`xlim` then falls back to the range
+  of the data, extended by 5%); a list overrides specific arguments
   forwarded to
   [`graphics::hist()`](https://rdrr.io/r/graphics/hist.html). The
   element `type` selects the plot style: `"hist"` (standard histogram,

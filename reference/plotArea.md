@@ -15,8 +15,11 @@ plotArea(
   ylab = "",
   xlim = NULL,
   ylim = NULL,
+  xax = NULL,
+  yax = NULL,
   prop = FALSE,
   col = NULL,
+  border = TRUE,
   grid = .useTheme,
   legend = TRUE,
   stamp = .useTheme,
@@ -57,6 +60,17 @@ plotArea(
 
   limits for the y-axis.
 
+- xax, yax:
+
+  control the x- and the y-axis. `NULL` (default) draws the axis with
+  default settings, `FALSE` suppresses it. A string is taken as the
+  format of the tick labels, `yax = "%"` is short for
+  `yax = list(fmt = "%")`. A named list may mix arguments for
+  [`fm()`](fm.md) (`fmt`, `digits`, `bigMark`, ...) and for
+  [`graphics::axis()`](https://rdrr.io/r/graphics/axis.html) (`las`,
+  `col`, `cex`, ...), e.g. `yax = list(fmt = "%", digits = 0)`. See
+  Details for a date axis and for row names.
+
 - prop:
 
   logical indicating whether rows should be converted to proportions so
@@ -65,6 +79,16 @@ plotArea(
 - col:
 
   fill colours used for the areas.
+
+- border:
+
+  controls the line along the upper edge of each area. `TRUE` (default)
+  draws a thin line in a darker shade of the area's fill, which keeps
+  neighbouring bands of similar colour apart. `FALSE`, `NULL` or `NA`
+  draw none. A named list is passed to
+  [`graphics::lines()`](https://rdrr.io/r/graphics/lines.html) (`col`,
+  `lwd`, `lty`); `col` may be a vector, recycled over the areas, e.g.
+  `list(col = "white", lwd = 1.5)`.
 
 - grid:
 
@@ -116,6 +140,13 @@ If `prop = TRUE`, each row is converted to proportions before plotting,
 so the stacked areas sum to one.
 
 Row names are used as x-axis labels when available and `y` is omitted.
+They are category names, so the format arguments in `xax` do not apply
+to them, its [`axis()`](https://rdrr.io/r/graphics/axis.html) arguments
+do.
+
+If `x` is a `Date` or `POSIXct` vector, the x-axis ticks fall on
+calendar boundaries (years, months, days, ...) and the date patterns of
+[`fm()`](fm.md) can be used to label them, e.g. `xax = "yyyy"`.
 
 ## See also
 
@@ -133,6 +164,10 @@ Other plot.univariate: [`plotBar()`](plotBar.md),
 plotArea(VADeaths)
 
 
+# white separators instead of the darker edges
+plotArea(VADeaths, border = list(col = "white", lwd = 1.5))
+
+
 plotArea(
   WorldPhones,
   col = pal("helsana")
@@ -142,7 +177,8 @@ plotArea(
 plotArea(
   WorldPhones,
   prop = TRUE,
-  col = rainbow(ncol(WorldPhones))
+  col = rainbow(ncol(WorldPhones)),
+  yax = list(fmt = "%", digits = 0)
 )
 
 

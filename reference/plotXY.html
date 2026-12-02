@@ -15,7 +15,7 @@ locally weighted regression lines, and an optional legend."><meta property="og:i
 
     <a class="navbar-brand me-2" href="../index.html">pharos</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.10</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.11</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -67,6 +67,8 @@ locally weighted regression lines, and an optional legend.</p>
 <span>  ylab <span class="op">=</span> <span class="st">""</span>,</span>
 <span>  xlim <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  ylim <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  xax <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  yax <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  col <span class="op">=</span> <span class="va">.useTheme</span>,</span>
 <span>  bg <span class="op">=</span> <span class="va">.useTheme</span>,</span>
 <span>  pch <span class="op">=</span> <span class="va">.useTheme</span>,</span>
@@ -134,6 +136,15 @@ as given.</p></dd>
 <dt id="arg-ylim">ylim<a class="anchor" aria-label="anchor" href="#arg-ylim"></a></dt>
 <dd><p>numeric vector of length 2; y-axis limits. If <code>NULL</code>
 (default), the range of <code>y</code> is used.</p></dd>
+
+
+<dt id="arg-xax-yax">xax, yax<a class="anchor" aria-label="anchor" href="#arg-xax-yax"></a></dt>
+<dd><p>control the x- and the y-axis. <code>NULL</code> (default) draws
+the axis with default settings, <code>FALSE</code> suppresses it. A string is
+taken as the format of the tick labels, <code>yax = "%"</code> is short for
+<code>yax = list(fmt = "%")</code>. A named list may mix arguments for <code><a href="fm.html">fm()</a></code>
+(<code>fmt</code>, <code>digits</code>, <code>bigMark</code>, ...) and for <code><a href="https://rdrr.io/r/graphics/axis.html" class="external-link">graphics::axis()</a></code>
+(<code>las</code>, <code>col</code>, <code>cex</code>, ...), e.g. <code>xax = list(bigMark = "'", las = 1)</code>.</p></dd>
 
 
 <dt id="arg-col">col<a class="anchor" aria-label="anchor" href="#arg-col"></a></dt>
@@ -288,6 +299,12 @@ the same theme section) that doesn't override <code>col</code> explicitly.</p>
 <span class="r-in"><span><span class="fu">plotXY</span><span class="op">(</span><span class="va">temperature</span> <span class="op">~</span> <span class="va">delivery_min</span>, <span class="fu">bedrock</span><span class="fu">::</span><span class="va"><a href="https://andrisignorell.github.io/bedrock/reference/Pizza.html" class="external-link">Pizza</a></span>,</span></span>
 <span class="r-in"><span>       subset <span class="op">=</span> <span class="va">area</span> <span class="op">==</span> <span class="st">"Camden"</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="plotXY-4.png" alt="" width="700" height="433"></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># formatted axes</span></span></span>
+<span class="r-in"><span><span class="fu">plotXY</span><span class="op">(</span><span class="va">Income</span> <span class="op">~</span> <span class="va">Illiteracy</span>, <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span><span class="va">state.x77</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>       xax <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>fmt <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="va">x</span>, <span class="st">"%"</span><span class="op">)</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>       yax <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>bigMark <span class="op">=</span> <span class="st">"'"</span>, digits <span class="op">=</span> <span class="fl">0</span>, las <span class="op">=</span> <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-plt img"><img src="plotXY-5.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>

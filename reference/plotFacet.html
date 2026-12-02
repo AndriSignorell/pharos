@@ -21,7 +21,7 @@ height, as the strip space is reserved separately in the layout."><meta property
 
     <a class="navbar-brand me-2" href="../index.html">pharos</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.10</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.11</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -74,6 +74,8 @@ height, as the strip space is reserved separately in the layout.</p>
 <span>  ylab <span class="op">=</span> <span class="st">""</span>,</span>
 <span>  xlim <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  ylim <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  xax <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  yax <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  horiz <span class="op">=</span> <span class="fl">1</span>,</span>
 <span>  vert <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  col <span class="op">=</span> <span class="cn">NULL</span>,</span>
@@ -125,6 +127,15 @@ panel to the same scale. <code>"free"</code> gives each panel its own
 scale, taken from its own sample. A <em>list</em> of length 2 vectors,
 one per sample, does the same with limits you choose; a list of
 length 1 is recycled. See the section on free scales.</p></dd>
+
+
+<dt id="arg-xax-yax">xax, yax<a class="anchor" aria-label="anchor" href="#arg-xax-yax"></a></dt>
+<dd><p>control the x- and the y-axis. <code>NULL</code> (default) draws
+the axis with default settings, <code>FALSE</code> suppresses it. A string is
+taken as the format of the tick labels, <code>yax = "%"</code> is short for
+<code>yax = list(fmt = "%")</code>. A named list may mix arguments for <code><a href="fm.html">fm()</a></code>
+(<code>fmt</code>, <code>digits</code>, <code>bigMark</code>, ...) and for <code><a href="https://rdrr.io/r/graphics/axis.html" class="external-link">graphics::axis()</a></code>
+(<code>las</code>, <code>col</code>, <code>cex</code>, ...), e.g. <code>xax = list(bigMark = "'", las = 1)</code>.</p></dd>
 
 
 <dt id="arg-horiz">horiz<a class="anchor" aria-label="anchor" href="#arg-horiz"></a></dt>
@@ -182,7 +193,10 @@ parameters are picked up here and define the page geometry instead:
 <code>c(bottom, left, top, right)</code>, default <code>c(2.5, 2.5, 0.5, 0.5)</code> (the
 bottom and left margins hold the axis annotation of the outer
 panels); <code>oma</code>, the outer margins in lines, holding <code>xlab</code>, <code>ylab</code>
-and <code>main</code>, default <code>c(3, 3, 4, 1.2)</code>; and <code>cex</code>, the character
+and <code>main</code>, default <code>c(3, 3, 4, 1.2)</code> with a title and
+<code>c(3, 3, 1.2, 1.2)</code> without one (<code>main</code> <code>""</code>, <code>NA</code>, <code>FALSE</code> or <code>NULL</code>),
+so that no empty title space is left, consistent with the other plot
+functions; and <code>cex</code>, the character
 expansion used inside the panels (axis annotation, strip labels,
 panel content) and as unit for the panel margin lines, default 0.66,
 matching R's own reduction in multi-figure layouts (set

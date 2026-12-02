@@ -15,7 +15,7 @@ can be clustered and be displayed together."><meta property="og:image" content="
 
     <a class="navbar-brand me-2" href="../index.html">pharos</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.10</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.11</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -59,6 +59,7 @@ can be clustered and be displayed together.</p>
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">plotMiss</span><span class="op">(</span></span>
 <span>  <span class="va">x</span>,</span>
 <span>  main <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  xax <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  cluster <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  col <span class="op">=</span> <span class="st">"deeppink4"</span>,</span>
 <span>  bg <span class="op">=</span> <span class="fu"><a href="fade.html">fade</a></span><span class="op">(</span><span class="st">"navajowhite3"</span>, <span class="fl">0.3</span><span class="op">)</span>,</span>
@@ -81,6 +82,15 @@ theme sets <code>autoTitle = TRUE</code> (see <a href="theme.html">theme</a>); t
 derived from the expression passed as <code>x</code>. <code>""</code>, <code>NA</code> or <code>FALSE</code> always
 suppress it and compact the top margin; any other string is used
 as given.</p></dd>
+
+
+<dt id="arg-xax">xax<a class="anchor" aria-label="anchor" href="#arg-xax"></a></dt>
+<dd><p>controls the x-axis. <code>NULL</code> (default) or <code>TRUE</code> draws it
+with default settings, <code>FALSE</code> suppresses it. A string is taken as the
+format of the tick labels, <code>xax = "%"</code> is short for
+<code>xax = list(fmt = "%")</code>. A named list may mix arguments for <code><a href="fm.html">fm()</a></code>
+(<code>fmt</code>, <code>digits</code>, <code>bigMark</code>, ...) and for <code><a href="https://rdrr.io/r/graphics/axis.html" class="external-link">graphics::axis()</a></code>
+(<code>las</code>, <code>col</code>, <code>cex</code>, ...).</p></dd>
 
 
 <dt id="arg-cluster">cluster<a class="anchor" aria-label="anchor" href="#arg-cluster"></a></dt>

@@ -18,6 +18,7 @@ plotDensBox(
   xlab = "",
   ylab = "",
   xlim = NULL,
+  xax = NULL,
   heights = c(2, 1.4),
   col = NULL,
   grid = TRUE,
@@ -76,6 +77,16 @@ plotDensBox(
 
   numeric vector of length 2 specifying the x-axis limits. `NULL`
   (default) covers the data and the tails of the densities.
+
+- xax:
+
+  controls the x-axis. `NULL` (default) or `TRUE` draws it with default
+  settings, `FALSE` suppresses it. A string is taken as the format of
+  the tick labels, `xax = "%"` is short for `xax = list(fmt = "%")`. A
+  named list may mix arguments for [`fm()`](fm.md) (`fmt`, `digits`,
+  `bigMark`, ...) and for
+  [`graphics::axis()`](https://rdrr.io/r/graphics/axis.html) (`las`,
+  `col`, `cex`, ...).
 
 - heights:
 

@@ -9,6 +9,7 @@ missings can be clustered and be displayed together.
 plotMiss(
   x,
   main = NULL,
+  xax = NULL,
   cluster = FALSE,
   col = "deeppink4",
   bg = fade("navajowhite3", 0.3),
@@ -30,6 +31,16 @@ plotMiss(
   from the expression passed as `x`. `""`, `NA` or `FALSE` always
   suppress it and compact the top margin; any other string is used as
   given.
+
+- xax:
+
+  controls the x-axis. `NULL` (default) or `TRUE` draws it with default
+  settings, `FALSE` suppresses it. A string is taken as the format of
+  the tick labels, `xax = "%"` is short for `xax = list(fmt = "%")`. A
+  named list may mix arguments for [`fm()`](fm.md) (`fmt`, `digits`,
+  `bigMark`, ...) and for
+  [`graphics::axis()`](https://rdrr.io/r/graphics/axis.html) (`las`,
+  `col`, `cex`, ...).
 
 - cluster:
 

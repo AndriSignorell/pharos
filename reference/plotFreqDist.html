@@ -21,7 +21,7 @@ curves for both the histogram and the ECDF panel."><meta property="og:image" con
 
     <a class="navbar-brand me-2" href="../index.html">pharos</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.10</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.11</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -105,8 +105,8 @@ in <code>main</code>, so this defaults to <code>""</code>.</p></dd>
 
 
 <dt id="arg-xlim">xlim<a class="anchor" aria-label="anchor" href="#arg-xlim"></a></dt>
-<dd><p>range of the x-axis. <code>NULL</code> (default) uses a pretty
-range of the non-missing values in <code>x</code>.</p></dd>
+<dd><p>range of the x-axis. <code>NULL</code> (default) uses the range
+of the histogram breaks, extended by 5% on both sides.</p></dd>
 
 
 <dt id="arg-heights">heights<a class="anchor" aria-label="anchor" href="#arg-heights"></a></dt>
@@ -119,7 +119,7 @@ chooses automatically.</p></dd>
 <dt id="arg-hist">hist<a class="anchor" aria-label="anchor" href="#arg-hist"></a></dt>
 <dd><p>controls the histogram panel. <code>TRUE</code> (default) uses
 package defaults; <code>FALSE</code>/<code>NA</code> suppresses the panel
-(<code>xlim</code> then falls back to the pretty range of the data);
+(<code>xlim</code> then falls back to the range of the data, extended by 5%);
 a list overrides specific arguments forwarded to
 <code><a href="https://rdrr.io/r/graphics/hist.html" class="external-link">graphics::hist()</a></code>. The element <code>type</code> selects the
 plot style: <code>"hist"</code> (standard histogram, chosen automatically

@@ -45,8 +45,13 @@ plotDot(
 
 - xax:
 
-  optional specification for the horizontal axis, interpreted by the
-  internal axis renderer
+  controls the x-axis. `NULL` (default) or `TRUE` draws it with default
+  settings, `FALSE` suppresses it. A string is taken as the format of
+  the tick labels, `xax = "%"` is short for `xax = list(fmt = "%")`. A
+  named list may mix arguments for [`fm()`](fm.md) (`fmt`, `digits`,
+  `bigMark`, ...) and for
+  [`graphics::axis()`](https://rdrr.io/r/graphics/axis.html) (`las`,
+  `col`, `cex`, ...).
 
 - axes:
 
@@ -71,7 +76,9 @@ plotDot(
   specification for the estimate points. The default `.useTheme` uses
   the point settings of the active theme. A plotting symbol or a named
   list containing parameters such as `pch`, `col`, `bg`, and `cex` can
-  also be supplied
+  also be supplied, plus `by`, which decides whether vectors are
+  recycled over the groups (`"group"`, default) or over the items
+  (`"item"`); see Details
 
 - cex:
 
@@ -153,7 +160,12 @@ confidence limit, and upper confidence limit.
 Values supplied directly as arguments take precedence over the
 corresponding settings of the active theme. Vectors in `pch` (e.g.
 `pch = list(col = c("red", "blue"))`) are recycled over the groups, in
-the order in which the groups are drawn from top to bottom.
+the order in which the groups are drawn from top to bottom. With
+`by = "item"` they are recycled over the items instead, so that each
+item keeps its colour in every group, e.g. one colour per population
+within age groups. A matrix with one row per item and one column per
+group sets every point individually. The confidence lines take the
+colour of their point.
 
 ## See also
 
@@ -222,6 +234,16 @@ plotDot(
     upper = "upper"
   ),
   main = "Grouped confidence intervals"
+)
+
+
+# colours per item: every group shows the items in the same colours
+plotDot(
+  t(groupedEst),
+  pch = list(pch = 21, by = "item",
+             col = c("steelblue4", "darkorange3"),
+             bg  = c("steelblue1", "orange")),
+  main = "Colours per item"
 )
 
 

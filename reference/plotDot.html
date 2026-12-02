@@ -17,7 +17,7 @@ Several series of estimates can be arranged in labelled groups."><meta property=
 
     <a class="navbar-brand me-2" href="../index.html">pharos</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.10</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.11</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -99,8 +99,12 @@ by default, the range of all estimates and confidence limits</p></dd>
 
 
 <dt id="arg-xax">xax<a class="anchor" aria-label="anchor" href="#arg-xax"></a></dt>
-<dd><p>optional specification for the horizontal axis, interpreted by
-the internal axis renderer</p></dd>
+<dd><p>controls the x-axis. <code>NULL</code> (default) or <code>TRUE</code> draws it
+with default settings, <code>FALSE</code> suppresses it. A string is taken as the
+format of the tick labels, <code>xax = "%"</code> is short for
+<code>xax = list(fmt = "%")</code>. A named list may mix arguments for <code><a href="fm.html">fm()</a></code>
+(<code>fmt</code>, <code>digits</code>, <code>bigMark</code>, ...) and for <code><a href="https://rdrr.io/r/graphics/axis.html" class="external-link">graphics::axis()</a></code>
+(<code>las</code>, <code>col</code>, <code>cex</code>, ...).</p></dd>
 
 
 <dt id="arg-axes">axes<a class="anchor" aria-label="anchor" href="#arg-axes"></a></dt>
@@ -126,7 +130,9 @@ item rows</p></dd>
 <dd><p>specification for the estimate points. The default
 <code>.useTheme</code> uses the point settings of the active theme. A plotting
 symbol or a named list containing parameters such as <code>pch</code>,
-<code>col</code>, <code>bg</code>, and <code>cex</code> can also be supplied</p></dd>
+<code>col</code>, <code>bg</code>, and <code>cex</code> can also be supplied, plus <code>by</code>, which
+decides whether vectors are recycled over the groups (<code>"group"</code>,
+default) or over the items (<code>"item"</code>); see Details</p></dd>
 
 
 <dt id="arg-cex">cex<a class="anchor" aria-label="anchor" href="#arg-cex"></a></dt>
@@ -199,7 +205,12 @@ order, the estimate, lower confidence limit, and upper confidence limit.</p>
 <p>Values supplied directly as arguments take precedence over the
 corresponding settings of the active theme. Vectors in <code>pch</code> (e.g.
 <code>pch = list(col = c("red", "blue"))</code>) are recycled over the groups, in
-the order in which the groups are drawn from top to bottom.</p>
+the order in which the groups are drawn from top to bottom. With
+<code>by = "item"</code> they are recycled over the items instead, so that each
+item keeps its colour in every group, e.g. one colour per population
+within age groups. A matrix with one row per item and one column per
+group sets every point individually. The confidence lines take the
+colour of their point.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
@@ -276,6 +287,16 @@ the order in which the groups are drawn from top to bottom.</p>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="plotDot-4.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># colours per item: every group shows the items in the same colours</span></span></span>
+<span class="r-in"><span><span class="fu">plotDot</span><span class="op">(</span></span></span>
+<span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/base/t.html" class="external-link">t</a></span><span class="op">(</span><span class="va">groupedEst</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>  pch <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>pch <span class="op">=</span> <span class="fl">21</span>, by <span class="op">=</span> <span class="st">"item"</span>,</span></span>
+<span class="r-in"><span>             col <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"steelblue4"</span>, <span class="st">"darkorange3"</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>             bg  <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"steelblue1"</span>, <span class="st">"orange"</span><span class="op">)</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>  main <span class="op">=</span> <span class="st">"Colours per item"</span></span></span>
+<span class="r-in"><span><span class="op">)</span></span></span>
+<span class="r-plt img"><img src="plotDot-5.png" alt="" width="700" height="433"></span>
+<span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># returned positions can be used to add graphical elements</span></span></span>
 <span class="r-in"><span><span class="va">pos</span> <span class="op">&lt;-</span> <span class="fu">plotDot</span><span class="op">(</span><span class="va">est</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
@@ -284,7 +305,7 @@ the order in which the groups are drawn from top to bottom.</p>
 <span class="r-in"><span>  y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/unlist.html" class="external-link">unlist</a></span><span class="op">(</span><span class="va">pos</span><span class="op">$</span><span class="va">ypos</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>  pch <span class="op">=</span> <span class="fl">4</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="plotDot-5.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="plotDot-6.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>
