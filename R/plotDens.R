@@ -47,6 +47,7 @@
 #'   densities, the y-axis starting at 0 (`c(0, 1)` for a conditional
 #'   density).
 #'
+#' @inheritParams plotXY
 #' @param add logical; if `TRUE`, adds to an existing plot.
 #' @param bw bandwidth passed to [stats::density()] or `cdplot`.
 #' @param bounds for `type = "density"`: the support of the data as
@@ -144,6 +145,8 @@ plotDens.default <- function(
     # AXES
     xlim = NULL,
     ylim = NULL,
+    xax  = NULL,
+    yax  = NULL,
 
     # STATISTICS
     bw     = "nrd0",
@@ -254,7 +257,11 @@ plotDens.default <- function(
            main = main,
            xlab = xlab,
            ylab = ylab,
-           type = "n")
+           type = "n",
+           xaxt = "n",
+           yaxt = "n")
+      .drawAxis(1, xax)
+      .drawAxis(2, yax)
     }
     
     bedrock::callIf(graphics::grid, grid,
@@ -300,7 +307,7 @@ plotDens.default <- function(
 #'   needed since there is only one curve.
 #' @param main,xlab,ylab plot labels.
 #' @param xlim,ylim axis limits.
-#' @param add,bw,col,lwd,lty,grid,legend,stamp see [plotDens()].
+#' @param add,bw,col,lwd,lty,grid,legend,stamp,xax,yax see [plotDens()].
 #' @param bounds must be `NULL`; only accepted to give a clear error
 #'   instead of passing it on to `par()`.
 #' @param fill `FALSE` (default, no fill), `TRUE` (cdplot-style
@@ -329,6 +336,8 @@ plotDens.default <- function(
     # AXES
     xlim = NULL,
     ylim = NULL,
+    xax  = NULL,
+    yax  = NULL,
 
     # STATISTICS
     bw     = "nrd0",
@@ -424,8 +433,12 @@ plotDens.default <- function(
         main = main,
         xlab = xlab,
         ylab = ylab,
-        type = "n"
+        type = "n",
+        xaxt = "n",
+        yaxt = "n"
       )
+      .drawAxis(1, xax)
+      .drawAxis(2, yax)
     }
     
     bedrock::callIf(

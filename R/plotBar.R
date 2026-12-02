@@ -19,15 +19,12 @@
 #' @param xlab,ylab optional axis labels. Defaults follow base graphics
 #'   behaviour.
 #'
-#' @param yax controls drawing of the numeric axis.
-#'
-#'   Supported values are
-#'   \describe{
-#'     \item{`TRUE`}{draw axis using package defaults}
-#'     \item{`FALSE`}{suppress axis}
-#'     \item{`NULL`}{do not draw a numeric axis at all}
-#'     \item{`list(...)`}{custom axis parameters passed to the axis drawing routine}
-#'   }
+#' @param yax controls the numeric axis. `NULL` (default) or `TRUE` draws
+#'   it with default settings, `FALSE` suppresses it. A string is taken as
+#'   the format of the tick labels, `yax = "%"` is short for
+#'   `yax = list(fmt = "%")`. A named list may mix arguments for [fm()]
+#'   (`fmt`, `digits`, `bigMark`, ...) and for [graphics::axis()]
+#'   (`las`, `col`, `cex`, ...).
 #'
 #' @param beside logical. If `TRUE`, bars are drawn side-by-side.
 #'   If `FALSE` (default), bars are stacked.
@@ -165,7 +162,7 @@
 #'         horiz=TRUE, 
 #'         text=list(border=FALSE, cex=0.8, col=c("blue", "green","orange")), 
 #'         mar=c(right=5), 
-#'         yax = list(fmt="%", d=0, big=",", 
+#'         yax = list(fmt="%", digits=0, bigMark=",",
 #'                    col="red", col.axis="blue", lwd=2))
 #' 
 
@@ -398,130 +395,7 @@ plotBar <- function(height,
 
 
 # == internal helper functions =======================================
-# (.applyFmt, .splitAxisArgs, .drawAxis, .drawConnLines,
-#  .getBarplotAxisLabels unverändert)
-
-# == internal helper functions =======================================
-
-.applyFmt <- function(x, fmt) {
-  
-  if (is.null(fmt))
-    return(x)
-  
-  if (isTRUE(fmt))
-    return(fm(x))
-  
-  if (is.function(fmt))
-    return(fmt(x))
-  
-  do.call(fm, modifyList(list(x = x), fmt))
-}
-
-
-
-.splitAxisArgs <- function(ax) {
-  
-  if (is.null(ax))
-    return(list(fmt = NULL, axis = NULL))
-  
-  fm_names <- names(formals(fm))
-  
-  # axis + par-Achsenparameter erlauben
-  axis_names <- unique(c(
-    names(formals(graphics::axis)),
-    grep("\\.axis$", names(par()), value = TRUE),
-    "col", "lwd", "lty", "tck", "las", "cex", "font"
-  ))
-  
-  fmt  <- ax[names(ax) %in% fm_names]
-  axis <- ax[names(ax) %in% axis_names]
-  
-  axis <- axis[names(axis) != "labels"]
-  
-  # intuitive interpretation
-  # col is the color of the axis labels, col.axis the one of the axis
-  has_col      <- "col" %in% names(axis)
-  has_col_axis <- "col.axis" %in% names(axis)
-
-  if (has_col && has_col_axis){
-    tmp <- axis$col.axis
-    axis$col.axis <- axis$col
-    axis$col <- tmp
-  }
-
-  
-  if (has_col && !has_col_axis){
-    axis$col.axis <- axis$col
-    axis$col <- par("col.axis")
-  }
-  
-  if (!has_col && has_col_axis){
-    axis$col <- axis$col.axis
-    axis$col.axis <- par("col")
-  }
-  
-  if ("cex" %in% names(axis)) {
-    axis$cex.axis <- axis$cex
-    axis$cex <- NULL
-  }
-  
-  if ("font" %in% names(axis)) {
-    axis$font.axis <- axis$font
-    axis$font <- NULL
-  }  
-  
-  list(fmt = fmt, axis = axis)
-}
-
-
-
-# Tick labels for the numeric axis: 'values' formatted with the fm()
-# arguments found in the axis spec 'ax', or as they are if there are none.
-.axisLabels <- function(ax, values) {
-  
-  fmt <- .splitAxisArgs(ax)$fmt
-  
-  if (length(fmt)) {
-    do.call(fm, modifyList(list(x=values), fmt))
-  } else {
-    values
-  }
-}
-
-
-
-# 'at' are the tick positions in user coordinates. 'labels' need only be
-# given where they are not the formatted positions themselves, as on the
-# shifted and mirrored halves of plotPyramid().
-.drawAxis <- function(side, ax, at = axTicks(side),
-                      labels = .axisLabels(ax, at)) {
-  
-  sp <- .splitAxisArgs(ax)
-  
-  # An empty label still counts as drawn in axis() and so crowds out its
-  # neighbours: ticks whose label is left out get the tick mark only.
-  skip <- !nzchar(as.character(labels))
-  
-  if (any(skip)) {
-    do.call(
-      graphics::axis,
-      c(list(side=side, at=at, labels=FALSE), sp$axis)
-    )
-    do.call(
-      graphics::axis,
-      c(list(side=side, at=at[!skip], labels=labels[!skip], tick=FALSE),
-        sp$axis)
-    )
-    return(invisible())
-  }
-  
-  do.call(
-    graphics::axis,
-    c(list(side=side, at=at, labels=labels), sp$axis)
-  )
-}
-
-
+# (axis helpers .splitAxisArgs, .axisLabels, .axisAt, .drawAxis: drawAxis.R)
 
 .drawConnLines <- function(height, b, horiz = FALSE,
                           width = 1,

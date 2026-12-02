@@ -23,7 +23,13 @@
 #'
 #' @param lty line type(s).
 #' @param lwd line width(s).
-#' @param xax,yax axis specification passed to [graphics::axis()].
+#' @param xax,yax control the x- and the y-axis. `NULL` (default) draws
+#'   the axis with default settings, `FALSE` suppresses it. A string is
+#'   taken as the format of the tick labels, `yax = "%"` is short for
+#'   `yax = list(fmt = "%")`. A named list may mix arguments for [fm()]
+#'   (`fmt`, `digits`, `bigMark`, ...) and for [graphics::axis()]
+#'   (`las`, `col`, `cex`, ...), e.g. `yax = list(fmt = "%", digits = 0)`.
+#'   See Details for a date axis and for row names.
 #'
 #' @param col colours for the lines. `.useTheme` (default) resolves to
 #'   `pal(getTheme()$palette)`, the active theme's qualitative palette.
@@ -48,7 +54,14 @@
 #' @details
 #' If `y` is missing, `x` is interpreted as a matrix and each column
 #' is drawn as a separate line. Row names are used for the x-axis labels if
-#' available. The legend labels default to the column names of the data.
+#' available; they are category names, so the format arguments in `xax`
+#' do not apply to them, its `axis()` arguments do. The legend labels
+#' default to the column names of the data.
+#'
+#' If `x` is a `Date` or `POSIXct` vector, the x-axis ticks fall on
+#' calendar boundaries (years, months, days, ...) and the date patterns of
+#' [fm()] can be used to label them, e.g. `xax = "yyyy"` or
+#' `xax = list(fmt = "MMM yy")`.
 #'
 #' @return Invisibly returns a list containing:
 #' \itemize{
@@ -71,6 +84,12 @@
 #'
 #' # custom legend
 #' plotLines(m, legend = list(cex = 0.8))
+#'
+#' # formatted axes: shares in percent over a date axis
+#' d <- seq(as.Date("2011-01-01"), by = "year", length.out = 9)
+#' s <- prop.table(matrix(runif(27, 1, 5), ncol = 3,
+#'                        dimnames = list(NULL, c("A", "B", "C"))), 1)
+#' plotLines(d, s, yax = list(fmt = "%", digits = 0), xax = "yyyy")
 #'
 
 #' @family plot.univariate  
@@ -133,10 +152,10 @@ plotLines <- function(x, y,
     main <- .resolveTitle(main, default = defaultTitle)
     
     if (is.null(xlim))
-      xlim <- range(pretty(range(x.used, finite = TRUE)))
+      xlim <- range(x.used, finite = TRUE)
     
     if (is.null(ylim))
-      ylim <- range(pretty(range(z, finite = TRUE)))
+      ylim <- range(z, finite = TRUE)
     
     add.legend <- !isFALSE(legend) && !bedrock::isNA(legend)
     
@@ -162,23 +181,22 @@ plotLines <- function(x, y,
       matplot(
         x, y,
         type = "n",
-        las  = 1,
         xlim = xlim,
         ylim = ylim,
         xaxt = "n",
-        yaxt = yax,
+        yaxt = "n",
         main = main,
         xlab = xlab,
         ylab = ylab,
         ...
       )
       
-      if (!identical(xax, "n")) {
-        if (!is.null(rownames(z)) && y.missing)
-          axis(1, at = seq_len(nrow(z)), labels = rownames(z))
-        else
-          axis(1)
-      }
+      if (!is.null(rownames(z)) && y.missing)
+        .drawAxis(1, xax, at = seq_len(nrow(z)), labels = rownames(z))
+      else
+        .drawAxis(1, xax, x = x.used)
+      
+      .drawAxis(2, yax, defaults = list(las = 1))
       
       .drawGrid(grid)
     }

@@ -16,6 +16,8 @@
   ylab = NULL,
   xlim = NULL,
   ylim = NULL,
+  xax = NULL,
+  yax = NULL,
   general = FALSE,
   col = NULL,
   line = TRUE,
@@ -52,6 +54,13 @@
 resolves to \code{c(0, 1)} for \code{xlim} and, for \code{ylim}, to
 \code{c(0, 1)} for the standard and \code{c(0, max(L))} for the
 generalized curve.}
+
+\item{xax, yax}{control the x- and the y-axis. \code{NULL} (default) draws
+the axis with default settings, \code{FALSE} suppresses it. A string is
+taken as the format of the tick labels, \code{yax = "\%"} is short for
+\code{yax = list(fmt = "\%")}. A named list may mix arguments for \code{\link[=fm]{fm()}}
+(\code{fmt}, \code{digits}, \code{bigMark}, ...) and for \code{\link[graphics:axis]{graphics::axis()}}
+(\code{las}, \code{col}, \code{cex}, ...), e.g. \code{xax = list(bigMark = "'", las = 1)}.}
 
 \item{general}{logical.  If \code{TRUE}, the generalized Lorenz curve
 (scaled by the mean) is displayed instead of the standard curve.

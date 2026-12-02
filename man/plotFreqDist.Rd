@@ -33,8 +33,8 @@ as given.}
 \item{xlab}{label for the x-axis. The variable name is typically placed
 in \code{main}, so this defaults to \code{""}.}
 
-\item{xlim}{range of the x-axis. \code{NULL} (default) uses a pretty
-range of the non-missing values in \code{x}.}
+\item{xlim}{range of the x-axis. \code{NULL} (default) uses the range
+of the histogram breaks, extended by 5\% on both sides.}
 
 \item{heights}{numeric vector of relative panel heights for
 \code{\link[=layout]{layout()}}: three values for histogram/boxplot/ecdf, two
@@ -43,7 +43,7 @@ chooses automatically.}
 
 \item{hist}{controls the histogram panel. \code{TRUE} (default) uses
 package defaults; \code{FALSE}/\code{NA} suppresses the panel
-(\code{xlim} then falls back to the pretty range of the data);
+(\code{xlim} then falls back to the range of the data, extended by 5\%);
 a list overrides specific arguments forwarded to
 \code{\link[graphics:hist]{graphics::hist()}}. The element \code{type} selects the
 plot style: \code{"hist"} (standard histogram, chosen automatically

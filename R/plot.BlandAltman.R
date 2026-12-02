@@ -15,6 +15,7 @@
 #' @param xlab X-axis label.
 #' @param ylab Y-axis label.
 #'
+#' @inheritParams plotXY
 #' @param xlim X-axis limits.
 #' @param ylim Y-axis limits.
 #'
@@ -79,6 +80,8 @@ plot.BlandAltman <- function(
     
     xlim = NULL,
     ylim = NULL,
+    xax  = NULL,
+    yax  = NULL,
     
     pch = 16,
     col = NULL,
@@ -127,8 +130,13 @@ plot.BlandAltman <- function(
       ylim = ylim,
       pch = pch,
       col = col,
+      xaxt = "n",
+      yaxt = "n",
       ...
     )
+    
+    .drawAxis(1, xax)
+    .drawAxis(2, yax)
     
     if(grid)
       graphics::grid()

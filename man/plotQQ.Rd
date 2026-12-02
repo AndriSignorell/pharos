@@ -10,6 +10,8 @@ plotQQ(
   main = NULL,
   xlab = NULL,
   ylab = NULL,
+  xax = NULL,
+  yax = NULL,
   datax = FALSE,
   add = FALSE,
   cex = .useTheme,
@@ -37,6 +39,13 @@ as given.}
 \item{xlab}{the xlab for the plot}
 
 \item{ylab}{the ylab for the plot}
+
+\item{xax, yax}{control the x- and the y-axis. \code{NULL} (default) draws
+the axis with default settings, \code{FALSE} suppresses it. A string is
+taken as the format of the tick labels, \code{yax = "\%"} is short for
+\code{yax = list(fmt = "\%")}. A named list may mix arguments for \code{\link[=fm]{fm()}}
+(\code{fmt}, \code{digits}, \code{bigMark}, ...) and for \code{\link[graphics:axis]{graphics::axis()}}
+(\code{las}, \code{col}, \code{cex}, ...), e.g. \code{xax = list(bigMark = "'", las = 1)}.}
 
 \item{datax}{logical. Should data values be on the x-axis? Default is
 \code{FALSE}.}

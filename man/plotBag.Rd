@@ -26,6 +26,8 @@ plotBag(x, ...)
   ylab = NULL,
   xlim = NULL,
   ylim = NULL,
+  xax = NULL,
+  yax = NULL,
   factor = 3,
   eps = 0.00000001,
   dither = FALSE,
@@ -75,6 +77,13 @@ of the formula, resp. the column names of \code{x} (empty if it has none).}
 \item{xlim, ylim}{numeric vectors of length 2 specifying axis limits.
 \code{NULL} (default) uses the range of the data, extended to the fence if
 it is drawn.}
+
+\item{xax, yax}{control the x- and the y-axis. \code{NULL} (default) draws
+the axis with default settings, \code{FALSE} suppresses it. A string is
+taken as the format of the tick labels, \code{yax = "\%"} is short for
+\code{yax = list(fmt = "\%")}. A named list may mix arguments for \code{\link[=fm]{fm()}}
+(\code{fmt}, \code{digits}, \code{bigMark}, ...) and for \code{\link[graphics:axis]{graphics::axis()}}
+(\code{las}, \code{col}, \code{cex}, ...), e.g. \code{xax = list(bigMark = "'", las = 1)}.}
 
 \item{factor}{inflation factor for the fence (default: 3).}
 

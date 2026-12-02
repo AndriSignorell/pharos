@@ -20,8 +20,12 @@
 #' @param gap non-negative number, the vertical space between groups in
 #'   item rows
 #' @param axes logical; whether the horizontal and item axes are drawn
-#' @param xax optional specification for the horizontal axis, interpreted by
-#'   the internal axis renderer
+#' @param xax controls the x-axis. `NULL` (default) or `TRUE` draws it
+#'   with default settings, `FALSE` suppresses it. A string is taken as the
+#'   format of the tick labels, `xax = "%"` is short for
+#'   `xax = list(fmt = "%")`. A named list may mix arguments for [fm()]
+#'   (`fmt`, `digits`, `bigMark`, ...) and for [graphics::axis()]
+#'   (`las`, `col`, `cex`, ...).
 #' @param box specification controlling the plot box. The default
 #'   `.useTheme` uses the active theme. A logical value, `NA`, or
 #'   a named list of graphical parameters can also be supplied
@@ -32,7 +36,9 @@
 #' @param pch specification for the estimate points. The default
 #'   `.useTheme` uses the point settings of the active theme. A plotting
 #'   symbol or a named list containing parameters such as `pch`,
-#'   `col`, `bg`, and `cex` can also be supplied
+#'   `col`, `bg`, and `cex` can also be supplied, plus `by`, which
+#'   decides whether vectors are recycled over the groups (`"group"`,
+#'   default) or over the items (`"item"`); see Details
 #' @param cex character expansion factor for the points. `.useTheme`
 #'   (default) resolves to `getTheme()$points$cex`.
 #' @param stamp controls the corner stamp. `.useTheme` (default)
@@ -73,7 +79,12 @@
 #' Values supplied directly as arguments take precedence over the
 #' corresponding settings of the active theme. Vectors in `pch` (e.g.
 #' `pch = list(col = c("red", "blue"))`) are recycled over the groups, in
-#' the order in which the groups are drawn from top to bottom.
+#' the order in which the groups are drawn from top to bottom. With
+#' `by = "item"` they are recycled over the items instead, so that each
+#' item keeps its colour in every group, e.g. one colour per population
+#' within age groups. A matrix with one row per item and one column per
+#' group sets every point individually. The confidence lines take the
+#' colour of their point.
 #'
 #' @return invisibly, a list containing:
 #' \describe{
@@ -132,6 +143,15 @@
 #'     upper = "upper"
 #'   ),
 #'   main = "Grouped confidence intervals"
+#' )
+#'
+#' # colours per item: every group shows the items in the same colours
+#' plotDot(
+#'   t(groupedEst),
+#'   pch = list(pch = 21, by = "item",
+#'              col = c("steelblue4", "darkorange3"),
+#'              bg  = c("steelblue1", "orange")),
+#'   main = "Colours per item"
 #' )
 #'
 #' # returned positions can be used to add graphical elements
@@ -560,23 +580,41 @@ plotDot.CI <- function(x, ...) {
   if (!is.list(ypos))
     stop("ypos must be list of y-vectors")
 
+  nx <- dim(x)[1]
   ng <- dim(x)[3]
 
   # ensure pch is a list
   if (!is.list(pch))
     pch <- list(pch = pch)
 
-  # pch, col, bg and cex are recycled over the groups, one value per group;
-  # any further element (e.g. lwd) goes to points() unchanged. Passing the
-  # list itself to points() would recycle a color vector over the items.
-  perGroup <- function(v, default) rep_len(v %||% default, ng)
+  by <- match.arg(pch$by %||% "group", c("group", "item"))
 
-  sym  <- perGroup(pch$pch, 16)
-  col  <- perGroup(pch$col, par("fg"))
-  bg   <- perGroup(pch$bg,  NA)
-  size <- perGroup(pch$cex, 1)
+  # pch, col, bg and cex end up as one value per point, an items x groups
+  # matrix: a matrix of that shape is taken as it is, a vector is recycled
+  # over the groups (default) or over the items. Any further element (e.g.
+  # lwd) goes to points() unchanged. Passing the list itself to points()
+  # would recycle a vector over the items of each group, whatever 'by' says.
+  perPoint <- function(v, default) {
+    v <- v %||% default
+    if (is.matrix(v)) {
+      if (!identical(dim(v), c(nx, ng)))
+        stop(gettextf(paste0("a matrix in 'pch' needs one row per item and ",
+                             "one column per group (%d x %d)"), nx, ng),
+             call. = FALSE)
+      return(v)
+    }
+    if (by == "group")
+      matrix(rep_len(v, ng), nx, ng, byrow = TRUE)
+    else
+      matrix(rep_len(v, nx), nx, ng)
+  }
 
-  extra <- pch[setdiff(names(pch), c("pch", "col", "bg", "cex"))]
+  sym  <- perPoint(pch$pch, 16)
+  col  <- perPoint(pch$col, par("fg"))
+  bg   <- perPoint(pch$bg,  NA)
+  size <- perPoint(pch$cex, 1)
+
+  extra <- pch[setdiff(names(pch), c("pch", "col", "bg", "cex", "by"))]
 
   for (g in seq_len(ng)) {
 
@@ -592,7 +630,7 @@ plotDot.CI <- function(x, ...) {
     if (any(ok))
       graphics::arrows(
         low[ok], y[ok], high[ok], y[ok],
-        col    = col[g],
+        col    = col[ok, g],
         lwd    = lwd,
         code   = 3,
         angle  = 90,
@@ -601,7 +639,8 @@ plotDot.CI <- function(x, ...) {
 
     do.call(graphics::points,
             c(list(x = est, y = y,
-                   pch = sym[g], col = col[g], bg = bg[g], cex = size[g]),
+                   pch = sym[, g], col = col[, g], bg = bg[, g],
+                   cex = size[, g]),
               extra))
   }
 

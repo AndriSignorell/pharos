@@ -28,6 +28,7 @@
 #'   formula method, an empty label defaults to the response.
 #' @param ylab label for the y-axis of the density panel.
 #'
+#' @inheritParams plotDot
 #' @param xlim numeric vector of length 2 specifying the x-axis limits.
 #'   `NULL` (default) covers the data and the tails of the densities.
 #'
@@ -148,6 +149,7 @@ plotDensBox.default <- function(
   ylab = "",
   
   xlim = NULL,
+  xax  = NULL,
   
   heights = c(2, 1.4),
   
@@ -298,7 +300,7 @@ plotDensBox.default <- function(
       )
     )
     
-    axis(1)
+    .drawAxis(1, xax)
     
     # xlab was accepted but never drawn
     if (nzchar(xlab))

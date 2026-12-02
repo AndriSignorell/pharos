@@ -17,6 +17,8 @@ plotBubble(x, ...)
   ylab = "",
   xlim = NULL,
   ylim = NULL,
+  xax = NULL,
+  yax = NULL,
   add = FALSE,
   col = NA,
   border = NULL,
@@ -56,7 +58,15 @@ plotBubble(x, ...)
 
 \item{main, xlab, ylab}{plot labels.}
 
-\item{xlim, ylim}{axis limits.}
+\item{xlim, ylim}{axis limits. If \code{NULL} (default), they are computed
+from the data and the bubble radii.}
+
+\item{xax, yax}{control the x- and the y-axis. \code{NULL} (default) draws
+the axis with default settings, \code{FALSE} suppresses it. A string is
+taken as the format of the tick labels, \code{yax = "\%"} is short for
+\code{yax = list(fmt = "\%")}. A named list may mix arguments for \code{\link[=fm]{fm()}}
+(\code{fmt}, \code{digits}, \code{bigMark}, ...) and for \code{\link[graphics:axis]{graphics::axis()}}
+(\code{las}, \code{col}, \code{cex}, ...), e.g. \code{xax = list(bigMark = "'", las = 1)}.}
 
 \item{add}{logical; if \code{TRUE}, adds to an existing plot.}
 
@@ -106,6 +116,9 @@ bubble gets a radius of \code{0.35 * cex} inches, the others
 size differences, so that small bubbles remain visible. Radii are
 converted to user coordinates separately for both axes, so the bubbles
 are drawn as circles regardless of the aspect ratio.
+
+If \code{xlim} or \code{ylim} is not given, the limits are derived from the data
+plus the bubble radii, so that bubbles at the edges are not clipped.
 
 Bubbles are drawn in order of decreasing area, so small bubbles are not
 hidden behind large ones.

@@ -199,6 +199,7 @@ reference:
   # constants -- Shared package constants
   - constants
   - exportPlot
+  - outDir
 
 - title: Strings
   desc: >

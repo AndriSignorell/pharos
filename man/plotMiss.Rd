@@ -7,6 +7,7 @@
 plotMiss(
   x,
   main = NULL,
+  xax = NULL,
   cluster = FALSE,
   col = "deeppink4",
   bg = fade("navajowhite3", 0.3),
@@ -22,6 +23,13 @@ theme sets \code{autoTitle = TRUE} (see \link{theme}); the title is then
 derived from the expression passed as \code{x}. \code{""}, \code{NA} or \code{FALSE} always
 suppress it and compact the top margin; any other string is used
 as given.}
+
+\item{xax}{controls the x-axis. \code{NULL} (default) or \code{TRUE} draws it
+with default settings, \code{FALSE} suppresses it. A string is taken as the
+format of the tick labels, \code{xax = "\%"} is short for
+\code{xax = list(fmt = "\%")}. A named list may mix arguments for \code{\link[=fm]{fm()}}
+(\code{fmt}, \code{digits}, \code{bigMark}, ...) and for \code{\link[graphics:axis]{graphics::axis()}}
+(\code{las}, \code{col}, \code{cex}, ...).}
 
 \item{cluster}{logical, defining if the missings should be clustered. Default
 is \code{FALSE}.}

@@ -23,6 +23,7 @@
 #'   from `type`.
 #' @param ylab label for the y-axis. `NULL` (default) derives a label
 #'   from `type`.
+#' @inheritParams plotXY
 #' @param ylim numeric vector of length 2; y-axis limits. `NULL`
 #'   (default) spans the curve together with the baseline.
 #'
@@ -170,6 +171,8 @@ plotLift <- function(
 
     # AXES
     ylim = NULL,
+    xax  = NULL,
+    yax  = NULL,
 
     # STRUCTURE
     type = c("cumulative", "gain", "decile"),
@@ -241,7 +244,8 @@ plotLift <- function(
                         lty = "dashed"
                       ))
 
-      axis(2)
+      # the x-axis carries the bin names from barplot()
+      .drawAxis(2, yax)
       .drawBox(box)
 
     } else {
@@ -286,8 +290,8 @@ plotLift <- function(
       # --- curve ---------------------------------------------------
       lines(xv, yv, col = col, lwd = lwd)
 
-      axis(1)
-      axis(2)
+      .drawAxis(1, xax)
+      .drawAxis(2, yax)
       .drawBox(box)
     }
 

@@ -13,10 +13,23 @@
 #' @param prop logical indicating whether rows should be converted to
 #'   proportions so that stacked areas sum to one.
 #' @param col fill colours used for the areas.
+#' @param border controls the line along the upper edge of each area.
+#'   `TRUE` (default) draws a thin line in a darker shade of the area's
+#'   fill, which keeps neighbouring bands of similar colour apart.
+#'   `FALSE`, `NULL` or `NA` draw none. A named list is passed to
+#'   [graphics::lines()] (`col`, `lwd`, `lty`); `col` may be a vector,
+#'   recycled over the areas, e.g. `list(col = "white", lwd = 1.5)`.
 #' @param xlab label for the x-axis.
 #' @param ylab label for the y-axis.
 #' @param xlim limits for the x-axis.
 #' @param ylim limits for the y-axis.
+#' @param xax,yax control the x- and the y-axis. `NULL` (default) draws
+#'   the axis with default settings, `FALSE` suppresses it. A string is
+#'   taken as the format of the tick labels, `yax = "%"` is short for
+#'   `yax = list(fmt = "%")`. A named list may mix arguments for [fm()]
+#'   (`fmt`, `digits`, `bigMark`, ...) and for [graphics::axis()]
+#'   (`las`, `col`, `cex`, ...), e.g. `yax = list(fmt = "%", digits = 0)`.
+#'   See Details for a date axis and for row names.
 #' @param legend logical or list controlling the legend. If `TRUE`, a legend
 #'   is drawn using the column names of the data. If a list is supplied, its
 #'   elements are passed to the internal legend drawing routine.
@@ -41,6 +54,12 @@
 #' so the stacked areas sum to one.
 #'
 #' Row names are used as x-axis labels when available and `y` is omitted.
+#' They are category names, so the format arguments in `xax` do not apply
+#' to them, its `axis()` arguments do.
+#'
+#' If `x` is a `Date` or `POSIXct` vector, the x-axis ticks fall on
+#' calendar boundaries (years, months, days, ...) and the date patterns of
+#' [fm()] can be used to label them, e.g. `xax = "yyyy"`.
 #'
 #' @return Invisibly returns a list containing:
 #' \itemize{
@@ -53,6 +72,9 @@
 #' @examples
 #' plotArea(VADeaths)
 #'
+#' # white separators instead of the darker edges
+#' plotArea(VADeaths, border = list(col = "white", lwd = 1.5))
+#'
 #' plotArea(
 #'   WorldPhones,
 #'   col = pal("helsana")
@@ -61,7 +83,8 @@
 #' plotArea(
 #'   WorldPhones,
 #'   prop = TRUE,
-#'   col = rainbow(ncol(WorldPhones))
+#'   col = rainbow(ncol(WorldPhones)),
+#'   yax = list(fmt = "%", digits = 0)
 #' )
 #'
 #' x <- 1:20
@@ -94,13 +117,16 @@ plotArea <- function(
     # AXES
     xlim = NULL,
     ylim = NULL,
+    xax  = NULL,
+    yax  = NULL,
 
     # STRUCTURE
     prop = FALSE,
 
     # STYLE
-    col  = NULL,
-    grid = .useTheme,
+    col    = NULL,
+    border = TRUE,
+    grid   = .useTheme,
 
     # FEATURES
     legend = TRUE,
@@ -150,7 +176,7 @@ plotArea <- function(
     )
     
     if (is.null(xlim))
-      xlim <- range(pretty(x), finite = TRUE)
+      xlim <- range(x, finite = TRUE)
     
     if (is.null(ylim))
       ylim <- if (prop)
@@ -205,21 +231,12 @@ plotArea <- function(
         ...
       )
       
-      if (!is.null(rownames(z)) && y.missing) {
-        
-        axis(
-          side = 1,
-          at = seq_len(nrow(z)),
-          labels = rownames(z)
-        )
-        
-      } else {
-        
-        axis(side = 1)
-        
-      }
+      if (!is.null(rownames(z)) && y.missing)
+        .drawAxis(1, xax, at = seq_len(nrow(z)), labels = rownames(z))
+      else
+        .drawAxis(1, xax, x = x)
       
-      axis(side = 2, las = 1)
+      .drawAxis(2, yax, defaults = list(las = 1))
       
     }
     
@@ -251,6 +268,21 @@ plotArea <- function(
         lwd = 1
       )
     )
+    
+    # upper edge of each band, on top of the grid; by default a darker
+    # shade of its fill
+    if (!isFALSE(border) && !is.null(border) && !isNA(border)) {
+      
+      bd <- modifyList(
+        list(col = darken(col, 0.25), lwd = 1, lty = 1),
+        if (is.list(border)) border else list()
+      )
+      bdCol <- rep_len(bd$col, ncol(y))
+      
+      for (i in seq_len(ncol(y)))
+        do.call(lines, c(list(x = x, y = cumulative[, i + 1]),
+                         modifyList(bd, list(col = bdCol[i]))))
+    }
     
     if (add.legend) {
       

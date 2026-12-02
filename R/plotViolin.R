@@ -38,6 +38,7 @@
 #' @param xlim,ylim axis limits. `NULL` (default) uses the range of the
 #'   densities, padded by 2%; given limits are used as they are.
 #'
+#' @inheritParams plotXY
 #' @param horiz logical; if `TRUE`, draws horizontal violins.
 #' @param at numeric positions of the groups.
 #' @param names optional group labels.
@@ -141,6 +142,8 @@ plotViolin.default <- function(
     # AXES
     xlim = NULL,
     ylim = NULL,
+    xax  = NULL,
+    yax  = NULL,
 
     # STATISTICS
     bw   = "nrd0",
@@ -335,12 +338,14 @@ plotViolin.default <- function(
     
     # --- axes ---------------------------------------------------
     
+    # the group axis carries names: only the axis() arguments of its spec
+    # apply there, not the format
     if (!horiz) {
-      axis(1, at = at, labels = names)
-      axis(2)
+      .drawAxis(1, xax, at = at, labels = names)
+      .drawAxis(2, yax)
     } else {
-      axis(2, at = at, labels = names)
-      axis(1)
+      .drawAxis(2, yax, at = at, labels = names)
+      .drawAxis(1, xax)
     }
     
   }, stamp = stamp)

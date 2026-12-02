@@ -29,8 +29,8 @@
 #'   as given.
 #' @param xlab label for the x-axis. The variable name is typically placed
 #'   in `main`, so this defaults to `""`.
-#' @param xlim range of the x-axis. `NULL` (default) uses a pretty
-#'   range of the non-missing values in `x`.
+#' @param xlim range of the x-axis. `NULL` (default) uses the range
+#'   of the histogram breaks, extended by 5% on both sides.
 #'
 #' @param heights numeric vector of relative panel heights for
 #'   [layout()]: three values for histogram/boxplot/ecdf, two
@@ -39,7 +39,7 @@
 #'
 #' @param hist controls the histogram panel. `TRUE` (default) uses
 #'   package defaults; `FALSE`/`NA` suppresses the panel
-#'   (`xlim` then falls back to the pretty range of the data);
+#'   (`xlim` then falls back to the range of the data, extended by 5%);
 #'   a list overrides specific arguments forwarded to
 #'   [graphics::hist()]. The element `type` selects the
 #'   plot style: `"hist"` (standard histogram, chosen automatically
@@ -397,13 +397,11 @@ plotFreqDist <- function(x,
                                plot = FALSE))
         x.hist$xname <- defaultTitle
         
-        # xlim: add 5% padding so outermost bars/lines don't sit flush
-        # against the axis edge
-        if (is.null(hist_args$xlim)) {
-          raw <- range(pretty(x.hist$breaks))
-          pad <- diff(raw) * 0.05
-          hist_args$xlim <- c(raw[1] - pad, raw[2] + pad)
-        }
+        # xlim: outermost breaks plus 5% padding, so the outermost bars/
+        # lines don't sit flush against the axis edge; no pretty() here,
+        # it may switch to a coarser step and add an empty class per side
+        if (is.null(hist_args$xlim))
+          hist_args$xlim <- grDevices::extendrange(x.hist$breaks, f = 0.05)
         
         xlim_plot <- hist_args$xlim
         
@@ -486,8 +484,9 @@ plotFreqDist <- function(x,
         }
         
       } else {
-        # fallback range when the histogram panel is suppressed
-        xlim_plot <- xlim %||% range(pretty(x))
+        # fallback range when the histogram panel is suppressed, same
+        # padding as with the histogram
+        xlim_plot <- xlim %||% grDevices::extendrange(x, f = 0.05)
       }
       
       

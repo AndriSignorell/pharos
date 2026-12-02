@@ -42,7 +42,13 @@ as given.}
 
 \item{xlim, ylim}{limits for the axes.}
 
-\item{xax, yax}{axis specification passed to \code{\link[graphics:axis]{graphics::axis()}}.}
+\item{xax, yax}{control the x- and the y-axis. \code{NULL} (default) draws
+the axis with default settings, \code{FALSE} suppresses it. A string is
+taken as the format of the tick labels, \code{yax = "\%"} is short for
+\code{yax = list(fmt = "\%")}. A named list may mix arguments for \code{\link[=fm]{fm()}}
+(\code{fmt}, \code{digits}, \code{bigMark}, ...) and for \code{\link[graphics:axis]{graphics::axis()}}
+(\code{las}, \code{col}, \code{cex}, ...), e.g. \code{yax = list(fmt = "\%", digits = 0)}.
+See Details for a date axis and for row names.}
 
 \item{lty}{line type(s).}
 
@@ -89,7 +95,14 @@ and an automatically positioned legend.
 \details{
 If \code{y} is missing, \code{x} is interpreted as a matrix and each column
 is drawn as a separate line. Row names are used for the x-axis labels if
-available. The legend labels default to the column names of the data.
+available; they are category names, so the format arguments in \code{xax}
+do not apply to them, its \code{axis()} arguments do. The legend labels
+default to the column names of the data.
+
+If \code{x} is a \code{Date} or \code{POSIXct} vector, the x-axis ticks fall on
+calendar boundaries (years, months, days, ...) and the date patterns of
+\code{\link[=fm]{fm()}} can be used to label them, e.g. \code{xax = "yyyy"} or
+\code{xax = list(fmt = "MMM yy")}.
 }
 \examples{
 m <- matrix(c(3,4,5,1,5,4,2,6,2), nrow = 3,
@@ -105,6 +118,12 @@ plotLines(m, points = TRUE)
 
 # custom legend
 plotLines(m, legend = list(cex = 0.8))
+
+# formatted axes: shares in percent over a date axis
+d <- seq(as.Date("2011-01-01"), by = "year", length.out = 9)
+s <- prop.table(matrix(runif(27, 1, 5), ncol = 3,
+                       dimnames = list(NULL, c("A", "B", "C"))), 1)
+plotLines(d, s, yax = list(fmt = "\%", digits = 0), xax = "yyyy")
 
 }
 \seealso{

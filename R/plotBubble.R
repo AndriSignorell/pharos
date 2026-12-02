@@ -16,6 +16,9 @@
 #' converted to user coordinates separately for both axes, so the bubbles
 #' are drawn as circles regardless of the aspect ratio.
 #'
+#' If `xlim` or `ylim` is not given, the limits are derived from the data
+#' plus the bubble radii, so that bubbles at the edges are not clipped.
+#'
 #' Bubbles are drawn in order of decreasing area, so small bubbles are not
 #' hidden behind large ones.
 #'
@@ -35,7 +38,9 @@
 #'
 #' @param grid logical, `NA`, or list controlling background grid.
 #'
-#' @param xlim,ylim axis limits.
+#' @inheritParams plotXY
+#' @param xlim,ylim axis limits. If `NULL` (default), they are computed
+#'   from the data and the bubble radii.
 #'
 #' @param main,xlab,ylab plot labels.
 #'
@@ -113,6 +118,8 @@ plotBubble.default <- function(
     # AXES
     xlim = NULL,
     ylim = NULL,
+    xax  = NULL,
+    yax  = NULL,
 
     # STRUCTURE
     add = FALSE,
@@ -167,14 +174,6 @@ plotBubble.default <- function(
   # large bubbles first, small ones on top
   d.frm <- bedrock::sortX(d.frm, by = 3, decreasing = TRUE)
 
-  # --- ranges ---------------------------------------------------
-
-  if (is.null(xlim))
-    xlim <- range(pretty(range(d.frm$x)))
-
-  if (is.null(ylim))
-    ylim <- range(pretty(range(d.frm$y)))
-
   # --- theme ----------------------------------------------------
 
   th <- .theme(
@@ -196,7 +195,21 @@ plotBubble.default <- function(
                         fg       = "grey50"
                       ))
 
+    # --- bubble scaling (screen based) --------------------------
+
+    # radius in inches, relative to the largest area (see Details);
+    # all areas zero: no visible bubbles instead of 0/0
+    amax <- max(d.frm$area)
+    r.in <- if (amax > 0) 0.35 * cex * (d.frm$area / amax)^0.4 else 0
+
     if (!add) {
+
+      # limits from the data plus bubble radii, so that the largest
+      # bubbles at the edges are not clipped; par("pin") is final here,
+      # as the margins have been set above
+      pin  <- par("pin")
+      xlim <- xlim %||% .bubbleLim(d.frm$x, r.in / pin[1], par("xaxs"))
+      ylim <- ylim %||% .bubbleLim(d.frm$y, r.in / pin[2], par("yaxs"))
 
       plot(
         NA,
@@ -205,8 +218,13 @@ plotBubble.default <- function(
         main = main,
         xlab = xlab,
         ylab = ylab,
-        type = "n"
+        type = "n",
+        xaxt = "n",
+        yaxt = "n"
       )
+
+      .drawAxis(1, xax)
+      .drawAxis(2, yax)
 
     }
 
@@ -220,13 +238,7 @@ plotBubble.default <- function(
       ]
     )
 
-    # --- bubble scaling (screen based) --------------------------
-
-    # radius in inches, relative to the largest area (see Details);
-    # all areas zero: no visible bubbles instead of 0/0
-    amax <- max(d.frm$area)
-    r.in <- if (amax > 0) 0.35 * cex * (d.frm$area / amax)^0.4 else 0
-
+    # radii in user coordinates, separately per axis
     d.frm$rx <- r.in * diff(par("usr")[1:2]) / par("pin")[1]
     d.frm$ry <- r.in * diff(par("usr")[3:4]) / par("pin")[2]
 
@@ -346,4 +358,32 @@ plotBubble.formula <- function(
     ...
   )
 
+}
+
+
+
+# Axis limits for one axis such that all bubbles v +/- a * W fit inside,
+# where a = bubble radius (in) / plot extent (in) and W is the resulting
+# usr width. W depends on itself (and on the 4% expansion of axs = "r"),
+# hence the fixed-point iteration; it is a contraction as long as
+# 2 * f * max(a) < 1, which holds for any reasonable device size.
+#' @noRd
+.bubbleLim <- function(v, a, axs = "r") {
+
+  if (diff(range(v)) == 0)
+    return(range(v))   # plot.window() widens degenerate limits itself
+
+  f <- if (axs == "i") 1 else 1.08
+
+  if (2 * f * max(a) >= 1)   # plot region too small for the bubbles
+    return(grDevices::extendrange(v, f = 0.1))
+
+  W <- f * diff(range(v))
+  repeat {
+    W.new <- f * (max(v + a * W) - min(v - a * W))
+    if (abs(W.new - W) <= 1e-9 * W) break
+    W <- W.new
+  }
+
+  c(min(v - a * W), max(v + a * W))
 }

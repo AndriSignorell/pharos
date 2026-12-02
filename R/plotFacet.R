@@ -60,6 +60,7 @@
 #'   keep working unchanged.
 #' @param main the main title, placed in the outer margin.
 #' @param xlab,ylab the axis labels, placed in the outer margins.
+#' @inheritParams plotXY
 #' @param xlim,ylim the axis limits. A numeric vector of length 2 (or
 #'   `NULL`, the default, for the range over all samples) binds every
 #'   panel to the same scale. `"free"` gives each panel its own
@@ -99,7 +100,10 @@
 #'   `c(bottom, left, top, right)`, default `c(2.5, 2.5, 0.5, 0.5)` (the
 #'   bottom and left margins hold the axis annotation of the outer
 #'   panels); `oma`, the outer margins in lines, holding `xlab`, `ylab`
-#'   and `main`, default `c(3, 3, 4, 1.2)`; and `cex`, the character
+#'   and `main`, default `c(3, 3, 4, 1.2)` with a title and
+#'   `c(3, 3, 1.2, 1.2)` without one (`main` `""`, `NA`, `FALSE` or `NULL`),
+#'   so that no empty title space is left, consistent with the other plot
+#'   functions; and `cex`, the character
 #'   expansion used inside the panels (axis annotation, strip labels,
 #'   panel content) and as unit for the panel margin lines, default 0.66,
 #'   matching R's own reduction in multi-figure layouts (set
@@ -164,6 +168,8 @@ plotFacet <- function(
     # --- AXES ---
     xlim = NULL,
     ylim = NULL,
+    xax  = NULL,
+    yax  = NULL,
     # --- STRUCTURE ---
     horiz = 1,
     vert = NULL,
@@ -210,7 +216,10 @@ plotFacet <- function(
   # 'pch' included - is handed on to FUN
   dots <- list(...)
   mar <- dots[["mar"]] %||% c(2.5, 2.5, 0.5, 0.5)
-  oma <- dots[["oma"]] %||% c(3, 3, 4, 1.2)
+  # no title, no title space - as in the other plot functions (.marTop())
+  has_main <- !(is.null(main) || isFALSE(main) || identical(main, "") ||
+                isNA(main))
+  oma <- dots[["oma"]] %||% c(3, 3, if (has_main) 4 else 1.2, 1.2)
   cex <- dots[["cex"]] %||% 0.66
   dots[c("mar", "oma", "cex")] <- NULL
   if (is.null(dots[["pch"]]))
@@ -331,8 +340,8 @@ plotFacet <- function(
 
       # axes on the outer panels only - unless the dimension is free, where
       # every panel carries its own
-      if (free_x || row_i == nr) axis(1)
-      if (free_y || col_i == 1)  axis(2, las = 1)
+      if (free_x || row_i == nr) .drawAxis(1, xax)
+      if (free_y || col_i == 1)  .drawAxis(2, yax, defaults = list(las = 1))
 
       # panel content; components beyond x and y travel under their own names
       do.call(FUN,
@@ -350,7 +359,7 @@ plotFacet <- function(
     # outer annotation with explicit full-size cex (par("cex") is 'cex' here)
     if (nzchar(xlab)) mtext(xlab, side = 1, outer = TRUE, line = 1, cex = 1)
     if (nzchar(ylab)) mtext(ylab, side = 2, outer = TRUE, line = 1, cex = 1)
-    if (nzchar(main)) mtext(main, side = 3, outer = TRUE, line = 1.5, cex = 1.2)
+    if (has_main) mtext(main, side = 3, outer = TRUE, line = 1.5, cex = 1.2)
 
     # the stamp belongs in the corner of the page, not in the corner
     # inside the outer margins, where it would sit on the axis annotation

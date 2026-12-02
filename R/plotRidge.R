@@ -51,6 +51,7 @@
 #'   margin; any other string is used as given.
 #' @param xlab,ylab axis labels. For the formula method, empty labels
 #'   default to the response and the grouping variable.
+#' @inheritParams plotDot
 #' @param xlim,ylim axis limits.
 #' @param stamp controls the corner stamp. `.useTheme` (default)
 #'   resolves to `getTheme()$stamp`. `TRUE`/`FALSE`/`NULL`, a string, or a
@@ -110,6 +111,7 @@ plotRidge.default <- function(
     # AXES
     xlim = NULL,
     ylim = NULL,
+    xax  = NULL,
 
     # STATISTICS
     bw        = "nrd0",
@@ -227,7 +229,9 @@ plotRidge.default <- function(
            xlab = xlab,
            ylab = ylab,
            type = "n",
+           xaxt = "n",
            yaxt = "n")
+      .drawAxis(1, xax)
     }
 
     # grid

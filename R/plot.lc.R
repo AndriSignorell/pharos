@@ -38,6 +38,7 @@
 #'   `plot.Lc()` only.  All default to `NULL`: no title,
 #'   `"p"`, and `"L(p)"` (`"GL(p)"` if `general =
 #'   TRUE`), respectively.
+#' @inheritParams plotXY
 #' @param xlim,ylim numeric vectors of length 2 giving axis limits, used by
 #'   `plot.Lc()` and `plot.LcList()`.  Default `NULL`, which
 #'   resolves to `c(0, 1)` for `xlim` and, for `ylim`, to
@@ -176,6 +177,8 @@ plot.Lc <- function(
   # AXES
   xlim = NULL,
   ylim = NULL,
+  xax  = NULL,
+  yax  = NULL,
 
   # STRUCTURE
   general = FALSE,
@@ -240,8 +243,13 @@ plot.Lc <- function(
       xlab = xlab,
       ylab = ylab,
       xlim = xlim,
-      ylim = ylim
+      ylim = ylim,
+      xaxt = "n",
+      yaxt = "n"
     )
+
+    .drawAxis(1, xax)
+    .drawAxis(2, yax)
 
     # --- grid ---
     .drawGrid(

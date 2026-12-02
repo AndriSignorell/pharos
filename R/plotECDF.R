@@ -44,6 +44,7 @@
 #'   probability labels (`.00` to `1.00`); `ylab` adds an
 #'   axis title above/beside those, empty by default.
 #'
+#' @inheritParams plotXY
 #' @param xlim numeric vector of length 2; x-axis limits. `NULL`
 #'   (default) uses `range(x)`.
 #'
@@ -131,6 +132,8 @@ plotECDF.default <- function(
   
   # AXES
   xlim = NULL,
+  xax  = NULL,
+  yax  = NULL,
   
   # STRUCTURE
   breaks = 1000,
@@ -194,8 +197,11 @@ plotECDF.default <- function(
            ylab = "",
            xlim = xlim %||% range(x),
            ylim = c(0, 1),
+           xaxt = "n",
            yaxt = "n",
            frame.plot = FALSE)
+      
+      .drawAxis(1, xax, x = x)
       
       # vertical grid via the generic mechanism (default x-tick spacing);
       # the horizontal reference lines below are drawn separately, with
@@ -206,8 +212,15 @@ plotECDF.default <- function(
         abline(h = c(0, 0.25, 0.5, 0.75, 1), col = "grey",
                lty = c("dashed", "dotted", "dotted", "dotted", "dashed"))
       
-      axis(2, at = seq(0, 1, 0.25),
-           labels = c(".00", ".25", ".50", ".75", "1.00"), las = 1)
+      # fixed quartile ticks; labelled as .00 ... 1.00 unless the spec
+      # brings a format (yax = "%")
+      at <- seq(0, 1, 0.25)
+      .drawAxis(2, yax, at = at,
+                labels = if (length(.splitAxisArgs(yax)$fmt))
+                  .axisLabels(yax, at)
+                else
+                  c(".00", ".25", ".50", ".75", "1.00"),
+                defaults = list(las = 1))
       
       if (nzchar(ylab)) title(ylab = ylab)
       

@@ -33,8 +33,12 @@ title is drawn.}
 \item{xlim}{numeric vector containing the limits of the horizontal axis;
 by default, the range of all estimates and confidence limits}
 
-\item{xax}{optional specification for the horizontal axis, interpreted by
-the internal axis renderer}
+\item{xax}{controls the x-axis. \code{NULL} (default) or \code{TRUE} draws it
+with default settings, \code{FALSE} suppresses it. A string is taken as the
+format of the tick labels, \code{xax = "\%"} is short for
+\code{xax = list(fmt = "\%")}. A named list may mix arguments for \code{\link[=fm]{fm()}}
+(\code{fmt}, \code{digits}, \code{bigMark}, ...) and for \code{\link[graphics:axis]{graphics::axis()}}
+(\code{las}, \code{col}, \code{cex}, ...).}
 
 \item{axes}{logical; whether the horizontal and item axes are drawn}
 
@@ -50,7 +54,9 @@ item rows}
 \item{pch}{specification for the estimate points. The default
 \code{.useTheme} uses the point settings of the active theme. A plotting
 symbol or a named list containing parameters such as \code{pch},
-\code{col}, \code{bg}, and \code{cex} can also be supplied}
+\code{col}, \code{bg}, and \code{cex} can also be supplied, plus \code{by}, which
+decides whether vectors are recycled over the groups (\code{"group"},
+default) or over the items (\code{"item"}); see Details}
 
 \item{cex}{character expansion factor for the points. \code{.useTheme}
 (default) resolves to \code{getTheme()$points$cex}.}
@@ -117,7 +123,12 @@ order, the estimate, lower confidence limit, and upper confidence limit.
 Values supplied directly as arguments take precedence over the
 corresponding settings of the active theme. Vectors in \code{pch} (e.g.
 \code{pch = list(col = c("red", "blue"))}) are recycled over the groups, in
-the order in which the groups are drawn from top to bottom.
+the order in which the groups are drawn from top to bottom. With
+\code{by = "item"} they are recycled over the items instead, so that each
+item keeps its colour in every group, e.g. one colour per population
+within age groups. A matrix with one row per item and one column per
+group sets every point individually. The confidence lines take the
+colour of their point.
 }
 \examples{
 # estimates for a single series
@@ -168,6 +179,15 @@ plotDot(
     upper = "upper"
   ),
   main = "Grouped confidence intervals"
+)
+
+# colours per item: every group shows the items in the same colours
+plotDot(
+  t(groupedEst),
+  pch = list(pch = 21, by = "item",
+             col = c("steelblue4", "darkorange3"),
+             bg  = c("steelblue1", "orange")),
+  main = "Colours per item"
 )
 
 # returned positions can be used to add graphical elements

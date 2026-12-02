@@ -26,6 +26,12 @@
 #'   (default), the range of `x` is used.
 #' @param ylim numeric vector of length 2; y-axis limits. If `NULL`
 #'   (default), the range of `y` is used.
+#' @param xax,yax control the x- and the y-axis. `NULL` (default) draws
+#'   the axis with default settings, `FALSE` suppresses it. A string is
+#'   taken as the format of the tick labels, `yax = "%"` is short for
+#'   `yax = list(fmt = "%")`. A named list may mix arguments for [fm()]
+#'   (`fmt`, `digits`, `bigMark`, ...) and for [graphics::axis()]
+#'   (`las`, `col`, `cex`, ...), e.g. `xax = list(bigMark = "'", las = 1)`.
 #'
 #' @param col color of the points. `.useTheme` (default) resolves to
 #'   `getTheme()$points$col`.
@@ -135,6 +141,11 @@
 #' plotXY(temperature ~ delivery_min, bedrock::Pizza,
 #'        subset = area == "Camden")
 #'
+#' # formatted axes
+#' plotXY(Income ~ Illiteracy, data.frame(state.x77),
+#'        xax = list(fmt = function(x) paste0(x, "%")),
+#'        yax = list(bigMark = "'", digits = 0, las = 1))
+#'
 
 
 #' @family plot.bivariate  
@@ -163,6 +174,8 @@ plotXY.default <- function(
   # AXES
   xlim = NULL,
   ylim = NULL,
+  xax  = NULL,
+  yax  = NULL,
   
   # STYLE
   col  = .useTheme,
@@ -215,8 +228,8 @@ plotXY.default <- function(
     # --- points --------------------------------------------------
     points(x, y, pch = pch, cex = cex, col = col, bg = bg)
     
-    axis(1)
-    axis(2)
+    .drawAxis(1, xax)
+    .drawAxis(2, yax)
     .drawBox(box)
     
     if (nzchar(main)) title(main = main)

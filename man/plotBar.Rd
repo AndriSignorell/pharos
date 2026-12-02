@@ -34,15 +34,12 @@ title is drawn.}
 \item{xlab, ylab}{optional axis labels. Defaults follow base graphics
 behaviour.}
 
-\item{yax}{controls drawing of the numeric axis.
-
-Supported values are
-\describe{
-\item{\code{TRUE}}{draw axis using package defaults}
-\item{\code{FALSE}}{suppress axis}
-\item{\code{NULL}}{do not draw a numeric axis at all}
-\item{\code{list(...)}}{custom axis parameters passed to the axis drawing routine}
-}}
+\item{yax}{controls the numeric axis. \code{NULL} (default) or \code{TRUE} draws
+it with default settings, \code{FALSE} suppresses it. A string is taken as
+the format of the tick labels, \code{yax = "\%"} is short for
+\code{yax = list(fmt = "\%")}. A named list may mix arguments for \code{\link[=fm]{fm()}}
+(\code{fmt}, \code{digits}, \code{bigMark}, ...) and for \code{\link[graphics:axis]{graphics::axis()}}
+(\code{las}, \code{col}, \code{cex}, ...).}
 
 \item{beside}{logical. If \code{TRUE}, bars are drawn side-by-side.
 If \code{FALSE} (default), bars are stacked.}
@@ -190,7 +187,7 @@ plotBar(VADeaths/1e3,  box=FALSE, bg="lightyellow", main="VADeaths",
         horiz=TRUE, 
         text=list(border=FALSE, cex=0.8, col=c("blue", "green","orange")), 
         mar=c(right=5), 
-        yax = list(fmt="\%", d=0, big=",", 
+        yax = list(fmt="\%", digits=0, bigMark=",",
                    col="red", col.axis="blue", lwd=2))
 
 }

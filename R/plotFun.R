@@ -25,6 +25,7 @@
 #'   as given.
 #' @param xlab,ylab labels for the axes.
 #'
+#' @inheritParams plotXY
 #' @param xlim,ylim numeric vectors of length 2 defining axis limits.
 #'   For Cartesian functions, `xlim` defaults to `c(from, to)`.
 #'   For polar and parametric plots, limits are derived from the data.
@@ -104,6 +105,8 @@ plotFun <- function(
   # AXES
   xlim = NULL,
   ylim = NULL,
+  xax  = NULL,
+  yax  = NULL,
   
   # STRUCTURE
   from = 0,
@@ -234,8 +237,10 @@ plotFun <- function(
            type = "n", asp = 1,
            xlim = xlim, ylim = ylim,
            xlab = xlab, ylab = ylab,
-           main = main, ...)
+           main = main, xaxt = "n", yaxt = "n", ...)
       
+      .drawAxis(1, xax)
+      .drawAxis(2, yax)
       .drawGrid(grid)
     }
     

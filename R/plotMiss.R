@@ -10,6 +10,7 @@
 #' @param x a data.frame to be analysed. 
 #' @param col the colour of the missings. 
 #' @param bg the background colour of the plot. 
+#' @inheritParams plotDot
 #' @param cluster logical, defining if the missings should be clustered. Default
 #' is `FALSE`. 
 #' @param main main title. `NULL` (default) draws none, unless the
@@ -44,6 +45,9 @@ plotMiss <- function(
 
     # LABELS
     main = NULL,
+
+    # AXES
+    xax = NULL,
 
     # STRUCTURE
     cluster = FALSE,
@@ -107,7 +111,7 @@ plotMiss <- function(
            asp=NA, xpd=TRUE, mar = c(5.1, lmar, .marTop(main), rmar), 
            main=main, bg=bg, ...)
     
-    axis(side = 1)
+    .drawAxis(1, xax)
     
     
     if(cluster){

@@ -13,6 +13,8 @@ plotFacet(
   ylab = "",
   xlim = NULL,
   ylim = NULL,
+  xax = NULL,
+  yax = NULL,
   horiz = 1,
   vert = NULL,
   col = NULL,
@@ -49,6 +51,13 @@ panel to the same scale. \code{"free"} gives each panel its own
 scale, taken from its own sample. A \emph{list} of length 2 vectors,
 one per sample, does the same with limits you choose; a list of
 length 1 is recycled. See the section on free scales.}
+
+\item{xax, yax}{control the x- and the y-axis. \code{NULL} (default) draws
+the axis with default settings, \code{FALSE} suppresses it. A string is
+taken as the format of the tick labels, \code{yax = "\%"} is short for
+\code{yax = list(fmt = "\%")}. A named list may mix arguments for \code{\link[=fm]{fm()}}
+(\code{fmt}, \code{digits}, \code{bigMark}, ...) and for \code{\link[graphics:axis]{graphics::axis()}}
+(\code{las}, \code{col}, \code{cex}, ...), e.g. \code{xax = list(bigMark = "'", las = 1)}.}
 
 \item{horiz}{the horizontal gap between adjacent columns in margin
 lines.}
@@ -90,7 +99,10 @@ parameters are picked up here and define the page geometry instead:
 \code{c(bottom, left, top, right)}, default \code{c(2.5, 2.5, 0.5, 0.5)} (the
 bottom and left margins hold the axis annotation of the outer
 panels); \code{oma}, the outer margins in lines, holding \code{xlab}, \code{ylab}
-and \code{main}, default \code{c(3, 3, 4, 1.2)}; and \code{cex}, the character
+and \code{main}, default \code{c(3, 3, 4, 1.2)} with a title and
+\code{c(3, 3, 1.2, 1.2)} without one (\code{main} \code{""}, \code{NA}, \code{FALSE} or \code{NULL}),
+so that no empty title space is left, consistent with the other plot
+functions; and \code{cex}, the character
 expansion used inside the panels (axis annotation, strip labels,
 panel content) and as unit for the panel margin lines, default 0.66,
 matching R's own reduction in multi-figure layouts (set

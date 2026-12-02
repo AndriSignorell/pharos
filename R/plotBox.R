@@ -39,6 +39,7 @@
 #' @param ylab label for the y-axis, i.e. the vertical axis as drawn
 #'   (the group axis if `horiz = TRUE`).
 #'
+#' @inheritParams plotBar
 #' @param ylim numeric vector of length 2 specifying the limits of the value
 #'   axis (the x-axis if `horiz = TRUE`, as in [graphics::boxplot()]).
 #'   If `NULL` (default), the range of `x` is used.
@@ -145,6 +146,7 @@ plotBox.default <- function(
   ylab = "",
   
   ylim = NULL,
+  yax  = NULL,
   
   col = NULL,
   
@@ -281,7 +283,7 @@ plotBox.default <- function(
     axis(side_grp, at = seq(ng),
          labels = if (is.null(groups)) "" else levels(groups),
          las = if (horiz) 1 else 0)
-    axis(side_val)
+    .drawAxis(side_val, yax)
     box()
     
     # --- means --------------------------------------------------

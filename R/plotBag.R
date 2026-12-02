@@ -83,6 +83,7 @@
 #'   as given.
 #' @param xlab,ylab axis labels. `NULL` (default) uses the variable names
 #'   of the formula, resp. the column names of `x` (empty if it has none).
+#' @inheritParams plotXY
 #' @param xlim,ylim numeric vectors of length 2 specifying axis limits.
 #'   `NULL` (default) uses the range of the data, extended to the fence if
 #'   it is drawn.
@@ -229,6 +230,8 @@ plotBag.default <- function(
   # --- AXES -------------------------------------------------------
   xlim = NULL,
   ylim = NULL,
+  xax  = NULL,
+  yax  = NULL,
 
   # --- STRUCTURE --------------------------------------------------
   factor = 3,
@@ -301,7 +304,12 @@ plotBag.default <- function(
          ylim = ylim,
          main = main,
          xlab = xlab,
-         ylab = ylab)
+         ylab = ylab,
+         xaxt = "n",
+         yaxt = "n")
+
+    .drawAxis(1, xax)
+    .drawAxis(2, yax)
 
     # --- grid ----------------------------------------------------
     bedrock::callIf(graphics::grid, grid)

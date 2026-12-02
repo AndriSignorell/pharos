@@ -16,6 +16,8 @@ plotViolin(x, ...)
   ylab = "",
   xlim = NULL,
   ylim = NULL,
+  xax = NULL,
+  yax = NULL,
   bw = "nrd0",
   trim = TRUE,
   horiz = FALSE,
@@ -61,6 +63,13 @@ default to the grouping variable and the response.}
 
 \item{xlim, ylim}{axis limits. \code{NULL} (default) uses the range of the
 densities, padded by 2\%; given limits are used as they are.}
+
+\item{xax, yax}{control the x- and the y-axis. \code{NULL} (default) draws
+the axis with default settings, \code{FALSE} suppresses it. A string is
+taken as the format of the tick labels, \code{yax = "\%"} is short for
+\code{yax = list(fmt = "\%")}. A named list may mix arguments for \code{\link[=fm]{fm()}}
+(\code{fmt}, \code{digits}, \code{bigMark}, ...) and for \code{\link[graphics:axis]{graphics::axis()}}
+(\code{las}, \code{col}, \code{cex}, ...), e.g. \code{xax = list(bigMark = "'", las = 1)}.}
 
 \item{bw}{bandwidth specification passed to \code{density()}.}
 

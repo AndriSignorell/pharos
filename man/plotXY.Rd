@@ -16,6 +16,8 @@ plotXY(x, ...)
   ylab = "",
   xlim = NULL,
   ylim = NULL,
+  xax = NULL,
+  yax = NULL,
   col = .useTheme,
   bg = .useTheme,
   pch = .useTheme,
@@ -63,6 +65,13 @@ as given.}
 
 \item{ylim}{numeric vector of length 2; y-axis limits. If \code{NULL}
 (default), the range of \code{y} is used.}
+
+\item{xax, yax}{control the x- and the y-axis. \code{NULL} (default) draws
+the axis with default settings, \code{FALSE} suppresses it. A string is
+taken as the format of the tick labels, \code{yax = "\%"} is short for
+\code{yax = list(fmt = "\%")}. A named list may mix arguments for \code{\link[=fm]{fm()}}
+(\code{fmt}, \code{digits}, \code{bigMark}, ...) and for \code{\link[graphics:axis]{graphics::axis()}}
+(\code{las}, \code{col}, \code{cex}, ...), e.g. \code{xax = list(bigMark = "'", las = 1)}.}
 
 \item{col}{color of the points. \code{.useTheme} (default) resolves to
 \code{getTheme()$points$col}.}
@@ -182,6 +191,11 @@ plotXY(temperature ~ delivery_min, bedrock::Pizza, main = "")
 # subset, evaluated in data
 plotXY(temperature ~ delivery_min, bedrock::Pizza,
        subset = area == "Camden")
+
+# formatted axes
+plotXY(Income ~ Illiteracy, data.frame(state.x77),
+       xax = list(fmt = function(x) paste0(x, "\%")),
+       yax = list(bigMark = "'", digits = 0, las = 1))
 
 }
 \seealso{

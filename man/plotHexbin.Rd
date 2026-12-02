@@ -12,6 +12,8 @@ plotHexbin(
   ylab = "",
   xlim = NULL,
   ylim = NULL,
+  xax = NULL,
+  yax = NULL,
   nBins = 30,
   col = NULL,
   border = NA,
@@ -34,6 +36,13 @@ plotHexbin(
 \item{xlim}{limits for the x-axis.}
 
 \item{ylim}{limits for the y-axis.}
+
+\item{xax, yax}{control the x- and the y-axis. \code{NULL} (default) draws
+the axis with default settings, \code{FALSE} suppresses it. A string is
+taken as the format of the tick labels, \code{yax = "\%"} is short for
+\code{yax = list(fmt = "\%")}. A named list may mix arguments for \code{\link[=fm]{fm()}}
+(\code{fmt}, \code{digits}, \code{bigMark}, ...) and for \code{\link[graphics:axis]{graphics::axis()}}
+(\code{las}, \code{col}, \code{cex}, ...), e.g. \code{xax = list(bigMark = "'", las = 1)}.}
 
 \item{nBins}{number of hexagons across the x-axis.}
 

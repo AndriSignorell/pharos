@@ -11,6 +11,8 @@ plotFun(
   ylab = "",
   xlim = NULL,
   ylim = NULL,
+  xax = NULL,
+  yax = NULL,
   from = 0,
   to = 1,
   n = 500,
@@ -42,6 +44,13 @@ For Cartesian functions, \code{xlim} defaults to \code{c(from, to)}.
 For polar and parametric plots, limits are derived from the data.
 If only \code{xlim} is supplied for polar/parametric plots, \code{ylim}
 mirrors it (ensures \code{asp=1} renders correctly).}
+
+\item{xax, yax}{control the x- and the y-axis. \code{NULL} (default) draws
+the axis with default settings, \code{FALSE} suppresses it. A string is
+taken as the format of the tick labels, \code{yax = "\%"} is short for
+\code{yax = list(fmt = "\%")}. A named list may mix arguments for \code{\link[=fm]{fm()}}
+(\code{fmt}, \code{digits}, \code{bigMark}, ...) and for \code{\link[graphics:axis]{graphics::axis()}}
+(\code{las}, \code{col}, \code{cex}, ...), e.g. \code{xax = list(bigMark = "'", las = 1)}.}
 
 \item{from, to}{numeric; lower and upper bound of the parameter domain.
 Default \code{from=0}, \code{to=1}.}

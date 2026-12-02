@@ -21,6 +21,7 @@
 #' @param xlab the xlab for the plot 
 #' @param ylab the ylab for the plot 
 #' 
+#' @inheritParams plotXY
 #' @param datax logical. Should data values be on the x-axis? Default is
 #' `FALSE`.
 #' @param add logical specifying if the points should be added to an already
@@ -116,6 +117,10 @@ plotQQ <- function(
     xlab = NULL,
     ylab = NULL,
 
+    # AXES
+    xax = NULL,
+    yax = NULL,
+
     # STRUCTURE
     datax = FALSE,
     add   = FALSE,
@@ -177,7 +182,10 @@ plotQQ <- function(
     # --------------------------------
     
     if(!add){
-      plot(x=x, y, main=main, xlab=xlab, ylab=ylab, type="n", frame.plot=FALSE, ...)
+      plot(x=x, y, main=main, xlab=xlab, ylab=ylab, type="n", frame.plot=FALSE,
+           xaxt="n", yaxt="n", ...)
+      .drawAxis(1, xax)
+      .drawAxis(2, yax)
       
       .drawGrid(grid)
       

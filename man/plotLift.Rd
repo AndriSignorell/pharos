@@ -10,6 +10,8 @@ plotLift(
   xlab = NULL,
   ylab = NULL,
   ylim = NULL,
+  xax = NULL,
+  yax = NULL,
   type = c("cumulative", "gain", "decile"),
   col = .useTheme,
   lwd = 2,
@@ -40,6 +42,13 @@ from \code{type}.}
 
 \item{ylim}{numeric vector of length 2; y-axis limits. \code{NULL}
 (default) spans the curve together with the baseline.}
+
+\item{xax, yax}{control the x- and the y-axis. \code{NULL} (default) draws
+the axis with default settings, \code{FALSE} suppresses it. A string is
+taken as the format of the tick labels, \code{yax = "\%"} is short for
+\code{yax = list(fmt = "\%")}. A named list may mix arguments for \code{\link[=fm]{fm()}}
+(\code{fmt}, \code{digits}, \code{bigMark}, ...) and for \code{\link[graphics:axis]{graphics::axis()}}
+(\code{las}, \code{col}, \code{cex}, ...), e.g. \code{xax = list(bigMark = "'", las = 1)}.}
 
 \item{type}{the curve to draw. One of \code{"cumulative"} (cumulative
 lift over depth, the default), \code{"gain"} (share of all positives

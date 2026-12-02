@@ -15,6 +15,7 @@ plotDensBox(x, ...)
   xlab = "",
   ylab = "",
   xlim = NULL,
+  xax = NULL,
   heights = c(2, 1.4),
   col = NULL,
   grid = TRUE,
@@ -55,6 +56,13 @@ formula method, an empty label defaults to the response.}
 
 \item{xlim}{numeric vector of length 2 specifying the x-axis limits.
 \code{NULL} (default) covers the data and the tails of the densities.}
+
+\item{xax}{controls the x-axis. \code{NULL} (default) or \code{TRUE} draws it
+with default settings, \code{FALSE} suppresses it. A string is taken as the
+format of the tick labels, \code{xax = "\%"} is short for
+\code{xax = list(fmt = "\%")}. A named list may mix arguments for \code{\link[=fm]{fm()}}
+(\code{fmt}, \code{digits}, \code{bigMark}, ...) and for \code{\link[graphics:axis]{graphics::axis()}}
+(\code{las}, \code{col}, \code{cex}, ...).}
 
 \item{heights}{numeric vector of length 2 specifying the relative
 heights of the density plot (top) and boxplot (bottom).}

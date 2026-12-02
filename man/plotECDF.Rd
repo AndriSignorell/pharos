@@ -14,6 +14,8 @@ plotECDF(x, ...)
   xlab = NULL,
   ylab = "",
   xlim = NULL,
+  xax = NULL,
+  yax = NULL,
   breaks = 1000,
   add = FALSE,
   col = .useTheme,
@@ -61,6 +63,13 @@ axis title above/beside those, empty by default.}
 
 \item{xlim}{numeric vector of length 2; x-axis limits. \code{NULL}
 (default) uses \code{range(x)}.}
+
+\item{xax, yax}{control the x- and the y-axis. \code{NULL} (default) draws
+the axis with default settings, \code{FALSE} suppresses it. A string is
+taken as the format of the tick labels, \code{yax = "\%"} is short for
+\code{yax = list(fmt = "\%")}. A named list may mix arguments for \code{\link[=fm]{fm()}}
+(\code{fmt}, \code{digits}, \code{bigMark}, ...) and for \code{\link[graphics:axis]{graphics::axis()}}
+(\code{las}, \code{col}, \code{cex}, ...), e.g. \code{xax = list(bigMark = "'", las = 1)}.}
 
 \item{breaks}{controls the rendered resolution. A single integer (default
 \code{1000}) subsamples the ECDF at that many evenly-spaced quantiles

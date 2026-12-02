@@ -1,3 +1,48 @@
+
+# pharos (development version)
+
+## Breaking changes
+
+- The plot functions that now take `xax`/`yax` draw their axes
+  themselves. Passing `xaxt` or `yaxt` through `...` therefore fails with
+  "formal argument matched by multiple actual arguments"; use
+  `xax = FALSE` or `yax = FALSE` instead. In `plotLines()`, `yax` was
+  previously passed on as `yaxt`; `yax = "n"` is now read as a label
+  format.
+
+## New features
+
+- Axis specification `xax`/`yax` throughout: `plotLines()`, `plotArea()`,
+  `plotXY()`, `plotBox()`, `plotViolin()`, `plotDensBox()`, `plotECDF()`,
+  `plotLift()`, `plotMiss()`, `plotRidge()`, `plotFacet()`,
+  `plot.BlandAltman()`, `plot.Lc()`, `plotBag()`, `plotBubble()`,
+  `plotDens()`, `plotFun()`, `plotHexbin()` and `plotQQ()`, in line with
+  `plotBar()`, `plotDot()` and `plotPyramid()`. `NULL` draws the default
+  axis, `FALSE` suppresses it, a string is a label format
+  (`yax = "%"`), and a list may mix arguments for `fm()` and `axis()`
+  (`yax = list(fmt = "%", digits = 0, las = 1)`). An `at` in the list
+  sets the tick positions.
+- Date axes: for a `Date` or `POSIXct` x, ticks fall on calendar
+  boundaries and can be labelled with the date patterns of `fm()`
+  (`xax = "yyyy"`).
+- `outDir()` returns the output directory set by the option
+  `pharos.outDir`, or a path within it, e.g.
+  `exportPlot(file = outDir("Figure 1"))`. Absolute paths, `..`
+  components and missing subdirectories are rejected.
+
+## Bug fixes
+
+- Default axis limits no longer use `pretty()`, which switched to a
+  coarser step and added an empty band on either side: x-axis of
+  `plotLines()` and `plotArea()` from 9 points on, and `plotHexbin()`.
+  `plotFreqDist()` takes its limits from the histogram breaks.
+- `plotBubble()` computes its default limits from the data and the
+  bubble radii, so bubbles at the edges are no longer clipped.
+- An axis specification with unknown or abbreviated names
+  (`list(d = 0)`) now warns instead of silently ignoring them; the
+  `plotBar()` example used such abbreviations and is corrected.
+
+
 # pharos 0.1.2
 
 ## New features

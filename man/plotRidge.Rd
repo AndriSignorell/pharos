@@ -16,6 +16,7 @@ plotRidge(x, ...)
   ylab = "",
   xlim = NULL,
   ylim = NULL,
+  xax = NULL,
   bw = "nrd0",
   normalize = c("global", "group"),
   add = FALSE,
@@ -59,6 +60,13 @@ margin; any other string is used as given.}
 default to the response and the grouping variable.}
 
 \item{xlim, ylim}{axis limits.}
+
+\item{xax}{controls the x-axis. \code{NULL} (default) or \code{TRUE} draws it
+with default settings, \code{FALSE} suppresses it. A string is taken as the
+format of the tick labels, \code{xax = "\%"} is short for
+\code{xax = list(fmt = "\%")}. A named list may mix arguments for \code{\link[=fm]{fm()}}
+(\code{fmt}, \code{digits}, \code{bigMark}, ...) and for \code{\link[graphics:axis]{graphics::axis()}}
+(\code{las}, \code{col}, \code{cex}, ...).}
 
 \item{bw}{bandwidth for \code{\link[stats:density]{stats::density()}}.}
 

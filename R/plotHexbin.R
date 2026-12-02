@@ -17,6 +17,7 @@
 #'   the active theme (`getTheme()$grid`), `TRUE` draws it, `FALSE`, `NULL`
 #'   or `NA` suppress it, and a named list is passed to [graphics::grid()].
 #'
+#' @inheritParams plotXY
 #' @param xlim limits for the x-axis.
 #' @param ylim limits for the y-axis.
 #'
@@ -69,6 +70,8 @@ plotHexbin <- function(
     # AXES
     xlim = NULL,
     ylim = NULL,
+    xax  = NULL,
+    yax  = NULL,
 
     # STATISTICS
     nBins = 30,
@@ -134,11 +137,13 @@ plotHexbin <- function(
     
     # --- plot region ------------------------------------------------------
     
+    # display only (hexbin() bins on the data range), so no pretty():
+    # it may switch to a coarser step and add an empty band per side
     if (is.null(xlim))
-      xlim <- range(pretty(range(x, finite = TRUE)))
+      xlim <- range(x, finite = TRUE)
     
     if (is.null(ylim))
-      ylim <- range(pretty(range(y, finite = TRUE)))
+      ylim <- range(y, finite = TRUE)
     
     plot(
       NA,
@@ -147,8 +152,13 @@ plotHexbin <- function(
       xlab = xlab,
       ylab = ylab,
       main = main,
-      type = "n"
+      type = "n",
+      xaxt = "n",
+      yaxt = "n"
     )
+
+    .drawAxis(1, xax)
+    .drawAxis(2, yax)
     
     # --- grid -------------------------------------------------------------
     
