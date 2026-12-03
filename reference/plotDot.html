@@ -17,7 +17,7 @@ Several series of estimates can be arranged in labelled groups."><meta property=
 
     <a class="navbar-brand me-2" href="../index.html">pharos</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.12</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.13</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -64,6 +64,7 @@ Several series of estimates can be arranged in labelled groups.</p>
 <span>  main <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  xlim <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  xax <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  yax <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  axes <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  items <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  groups <span class="op">=</span> <span class="cn">NULL</span>,</span>
@@ -107,8 +108,22 @@ format of the tick labels, <code>xax = "%"</code> is short for
 (<code>las</code>, <code>col</code>, <code>cex</code>, ...).</p></dd>
 
 
+<dt id="arg-yax">yax<a class="anchor" aria-label="anchor" href="#arg-yax"></a></dt>
+<dd><p>controls the item axis (y-axis). <code>NULL</code> (default) or <code>TRUE</code>
+draws it with default settings, <code>FALSE</code> suppresses it (the group
+headers are still drawn). A named list is passed to
+<code><a href="https://rdrr.io/r/graphics/axis.html" class="external-link">graphics::axis()</a></code>, e.g. <code>tick</code>, <code>las</code>, <code>col.axis</code>, <code>line</code>, <code>hadj</code>;
+<code>font</code> and <code>cex</code> are short for <code>font.axis</code> and <code>cex.axis</code>. <code>labels</code>
+replaces the item labels, either one per item (repeated in every
+group) or one per point; <code>labels = FALSE</code> draws the ticks only.
+<code>side</code> and <code>at</code> are fixed by the layout. <code>col.axis</code>, <code>font.axis</code>
+and <code>cex.axis</code> may be vectors, recycled like <code>labels</code>: one value per
+item repeats in every group, one per point sets every label.</p></dd>
+
+
 <dt id="arg-axes">axes<a class="anchor" aria-label="anchor" href="#arg-axes"></a></dt>
-<dd><p>logical; whether the horizontal and item axes are drawn</p></dd>
+<dd><p>logical; whether the horizontal and item axes are drawn.
+<code>FALSE</code> overrides <code>xax</code> and <code>yax</code></p></dd>
 
 
 <dt id="arg-items">items<a class="anchor" aria-label="anchor" href="#arg-items"></a></dt>
@@ -117,8 +132,13 @@ to the row names or first dimension names of <code>x</code></p></dd>
 
 
 <dt id="arg-groups">groups<a class="anchor" aria-label="anchor" href="#arg-groups"></a></dt>
-<dd><p>optional character vector containing the group labels;
-defaults to the column names or third dimension names of <code>x</code></p></dd>
+<dd><p>controls the group headers. A character vector gives the
+labels; by default the column names or third dimension names of <code>x</code>.
+<code>FALSE</code> suppresses the headers (the layout keeps their rows). A named
+list sets <code>labels</code> and arguments for <code><a href="https://rdrr.io/r/graphics/text.html" class="external-link">graphics::text()</a></code>, e.g. <code>col</code>,
+<code>font</code> (default 2), <code>cex</code> (default <code>par("cex.axis")</code>), <code>adj</code>; <code>col</code>,
+<code>font</code> and <code>cex</code> may be vectors with one value per group. Headers are
+drawn only for two or more groups.</p></dd>
 
 
 <dt id="arg-gap">gap<a class="anchor" aria-label="anchor" href="#arg-gap"></a></dt>
@@ -297,6 +317,14 @@ colour of their point.</p>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="plotDot-5.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># item axis without ticks, labels in regular font and grey</span></span></span>
+<span class="r-in"><span><span class="fu">plotDot</span><span class="op">(</span></span></span>
+<span class="r-in"><span>  <span class="va">groupedEst</span>,</span></span>
+<span class="r-in"><span>  yax <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>tick <span class="op">=</span> <span class="cn">FALSE</span>, font <span class="op">=</span> <span class="fl">1</span>, col.axis <span class="op">=</span> <span class="st">"grey30"</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>  main <span class="op">=</span> <span class="st">"Item axis without ticks"</span></span></span>
+<span class="r-in"><span><span class="op">)</span></span></span>
+<span class="r-plt img"><img src="plotDot-6.png" alt="" width="700" height="433"></span>
+<span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># returned positions can be used to add graphical elements</span></span></span>
 <span class="r-in"><span><span class="va">pos</span> <span class="op">&lt;-</span> <span class="fu">plotDot</span><span class="op">(</span><span class="va">est</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
@@ -305,7 +333,7 @@ colour of their point.</p>
 <span class="r-in"><span>  y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/unlist.html" class="external-link">unlist</a></span><span class="op">(</span><span class="va">pos</span><span class="op">$</span><span class="va">ypos</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>  pch <span class="op">=</span> <span class="fl">4</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="plotDot-6.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="plotDot-7.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>

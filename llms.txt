@@ -502,3 +502,8 @@ HTML markup, embedded files and images, and self-contained HTML tables.
 - [`` `%_%` ``](htmlSubscript.md) : Subscript notation
 - [`toHtmlTable()`](toHtmlTable.md) : Render a matrix as an HTML table
 
+# Articles
+
+### All vignettes
+
+- [Dot plots with plotDot()](plotDot.md):

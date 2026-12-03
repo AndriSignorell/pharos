@@ -12,6 +12,7 @@ plotDot(
   main = NULL,
   xlim = NULL,
   xax = NULL,
+  yax = NULL,
   axes = TRUE,
   items = NULL,
   groups = NULL,
@@ -53,9 +54,24 @@ plotDot(
   [`graphics::axis()`](https://rdrr.io/r/graphics/axis.html) (`las`,
   `col`, `cex`, ...).
 
+- yax:
+
+  controls the item axis (y-axis). `NULL` (default) or `TRUE` draws it
+  with default settings, `FALSE` suppresses it (the group headers are
+  still drawn). A named list is passed to
+  [`graphics::axis()`](https://rdrr.io/r/graphics/axis.html), e.g.
+  `tick`, `las`, `col.axis`, `line`, `hadj`; `font` and `cex` are short
+  for `font.axis` and `cex.axis`. `labels` replaces the item labels,
+  either one per item (repeated in every group) or one per point;
+  `labels = FALSE` draws the ticks only. `side` and `at` are fixed by
+  the layout. `col.axis`, `font.axis` and `cex.axis` may be vectors,
+  recycled like `labels`: one value per item repeats in every group, one
+  per point sets every label.
+
 - axes:
 
-  logical; whether the horizontal and item axes are drawn
+  logical; whether the horizontal and item axes are drawn. `FALSE`
+  overrides `xax` and `yax`
 
 - items:
 
@@ -64,8 +80,14 @@ plotDot(
 
 - groups:
 
-  optional character vector containing the group labels; defaults to the
-  column names or third dimension names of `x`
+  controls the group headers. A character vector gives the labels; by
+  default the column names or third dimension names of `x`. `FALSE`
+  suppresses the headers (the layout keeps their rows). A named list
+  sets `labels` and arguments for
+  [`graphics::text()`](https://rdrr.io/r/graphics/text.html), e.g.
+  `col`, `font` (default 2), `cex` (default `par("cex.axis")`), `adj`;
+  `col`, `font` and `cex` may be vectors with one value per group.
+  Headers are drawn only for two or more groups.
 
 - gap:
 
@@ -244,6 +266,14 @@ plotDot(
              col = c("steelblue4", "darkorange3"),
              bg  = c("steelblue1", "orange")),
   main = "Colours per item"
+)
+
+
+# item axis without ticks, labels in regular font and grey
+plotDot(
+  groupedEst,
+  yax = list(tick = FALSE, font = 1, col.axis = "grey30"),
+  main = "Item axis without ticks"
 )
 
 
