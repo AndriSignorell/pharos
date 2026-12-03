@@ -10,8 +10,13 @@
 #'   or a `"CI"` object created with [as.CI()]
 #' @param items optional character vector containing the item labels; defaults
 #'   to the row names or first dimension names of `x`
-#' @param groups optional character vector containing the group labels;
-#'   defaults to the column names or third dimension names of `x`
+#' @param groups controls the group headers. A character vector gives the
+#'   labels; by default the column names or third dimension names of `x`.
+#'   `FALSE` suppresses the headers (the layout keeps their rows). A named
+#'   list sets `labels` and arguments for [graphics::text()], e.g. `col`,
+#'   `font` (default 2), `cex` (default `par("cex.axis")`), `adj`; `col`,
+#'   `font` and `cex` may be vectors with one value per group. Headers are
+#'   drawn only for two or more groups.
 #' @param main main title. `NULL` (default) draws none. `""`, `NA` or
 #'   `FALSE` also suppress it; the top margin is compacted whenever no
 #'   title is drawn.
@@ -19,13 +24,24 @@
 #'   by default, the range of all estimates and confidence limits
 #' @param gap non-negative number, the vertical space between groups in
 #'   item rows
-#' @param axes logical; whether the horizontal and item axes are drawn
+#' @param axes logical; whether the horizontal and item axes are drawn.
+#'   `FALSE` overrides `xax` and `yax`
 #' @param xax controls the x-axis. `NULL` (default) or `TRUE` draws it
 #'   with default settings, `FALSE` suppresses it. A string is taken as the
 #'   format of the tick labels, `xax = "%"` is short for
 #'   `xax = list(fmt = "%")`. A named list may mix arguments for [fm()]
 #'   (`fmt`, `digits`, `bigMark`, ...) and for [graphics::axis()]
 #'   (`las`, `col`, `cex`, ...).
+#' @param yax controls the item axis (y-axis). `NULL` (default) or `TRUE`
+#'   draws it with default settings, `FALSE` suppresses it (the group
+#'   headers are still drawn). A named list is passed to
+#'   [graphics::axis()], e.g. `tick`, `las`, `col.axis`, `line`, `hadj`;
+#'   `font` and `cex` are short for `font.axis` and `cex.axis`. `labels`
+#'   replaces the item labels, either one per item (repeated in every
+#'   group) or one per point; `labels = FALSE` draws the ticks only.
+#'   `side` and `at` are fixed by the layout. `col.axis`, `font.axis`
+#'   and `cex.axis` may be vectors, recycled like `labels`: one value per
+#'   item repeats in every group, one per point sets every label.
 #' @param box specification controlling the plot box. The default
 #'   `.useTheme` uses the active theme. A logical value, `NA`, or
 #'   a named list of graphical parameters can also be supplied
@@ -154,6 +170,13 @@
 #'   main = "Colours per item"
 #' )
 #'
+#' # item axis without ticks, labels in regular font and grey
+#' plotDot(
+#'   groupedEst,
+#'   yax = list(tick = FALSE, font = 1, col.axis = "grey30"),
+#'   main = "Item axis without ticks"
+#' )
+#'
 #' # returned positions can be used to add graphical elements
 #' pos <- plotDot(est)
 #'
@@ -181,6 +204,7 @@ plotDot <- function(
     # AXES
     xlim = NULL,
     xax  = NULL,
+    yax  = NULL,
     axes = TRUE,
 
     # STRUCTURE
@@ -215,6 +239,7 @@ plotDot.default <- function(
     # AXES
     xlim = NULL,
     xax  = NULL,
+    yax  = NULL,
     axes = TRUE,
 
     # STRUCTURE
@@ -258,16 +283,27 @@ plotDot.default <- function(
 
   x <- .normalizeDotData(x)
 
-  nm     <- .resolveNames(x, items, groups)
+  grpSpec <- .resolveGroupLab(groups)
+
+  nm     <- .resolveNames(x, items, grpSpec$labels)
   items  <- nm$items
   groups <- nm$groups
 
   nx <- dim(x)[1]
   ng <- dim(x)[3]
 
-  # a group header only makes sense for several groups
+  if (length(groups) != ng)
+    stop(gettextf("'groups' needs one label per group (%d)", ng),
+         call. = FALSE)
+
+  # a group header only makes sense for several groups; the layout keeps
+  # the header rows also when the labels are suppressed
   drawGroupHeader <- ng > 1
   header <- if (drawGroupHeader) 1 else 0
+  showGroupLab <- drawGroupHeader && grpSpec$show
+
+  # item axis: NULL when suppressed, otherwise the arguments for axis()
+  yaxSpec <- if (isTRUE(axes)) .resolveYax(yax, items, nx, ng)
 
   if (is.null(xlim))
     xlim <- range(x, na.rm = TRUE)
@@ -317,8 +353,12 @@ plotDot.default <- function(
     # widened only, never narrowed, and not at all when the caller has
     # set the left margin himself.
 
-    if (isTRUE(axes) && !"left" %in% .userMarSides(list(...)))
-      .adjustMargin(c(if (drawGroupHeader) groups, items), side = 2, pad = 1)
+    if (isTRUE(axes) && !"left" %in% .userMarSides(list(...))) {
+      ylab <- yaxSpec$labels
+      .adjustMargin(c(if (showGroupLab) groups,
+                      if (is.character(ylab) || is.numeric(ylab)) ylab),
+                    side = 2, pad = 1)
+    }
 
 
     # --------------------------------
@@ -364,12 +404,8 @@ plotDot.default <- function(
 
       .drawAxis(1, xax)
 
-      axis(
-        2,
-        at = unlist(ypos),
-        labels = rep(items, ng),
-        las = 1
-      )
+      if (!is.null(yaxSpec))
+        .drawItemAxis(unlist(ypos), yaxSpec)
     }
 
 
@@ -377,19 +413,16 @@ plotDot.default <- function(
     # Group labels
     # --------------------------------
 
-    if (drawGroupHeader) {
+    if (showGroupLab) {
 
       x_left <- usr[1] - diff(usr[1:2]) * 0.03
 
-      text(
-        x_left,
-        group_y,
-        groups,
-        adj = c(1, 0.5),
-        xpd = NA,
-        font = 2,
-        cex = par("cex.axis")
-      )
+      do.call(graphics::text,
+              c(list(x = x_left, y = group_y, labels = groups),
+                utils::modifyList(
+                  list(adj = c(1, 0.5), xpd = NA, font = 2,
+                       cex = par("cex.axis")),
+                  grpSpec$style)))
     }
 
     # --- box ---
@@ -648,6 +681,96 @@ plotDot.CI <- function(x, ...) {
 }
 
 
+.resolveYax <- function(yax, items, nx, ng) {
+
+  if (isFALSE(yax))
+    return(NULL)
+
+  if (is.null(yax) || isTRUE(yax))
+    yax <- list()
+
+  if (!is.list(yax) || (length(yax) && is.null(names(yax))))
+    stop("'yax' must be NULL, TRUE, FALSE or a named list of arguments ",
+         "for axis()", call. = FALSE)
+
+  # side and at follow from the layout
+  yax[c("side", "at")] <- NULL
+
+  # short names as in xax: font/cex address the labels
+  for (a in c("font", "cex")) {
+    long <- paste0(a, ".axis")
+    if (!is.null(yax[[a]]) && is.null(yax[[long]]))
+      yax[[long]] <- yax[[a]]
+    yax[[a]] <- NULL
+  }
+
+  lab <- yax$labels %||% items
+  if (!isFALSE(lab)) {
+    if (length(lab) == nx)
+      lab <- rep(lab, ng)
+    else if (length(lab) != nx * ng)
+      stop(gettextf(paste0("'yax$labels' needs one label per item (%d) ",
+                           "or per point (%d)"), nx, nx * ng),
+           call. = FALSE)
+  }
+  yax$labels <- lab
+
+  utils::modifyList(list(las = 1), yax)
+}
+
+
+.resolveGroupLab <- function(groups) {
+
+  if (isFALSE(groups))
+    return(list(labels = NULL, style = list(), show = FALSE))
+
+  if (!is.list(groups))
+    return(list(labels = groups, style = list(), show = TRUE))
+
+  if (length(groups) && is.null(names(groups)))
+    stop("'groups' must be a character vector, FALSE or a named list",
+         call. = FALSE)
+
+  # position and text follow from the layout and 'labels'
+  style <- groups[setdiff(names(groups), c("labels", "x", "y"))]
+
+  list(labels = groups$labels, style = style, show = TRUE)
+}
+
+
+.drawItemAxis <- function(at, spec) {
+
+  # axis() accepts only one value for col.axis, font.axis and cex.axis;
+  # longer vectors are recycled over the labels (one per item repeats in
+  # every group, one per point sets every label), and the labels are then
+  # drawn one by one after the ticks
+  vec <- c("col.axis", "font.axis", "cex.axis")
+  vec <- vec[lengths(spec[vec]) > 1L]
+
+  if (!length(vec) || isFALSE(spec$labels))
+    return(do.call(graphics::axis, c(list(side = 2, at = at), spec)))
+
+  n   <- length(at)
+  lab <- spec$labels
+  do.call(graphics::axis,
+          c(list(side = 2, at = at),
+            utils::modifyList(spec[setdiff(names(spec), vec)],
+                              list(labels = FALSE))))
+
+  par1 <- spec[setdiff(names(spec), c(vec, "labels", "tick", "col",
+                                      "lwd", "lwd.ticks", "col.ticks"))]
+  vals <- lapply(spec[vec], rep_len, n)
+
+  for (i in seq_len(n))
+    do.call(graphics::axis,
+            c(list(side = 2, at = at[i], labels = lab[i], lwd = 0,
+                   lwd.ticks = 0),
+              lapply(vals, `[`, i), par1))
+
+  invisible(NULL)
+}
+
+
 .resolveNames <- function(x, items=NULL, groups=NULL) {
   
   dn <- dimnames(x)
@@ -776,10 +899,11 @@ plotDot.CI <- function(x, ...) {
   
   for (g in seq_len(ng)) {
     
-    graphics::abline(h = ypos[[g]], col = col, lty = lty)
-    
+    graphics::abline(h = ypos[[g]], col = col, lty = lty, lwd = lwd)
+
     if (drawGroupHeader)
-      graphics::abline(h = sep_y[g], col = group.col, lty = group.lty)
+      graphics::abline(h = sep_y[g], col = group.col, lty = group.lty,
+                       lwd = group.lwd)
   }
   
   invisible(NULL)

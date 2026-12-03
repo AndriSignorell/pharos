@@ -9,6 +9,7 @@ plotDot(
   main = NULL,
   xlim = NULL,
   xax = NULL,
+  yax = NULL,
   axes = TRUE,
   items = NULL,
   groups = NULL,
@@ -40,13 +41,30 @@ format of the tick labels, \code{xax = "\%"} is short for
 (\code{fmt}, \code{digits}, \code{bigMark}, ...) and for \code{\link[graphics:axis]{graphics::axis()}}
 (\code{las}, \code{col}, \code{cex}, ...).}
 
-\item{axes}{logical; whether the horizontal and item axes are drawn}
+\item{yax}{controls the item axis (y-axis). \code{NULL} (default) or \code{TRUE}
+draws it with default settings, \code{FALSE} suppresses it (the group
+headers are still drawn). A named list is passed to
+\code{\link[graphics:axis]{graphics::axis()}}, e.g. \code{tick}, \code{las}, \code{col.axis}, \code{line}, \code{hadj};
+\code{font} and \code{cex} are short for \code{font.axis} and \code{cex.axis}. \code{labels}
+replaces the item labels, either one per item (repeated in every
+group) or one per point; \code{labels = FALSE} draws the ticks only.
+\code{side} and \code{at} are fixed by the layout. \code{col.axis}, \code{font.axis}
+and \code{cex.axis} may be vectors, recycled like \code{labels}: one value per
+item repeats in every group, one per point sets every label.}
+
+\item{axes}{logical; whether the horizontal and item axes are drawn.
+\code{FALSE} overrides \code{xax} and \code{yax}}
 
 \item{items}{optional character vector containing the item labels; defaults
 to the row names or first dimension names of \code{x}}
 
-\item{groups}{optional character vector containing the group labels;
-defaults to the column names or third dimension names of \code{x}}
+\item{groups}{controls the group headers. A character vector gives the
+labels; by default the column names or third dimension names of \code{x}.
+\code{FALSE} suppresses the headers (the layout keeps their rows). A named
+list sets \code{labels} and arguments for \code{\link[graphics:text]{graphics::text()}}, e.g. \code{col},
+\code{font} (default 2), \code{cex} (default \code{par("cex.axis")}), \code{adj}; \code{col},
+\code{font} and \code{cex} may be vectors with one value per group. Headers are
+drawn only for two or more groups.}
 
 \item{gap}{non-negative number, the vertical space between groups in
 item rows}
@@ -188,6 +206,13 @@ plotDot(
              col = c("steelblue4", "darkorange3"),
              bg  = c("steelblue1", "orange")),
   main = "Colours per item"
+)
+
+# item axis without ticks, labels in regular font and grey
+plotDot(
+  groupedEst,
+  yax = list(tick = FALSE, font = 1, col.axis = "grey30"),
+  main = "Item axis without ticks"
 )
 
 # returned positions can be used to add graphical elements
