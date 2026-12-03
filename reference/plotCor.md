@@ -250,6 +250,7 @@ idx <- order.dendrogram(as.dendrogram(
        ))
 plotCor(m[idx, idx])
 
+
 # plot only upper triangular matrix and move legend to bottom
 m <- cor(mtcars)
 m[lower.tri(m, diag=TRUE)] <- NA

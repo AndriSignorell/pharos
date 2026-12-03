@@ -13,7 +13,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">pharos</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.11</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.12</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -65,6 +65,7 @@
 <li>
 <code><a href="../reference/plotBubble.html">plotBubble()</a></code> computes its default limits from the data and the bubble radii, so bubbles at the edges are no longer clipped.</li>
 <li>An axis specification with unknown or abbreviated names (<code>list(d = 0)</code>) now warns instead of silently ignoring them; the <code><a href="../reference/plotBar.html">plotBar()</a></code> example used such abbreviations and is corrected.</li>
+<li>Low-level additions after a plot (<code><a href="https://rdrr.io/r/graphics/axis.html" class="external-link">axis()</a></code>, <code><a href="https://rdrr.io/r/graphics/points.html" class="external-link">points()</a></code>, <code><a href="https://rdrr.io/r/graphics/text.html" class="external-link">text()</a></code>, <code><a href="https://rdrr.io/r/graphics/legend.html" class="external-link">legend()</a></code>, …) were shifted, as the plot region was reset on exit while the user coordinates stayed. The region now stays as drawn and is undone when the next plot starts, unless the margins have been changed in between.</li>
 </ul></div>
 </div>
     <div class="section level2">

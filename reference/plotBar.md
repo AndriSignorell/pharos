@@ -192,7 +192,6 @@ plotBar(1:5)
 # With grid lines
 plotBar(1:5, grid = TRUE)
 
-
 # Stacked bars with labels and connecting lines
 m <- matrix(c(3,2,4,1,5,2), nrow = 2)
 plotBar(m,

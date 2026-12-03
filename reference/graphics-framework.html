@@ -107,7 +107,7 @@ devices."><meta property="og:image" content="/logo.png"></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">pharos</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.11</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.12</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -333,6 +333,15 @@ then restored after the layout reset.</p>
 the multi-figure state and thereby destroys user-defined <code>mfrow</code>/
 <code><a href="https://rdrr.io/r/graphics/layout.html" class="external-link">layout()</a></code> arrangements between panels (each <code>par(omi = ...)</code> call
 restarts the page).</p>
+<p>The plot region and its margins (<code>mar</code>, <code>mai</code>, <code>plt</code>, <code>pty</code>) are not
+restored either, so that low-level additions after the plot
+(<code><a href="https://rdrr.io/r/graphics/axis.html" class="external-link">axis()</a></code>, <code><a href="https://rdrr.io/r/graphics/points.html" class="external-link">points()</a></code>, <code><a href="https://rdrr.io/r/graphics/text.html" class="external-link">text()</a></code>, <code><a href="https://rdrr.io/r/graphics/legend.html" class="external-link">legend()</a></code>, ...) land where the plot
+is: restoring them would move the region while the user coordinates
+stay, and everything added later would be shifted. Instead, the next
+plot routed through here puts the margins back to what they were before
+this one, unless they have been changed in between (by the user, or by
+a plot outside pharos). With <code>resetLayout = TRUE</code> the margins are
+restored at once, as the page is reset anyway.</p>
 <p>Warnings inside <code>expr</code> are raised immediately (<code>warn = 1</code>) so they
 appear in the context of the failing plot call rather than being
 deferred to the end of the top-level call.</p>

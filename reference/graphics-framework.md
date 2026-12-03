@@ -224,6 +224,19 @@ the multi-figure state and thereby destroys user-defined `mfrow`/
 [`layout()`](https://rdrr.io/r/graphics/layout.html) arrangements
 between panels (each `par(omi = ...)` call restarts the page).
 
+The plot region and its margins (`mar`, `mai`, `plt`, `pty`) are not
+restored either, so that low-level additions after the plot
+([`axis()`](https://rdrr.io/r/graphics/axis.html),
+[`points()`](https://rdrr.io/r/graphics/points.html),
+[`text()`](https://rdrr.io/r/graphics/text.html),
+[`legend()`](https://rdrr.io/r/graphics/legend.html), ...) land where
+the plot is: restoring them would move the region while the user
+coordinates stay, and everything added later would be shifted. Instead,
+the next plot routed through here puts the margins back to what they
+were before this one, unless they have been changed in between (by the
+user, or by a plot outside pharos). With `resetLayout = TRUE` the
+margins are restored at once, as the page is reset anyway.
+
 Warnings inside `expr` are raised immediately (`warn = 1`) so they
 appear in the context of the failing plot call rather than being
 deferred to the end of the top-level call.

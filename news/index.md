@@ -67,6 +67,14 @@
   (`list(d = 0)`) now warns instead of silently ignoring them; the
   [`plotBar()`](../reference/plotBar.md) example used such abbreviations
   and is corrected.
+- Low-level additions after a plot
+  ([`axis()`](https://rdrr.io/r/graphics/axis.html),
+  [`points()`](https://rdrr.io/r/graphics/points.html),
+  [`text()`](https://rdrr.io/r/graphics/text.html),
+  [`legend()`](https://rdrr.io/r/graphics/legend.html), …) were shifted,
+  as the plot region was reset on exit while the user coordinates
+  stayed. The region now stays as drawn and is undone when the next plot
+  starts, unless the margins have been changed in between.
 
 ## pharos 0.1.2
 
