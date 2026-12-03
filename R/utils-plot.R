@@ -146,6 +146,16 @@ fcol <- .pal_data$discrete$helsana
 #' `layout()` arrangements between panels (each `par(omi = ...)` call
 #' restarts the page).
 #'
+#' The plot region and its margins (`mar`, `mai`, `plt`, `pty`) are not
+#' restored either, so that low-level additions after the plot
+#' (`axis()`, `points()`, `text()`, `legend()`, ...) land where the plot
+#' is: restoring them would move the region while the user coordinates
+#' stay, and everything added later would be shifted. Instead, the next
+#' plot routed through here puts the margins back to what they were before
+#' this one, unless they have been changed in between (by the user, or by
+#' a plot outside pharos). With `resetLayout = TRUE` the margins are
+#' restored at once, as the page is reset anyway.
+#'
 #' Warnings inside `expr` are raised immediately (`warn = 1`) so they
 #' appear in the context of the failing plot call rather than being
 #' deferred to the end of the top-level call.
@@ -170,12 +180,30 @@ fcol <- .pal_data$discrete$helsana
     #,"oma", "omi"
   )
 
+  # margins left behind by the previous pharos plot (see below) go back to
+  # what they were before it, unless they have been changed since
+  if (!is.null(.plotState$left) && identical(par("mar"), .plotState$left))
+    par(mar = .plotState$before)
+
   op <- par(keep)
   # a function that resets the layout owns the whole page, so its outer
   # margins may be restored as well (see Details)
   omaOld <- if (resetLayout) par("oma")
   
-  withr::defer(par(op))
+  # the plot region stays as drawn, so that additions afterwards land on
+  # the plot; it is remembered and undone when the next plot starts
+  geometry <- c("mar", "mai", "plt", "pty")
+  
+  withr::defer({
+    if (resetLayout) {
+      par(op)
+      .plotState$left <- NULL
+    } else {
+      par(op[setdiff(names(op), geometry)])
+      .plotState$before <- op$mar
+      .plotState$left   <- par("mar")
+    }
+  })
   withr::local_options(warn = 1)
   
   # 'stamp' may be .useTheme/TRUE/FALSE/NULL/NA (toggle), a bare string or
@@ -829,3 +857,7 @@ fcol <- .pal_data$discrete$helsana
 }
 
 
+# Margins that .withGraphicsState() left in place after the last plot
+# ('left') and the ones before it ('before'), to undo them when the next
+# plot starts.
+.plotState <- new.env(parent = emptyenv())

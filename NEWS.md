@@ -41,8 +41,12 @@
 - An axis specification with unknown or abbreviated names
   (`list(d = 0)`) now warns instead of silently ignoring them; the
   `plotBar()` example used such abbreviations and is corrected.
+- Low-level additions after a plot (`axis()`, `points()`, `text()`,
+  `legend()`, ...) were shifted, as the plot region was reset on exit while
+  the user coordinates stayed. The region now stays as drawn and is undone
+  when the next plot starts, unless the margins have been changed in between.
 
-
+  
 # pharos 0.1.2
 
 ## New features
