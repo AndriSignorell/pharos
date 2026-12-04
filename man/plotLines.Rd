@@ -2,9 +2,13 @@
 % Please edit documentation in R/plotLines.R
 \name{plotLines}
 \alias{plotLines}
+\alias{plotLines.default}
+\alias{plotLines.formula}
 \title{Line Plot for Multiple Series}
 \usage{
-plotLines(
+plotLines(x, ...)
+
+\method{plotLines}{default}(
   x,
   y,
   main = NULL,
@@ -23,11 +27,16 @@ plotLines(
   stamp = .useTheme,
   ...
 )
+
+\method{plotLines}{formula}(formula, data = parent.frame(), subset, na.action, main = NULL, ...)
 }
 \arguments{
 \item{x}{numeric vector, matrix or data frame. If \code{y} is missing,
 \code{x} is interpreted as a matrix of series where rows correspond to
 x positions and columns to individual lines.}
+
+\item{...}{additional graphical parameters passed to \code{\link[graphics:par]{graphics::par()}}
+via \code{.applyParFromDots()} and to the plotting functions.}
 
 \item{y}{optional numeric vector or matrix giving the y-values. If supplied,
 \code{x} is interpreted as the x-coordinates.}
@@ -75,8 +84,17 @@ inline legend via \code{textLegend} at the last value of each series.
 resolves to \code{getTheme()$stamp}. \code{TRUE}/\code{FALSE}/\code{NULL},
 a string, or a named list for \code{\link[=stamp]{stamp()}}.}
 
-\item{...}{additional graphical parameters passed to \code{\link[graphics:par]{graphics::par()}}
-via \code{.applyParFromDots()} and to the plotting functions.}
+\item{formula}{a formula \code{y ~ x}. Several series are given as
+\code{y1 + y2 ~ x} or \code{cbind(y1, y2) ~ x}; the left-hand side terms
+become the legend labels.}
+
+\item{data}{a data frame (or list) in which the variables of \code{formula}
+are evaluated.}
+
+\item{subset}{an optional expression selecting the rows of \code{data}.}
+
+\item{na.action}{a function handling \code{NA}s. Defaults to
+\code{\link[stats:na.pass]{stats::na.pass()}}, so that missing values leave gaps in the lines.}
 }
 \value{
 Invisibly returns a list containing:
@@ -124,6 +142,11 @@ d <- seq(as.Date("2011-01-01"), by = "year", length.out = 9)
 s <- prop.table(matrix(runif(27, 1, 5), ncol = 3,
                        dimnames = list(NULL, c("A", "B", "C"))), 1)
 plotLines(d, s, yax = list(fmt = "\%", digits = 0), xax = "yyyy")
+
+# formula interface
+df <- data.frame(year = 2014:2025, a = cumsum(runif(12)), b = cumsum(runif(12)))
+plotLines(a ~ year, df)
+plotLines(a + b ~ year, df, subset = year >= 2018)
 
 }
 \seealso{

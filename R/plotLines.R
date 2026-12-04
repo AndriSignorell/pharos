@@ -11,6 +11,14 @@
 #'   x positions and columns to individual lines.
 #' @param y optional numeric vector or matrix giving the y-values. If supplied,
 #'   `x` is interpreted as the x-coordinates.
+#' @param formula a formula `y ~ x`. Several series are given as
+#'   `y1 + y2 ~ x` or `cbind(y1, y2) ~ x`; the left-hand side terms
+#'   become the legend labels.
+#' @param data a data frame (or list) in which the variables of `formula`
+#'   are evaluated.
+#' @param subset an optional expression selecting the rows of `data`.
+#' @param na.action a function handling `NA`s. Defaults to
+#'   [stats::na.pass()], so that missing values leave gaps in the lines.
 #'
 #' @param main main title. `NULL` (default) draws none, unless the
 #'   theme sets `autoTitle = TRUE` (see [theme]); the title is then
@@ -91,6 +99,11 @@
 #'                        dimnames = list(NULL, c("A", "B", "C"))), 1)
 #' plotLines(d, s, yax = list(fmt = "%", digits = 0), xax = "yyyy")
 #'
+#' # formula interface
+#' df <- data.frame(year = 2014:2025, a = cumsum(runif(12)), b = cumsum(runif(12)))
+#' plotLines(a ~ year, df)
+#' plotLines(a + b ~ year, df, subset = year >= 2018)
+#'
 
 #' @family plot.univariate  
 #' @concept line-chart  
@@ -98,7 +111,12 @@
 #'
 #'
 #' @export
-plotLines <- function(x, y,
+plotLines <- function(x, ...) UseMethod("plotLines")
+
+
+#' @rdname plotLines
+#' @export
+plotLines.default <- function(x, y,
                       
                       # LABELS
                       main = NULL,
@@ -133,12 +151,7 @@ plotLines <- function(x, y,
   
   y.missing <- missing(y)
   mc        <- match.call()
-  
-  defaultTitle <- if (y.missing)
-    deparse(mc$x)
-  else
-    paste(deparse(mc$y), "~", deparse(mc$x))
-  
+
   .withGraphicsState({
     
     if (y.missing) {
@@ -149,7 +162,11 @@ plotLines <- function(x, y,
       x.used <- x
     }
     
-    main <- .resolveTitle(main, default = defaultTitle)
+    # 'default' is a promise: deparsed only if the title is actually derived
+    main <- .resolveTitle(main, default = if (y.missing)
+      deparse1(mc$x)
+    else
+      paste(deparse1(mc$y), "~", deparse1(mc$x)))
     
     if (is.null(xlim))
       xlim <- range(x.used, finite = TRUE)
@@ -265,5 +282,55 @@ plotLines <- function(x, y,
     y      = if (!y.missing) y else NULL,
     legend = if (add.legend) legend else NULL
   ))
+}
+
+
+#' @rdname plotLines
+#' @export
+plotLines.formula <- function(formula, data = parent.frame(), subset,
+                              na.action, main = NULL, ...) {
+
+  if (length(formula) != 3L)
+    stop("'formula' needs a left-hand side, e.g. y ~ x or y1 + y2 ~ x",
+         call. = FALSE)
+
+  # y1 + y2 ~ x  ->  cbind(y1 = y1, y2 = y2) ~ x; cbind() terms keep
+  # their own column names
+  lhs  <- .lhsTerms(formula[[2L]])
+  isCb <- vapply(lhs, function(e)
+    is.call(e) && identical(e[[1L]], as.name("cbind")), logical(1))
+  names(lhs) <- ifelse(isCb, "", vapply(lhs, deparse1, character(1)))
+
+  f <- formula
+  f[[2L]] <- as.call(c(as.name("cbind"), lhs))
+
+  mf <- match.call(expand.dots = FALSE)
+  mf <- mf[c(1L, match(c("formula", "data", "subset", "na.action"),
+                       names(mf), 0L))]
+  mf$formula <- f
+  if (missing(na.action))
+    mf$na.action <- quote(stats::na.pass)
+  mf[[1L]] <- quote(stats::model.frame)
+  mf <- eval(mf, parent.frame())
+
+  if (ncol(mf) != 2L)
+    stop("the right-hand side of 'formula' must be a single variable",
+         call. = FALSE)
+
+  plotLines.default(
+    x    = mf[[2L]],
+    y    = stats::model.response(mf),
+    main = .resolveTitle(main, default = deparse1(formula)),
+    ...
+  )
+}
+
+
+# Split the left-hand side of a formula at '+' into its terms.
+.lhsTerms <- function(e) {
+  if (is.call(e) && identical(e[[1L]], as.name("+")) && length(e) == 3L)
+    c(.lhsTerms(e[[2L]]), .lhsTerms(e[[3L]]))
+  else
+    list(e)
 }
 
