@@ -338,7 +338,7 @@ plotPyramid <- function(lx, rx = NULL,
     if (!add)
       .drawBox(box, defaults = list(which = "plot"))
 
-  }, stamp = if (add) FALSE else stamp)
+  }, stamp = if (add) FALSE else stamp, add = add)
 
   attr(b, "gap") <- gap
   invisible(b)

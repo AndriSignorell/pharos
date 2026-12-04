@@ -161,12 +161,19 @@ test_that("add = TRUE draws into the existing plot", {
   }), "gap")
 })
 
-test_that("the graphics state is restored", {
-  grDevices::pdf(NULL)
-  on.exit(grDevices::dev.off())
-
-  old <- par(c("mar", "xaxs", "cex", "las"))
-  plotPyramid(lx, rx, main = "Title", mar = c(left = 8))
-
-  expect_equal(par(c("mar", "xaxs", "cex", "las")), old)
+test_that("the graphics state is restored, the margins with the next plot", {
+  .withDevice({
+    old <- par(c("mar", "xaxs", "cex", "las"))
+    plotPyramid(lx, rx, main = "Title", mar = c(left = 8))
+    
+    # everything but the plot region goes back at once
+    expect_equal(par(c("xaxs", "cex", "las")), old[-1])
+    # the margins stay for additions and are queued for the next plot
+    expect_equal(par("mar")[2], 8)
+    expect_equal(.plotState$before, old$mar)
+    
+    # an overlay leaves the queue alone
+    plotPyramid(rx, lx, add = TRUE, gap = 1)
+    expect_equal(.plotState$before, old$mar)
+  })
 })

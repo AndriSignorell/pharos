@@ -19,7 +19,7 @@
 
 .drawBox(box, defaults = list())
 
-.withGraphicsState(expr, stamp = .useTheme, resetLayout = FALSE)
+.withGraphicsState(expr, stamp = .useTheme, resetLayout = FALSE, add = FALSE)
 
 .applyParFromDots(..., exclude = "cex", defaults = list())
 
@@ -62,6 +62,12 @@ for \code{\link[=stamp]{stamp()}} (e.g. \code{list(text = "...", las = 2)}).}
 \item{resetLayout}{logical; if \code{TRUE}, the layout is reset to a single
 panel (\code{layout(matrix(1))}) after successful completion. Use this in
 plot functions that set up multi-panel layouts internally.}
+
+\item{add}{logical; \code{TRUE} for calls that draw into an existing plot
+(e.g. \code{plotPyramid(..., add = TRUE)}). The margins of that plot are
+then neither restored on entry, which would move its plot region
+before the additions are drawn, nor recorded on exit: the pending
+restore is left for the next new plot.}
 
 \item{...}{user-supplied graphical parameters (the dots of the calling
 plot function).}
@@ -199,7 +205,8 @@ stay, and everything added later would be shifted. Instead, the next
 plot routed through here puts the margins back to what they were before
 this one, unless they have been changed in between (by the user, or by
 a plot outside pharos). With \code{resetLayout = TRUE} the margins are
-restored at once, as the page is reset anyway.
+restored at once, as the page is reset anyway. Calls with \code{add = TRUE}
+leave both the margins and the pending restore untouched.
 
 Warnings inside \code{expr} are raised immediately (\code{warn = 1}) so they
 appear in the context of the failing plot call rather than being

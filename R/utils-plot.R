@@ -137,6 +137,11 @@ fcol <- .pal_data$discrete$helsana
 #' @param resetLayout logical; if `TRUE`, the layout is reset to a single
 #'   panel (`layout(matrix(1))`) after successful completion. Use this in
 #'   plot functions that set up multi-panel layouts internally.
+#' @param add logical; `TRUE` for calls that draw into an existing plot
+#'   (e.g. `plotPyramid(..., add = TRUE)`). The margins of that plot are
+#'   then neither restored on entry, which would move its plot region
+#'   before the additions are drawn, nor recorded on exit: the pending
+#'   restore is left for the next new plot.
 #'
 #' @return Invisibly `NULL`; called for its side effects.
 #'
@@ -154,7 +159,8 @@ fcol <- .pal_data$discrete$helsana
 #' plot routed through here puts the margins back to what they were before
 #' this one, unless they have been changed in between (by the user, or by
 #' a plot outside pharos). With `resetLayout = TRUE` the margins are
-#' restored at once, as the page is reset anyway.
+#' restored at once, as the page is reset anyway. Calls with `add = TRUE`
+#' leave both the margins and the pending restore untouched.
 #'
 #' Warnings inside `expr` are raised immediately (`warn = 1`) so they
 #' appear in the context of the failing plot call rather than being
@@ -166,7 +172,8 @@ fcol <- .pal_data$discrete$helsana
 #'
 #' @rdname graphics-framework
 #' @export
-.withGraphicsState <- function(expr, stamp = .useTheme, resetLayout = FALSE) {
+.withGraphicsState <- function(expr, stamp = .useTheme, resetLayout = FALSE,
+                               add = FALSE) {
   
   keep <- c(
     "mar","mai","cex","cex.axis","cex.lab","cex.main","cex.sub",
@@ -181,8 +188,10 @@ fcol <- .pal_data$discrete$helsana
   )
 
   # margins left behind by the previous pharos plot (see below) go back to
-  # what they were before it, unless they have been changed since
-  if (!is.null(.plotState$left) && identical(par("mar"), .plotState$left))
+  # what they were before it, unless they have been changed since; an
+  # addition to an existing plot must keep that plot's region
+  if (!add && !is.null(.plotState$left) &&
+      identical(par("mar"), .plotState$left))
     par(mar = .plotState$before)
 
   op <- par(keep)
@@ -200,8 +209,11 @@ fcol <- .pal_data$discrete$helsana
       .plotState$left <- NULL
     } else {
       par(op[setdiff(names(op), geometry)])
-      .plotState$before <- op$mar
-      .plotState$left   <- par("mar")
+      # an addition leaves the pending restore of the plot it drew into
+      if (!add) {
+        .plotState$before <- op$mar
+        .plotState$left   <- par("mar")
+      }
     }
   })
   withr::local_options(warn = 1)
