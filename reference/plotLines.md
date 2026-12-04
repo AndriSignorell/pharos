@@ -9,6 +9,9 @@ automatically positioned legend.
 ## Usage
 
 ``` r
+plotLines(x, ...)
+
+# Default S3 method
 plotLines(
   x,
   y,
@@ -28,6 +31,9 @@ plotLines(
   stamp = .useTheme,
   ...
 )
+
+# S3 method for class 'formula'
+plotLines(formula, data = parent.frame(), subset, na.action, main = NULL, ...)
 ```
 
 ## Arguments
@@ -37,6 +43,13 @@ plotLines(
   numeric vector, matrix or data frame. If `y` is missing, `x` is
   interpreted as a matrix of series where rows correspond to x positions
   and columns to individual lines.
+
+- ...:
+
+  additional graphical parameters passed to
+  [`graphics::par()`](https://rdrr.io/r/graphics/par.html) via
+  [`.applyParFromDots()`](graphics-framework.md) and to the plotting
+  functions.
 
 - y:
 
@@ -107,12 +120,26 @@ plotLines(
   `getTheme()$stamp`. `TRUE`/`FALSE`/`NULL`, a string, or a named list
   for [`stamp()`](stamp.md).
 
-- ...:
+- formula:
 
-  additional graphical parameters passed to
-  [`graphics::par()`](https://rdrr.io/r/graphics/par.html) via
-  [`.applyParFromDots()`](graphics-framework.md) and to the plotting
-  functions.
+  a formula `y ~ x`. Several series are given as `y1 + y2 ~ x` or
+  `cbind(y1, y2) ~ x`; the left-hand side terms become the legend
+  labels.
+
+- data:
+
+  a data frame (or list) in which the variables of `formula` are
+  evaluated.
+
+- subset:
+
+  an optional expression selecting the rows of `data`.
+
+- na.action:
+
+  a function handling `NA`s. Defaults to
+  [`stats::na.pass()`](https://rdrr.io/r/stats/na.fail.html), so that
+  missing values leave gaps in the lines.
 
 ## Value
 
@@ -172,5 +199,12 @@ d <- seq(as.Date("2011-01-01"), by = "year", length.out = 9)
 s <- prop.table(matrix(runif(27, 1, 5), ncol = 3,
                        dimnames = list(NULL, c("A", "B", "C"))), 1)
 plotLines(d, s, yax = list(fmt = "%", digits = 0), xax = "yyyy")
+
+
+# formula interface
+df <- data.frame(year = 2014:2025, a = cumsum(runif(12)), b = cumsum(runif(12)))
+plotLines(a ~ year, df)
+
+plotLines(a + b ~ year, df, subset = year >= 2018)
 
 ```
