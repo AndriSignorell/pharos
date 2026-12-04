@@ -187,7 +187,7 @@ devices.</p>
 <span></span>
 <span><span class="fu">.drawBox</span><span class="op">(</span><span class="va">box</span>, defaults <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu">.withGraphicsState</span><span class="op">(</span><span class="va">expr</span>, stamp <span class="op">=</span> <span class="va">.useTheme</span>, resetLayout <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span><span class="fu">.withGraphicsState</span><span class="op">(</span><span class="va">expr</span>, stamp <span class="op">=</span> <span class="va">.useTheme</span>, resetLayout <span class="op">=</span> <span class="cn">FALSE</span>, add <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu">.applyParFromDots</span><span class="op">(</span><span class="va">...</span>, exclude <span class="op">=</span> <span class="st">"cex"</span>, defaults <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
@@ -245,6 +245,14 @@ for <code><a href="stamp.html">stamp()</a></code> (e.g. <code>list(text = "...",
 <dd><p>logical; if <code>TRUE</code>, the layout is reset to a single
 panel (<code>layout(matrix(1))</code>) after successful completion. Use this in
 plot functions that set up multi-panel layouts internally.</p></dd>
+
+
+<dt id="arg-add">add<a class="anchor" aria-label="anchor" href="#arg-add"></a></dt>
+<dd><p>logical; <code>TRUE</code> for calls that draw into an existing plot
+(e.g. <code>plotPyramid(..., add = TRUE)</code>). The margins of that plot are
+then neither restored on entry, which would move its plot region
+before the additions are drawn, nor recorded on exit: the pending
+restore is left for the next new plot.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
@@ -341,7 +349,8 @@ stay, and everything added later would be shifted. Instead, the next
 plot routed through here puts the margins back to what they were before
 this one, unless they have been changed in between (by the user, or by
 a plot outside pharos). With <code>resetLayout = TRUE</code> the margins are
-restored at once, as the page is reset anyway.</p>
+restored at once, as the page is reset anyway. Calls with <code>add = TRUE</code>
+leave both the margins and the pending restore untouched.</p>
 <p>Warnings inside <code>expr</code> are raised immediately (<code>warn = 1</code>) so they
 appear in the context of the failing plot call rather than being
 deferred to the end of the top-level call.</p>

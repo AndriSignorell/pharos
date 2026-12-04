@@ -70,7 +70,7 @@ to absorb rounding and font metric differences across devices.
 
 .drawBox(box, defaults = list())
 
-.withGraphicsState(expr, stamp = .useTheme, resetLayout = FALSE)
+.withGraphicsState(expr, stamp = .useTheme, resetLayout = FALSE, add = FALSE)
 
 .applyParFromDots(..., exclude = "cex", defaults = list())
 
@@ -128,6 +128,14 @@ to absorb rounding and font metric differences across devices.
   logical; if `TRUE`, the layout is reset to a single panel
   (`layout(matrix(1))`) after successful completion. Use this in plot
   functions that set up multi-panel layouts internally.
+
+- add:
+
+  logical; `TRUE` for calls that draw into an existing plot (e.g.
+  `plotPyramid(..., add = TRUE)`). The margins of that plot are then
+  neither restored on entry, which would move its plot region before the
+  additions are drawn, nor recorded on exit: the pending restore is left
+  for the next new plot.
 
 - ...:
 
@@ -235,7 +243,8 @@ coordinates stay, and everything added later would be shifted. Instead,
 the next plot routed through here puts the margins back to what they
 were before this one, unless they have been changed in between (by the
 user, or by a plot outside pharos). With `resetLayout = TRUE` the
-margins are restored at once, as the page is reset anyway.
+margins are restored at once, as the page is reset anyway. Calls with
+`add = TRUE` leave both the margins and the pending restore untouched.
 
 Warnings inside `expr` are raised immediately (`warn = 1`) so they
 appear in the context of the failing plot call rather than being
