@@ -10,7 +10,6 @@
   xlab = NULL,
   ylab = NULL,
   which = 2,
-  verbose = NULL,
   col = .useTheme,
   box = .useTheme,
   legend = TRUE,
@@ -57,11 +56,6 @@ issued and the panel skipped otherwise.}
 Selecting multiple panels does not change the plotting layout (no
 implicit \code{mfrow}) - arranging multiple panels on one device is
 left to the caller (e.g. \code{par(mfrow = c(2, 1))} beforehand).}
-
-\item{verbose}{integer; currently computed from
-\code{x$meta$verbose}/\code{getOption("DescTools.verbose")} for
-consistency with other \verb{plot.Desc.*} methods, but not yet
-consulted to pick a default \code{which}.}
 
 \item{col}{color specification. \code{.useTheme} (default) resolves a
 panel-appropriate default rather than one shared color, since fill

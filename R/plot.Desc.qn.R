@@ -42,10 +42,6 @@
 #'   Selecting multiple panels does not change the plotting layout (no
 #'   implicit `mfrow`) - arranging multiple panels on one device is
 #'   left to the caller (e.g. `par(mfrow = c(2, 1))` beforehand).
-#' @param verbose integer; currently computed from
-#'   `x$meta$verbose`/`getOption("DescTools.verbose")` for
-#'   consistency with other `plot.Desc.*` methods, but not yet
-#'   consulted to pick a default `which`.
 #'
 #' @param col color specification. `.useTheme` (default) resolves a
 #'   panel-appropriate default rather than one shared color, since fill
@@ -134,8 +130,7 @@ plot.Desc.qn <- function(x,
                          ylab = NULL,
                          
                          # STRUCTURE
-                         which   = 2,
-                         verbose = NULL,
+                         which = 2,
                          
                          # STYLE
                          col = .useTheme,
@@ -148,9 +143,6 @@ plot.Desc.qn <- function(x,
                          stamp = .useTheme,
                          
                          ...) {
-  
-  verbose <- verbose %||% x$meta$verbose %||%
-    getOption("DescTools.verbose", default = 2L)
   
   isBinary <- x$res$k == 2L
   

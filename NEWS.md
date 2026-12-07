@@ -9,6 +9,8 @@
   `xax = FALSE` or `yax = FALSE` instead. In `plotLines()`, `yax` was
   previously passed on as `yaxt`; `yax = "n"` is now read as a label
   format.
+- `plot()` for `Desc.table` and `Desc.qn` objects loses the argument
+  `verbose`, which never had an effect.
 
 ## New features
 
@@ -32,6 +34,10 @@
 
 ## Bug fixes
 
+- `plot()` of a one-dimensional `Desc.table` failed with "'length.out' must
+  be a finite number"; it now draws `plotCatDist()`.
+- `plotCatDist()` drew its grid lines off the axis ticks and warned that
+  "panel.first" is not a graphical parameter.
 - Default axis limits no longer use `pretty()`, which switched to a
   coarser step and added an empty band on either side: x-axis of
   `plotLines()` and `plotArea()` from 9 points on, and `plotHexbin()`.

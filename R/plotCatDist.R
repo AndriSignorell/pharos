@@ -171,14 +171,23 @@ plotCatDist <- function(
           cex   = ocex)
     }
     
+    # Bars on top of the grid. barplot() has no 'panel.first': it went on to
+    # par() with a warning, and the grid was drawn before the coordinates
+    # were set up, so its lines did not match the axis ticks.
+    bars <- function(height, col, ...) {
+      barplot(height, horiz = TRUE, space = 0.2, col = NA, border = NA, ...)
+      grid(nx = NULL, ny = NA)
+      addBars(height, col)
+    }
+    
+    addBars <- function(height, col)
+      barplot(height, horiz = TRUE, space = 0.2, col = col, border = border,
+              axes = FALSE, add = TRUE)
+    
     # ── Plot frequency ───────────────────────────────────────────
     if (type %in% c("both", "freq")) {
       
-      b <- barplot(unname(tab), horiz = TRUE, 
-                   border = border,
-                   col = col, space = 0.2,
-                   panel.first = grid(nx = NULL, ny = NA),
-                   xlab = "frequency")
+      b <- bars(unname(tab), col = col, xlab = "frequency")
       
       mtext(names(tab), side = 2, at = b, line = 1, las = 1,
             cex = par("cex.axis")*ocex)
@@ -190,19 +199,12 @@ plotCatDist <- function(
       col_ecdf <- grDevices::adjustcolor(col, alpha.f = 0.5)
       
       if (!ecdf) {
-        bp <- barplot(rev(cumsum(rev(p))), horiz = TRUE,
-                      border = border, col = col_ecdf,
-                      xlim = c(0, 1), space = 0.2,
-                      panel.first = grid(nx = NULL, ny = NA),
-                      xlab = "proportion")
-        barplot(p, horiz = TRUE, border = border, col = col,
-                space = 0.2, add = TRUE)
+        bp <- bars(rev(cumsum(rev(p))), col = col_ecdf,
+                   xlim = c(0, 1), xlab = "proportion")
+        addBars(p, col)
       } else {
-        bp <- barplot(p, horiz = TRUE,
-                      border = border, col = col,
-                      xlim = c(0, 1), space = 0.2,
-                      panel.first = grid(nx = NULL, ny = NA),
-                      xlab = "cumulative proportion")
+        bp <- bars(p, col = col,
+                   xlim = c(0, 1), xlab = "cumulative proportion")
       }
       
       if (type != "both")

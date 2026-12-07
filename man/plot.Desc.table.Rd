@@ -10,7 +10,6 @@
   xlab = NULL,
   ylab = NULL,
   which = 1,
-  verbose = NULL,
   col = .useTheme,
   box = .useTheme,
   stamp = .useTheme,
@@ -60,11 +59,6 @@ Selecting multiple panels does not change the plotting layout (no
 implicit \code{mfrow}) - as with other \verb{plot.Desc.*} methods,
 arranging multiple panels on one device is left to the caller (e.g.
 \code{par(mfrow = c(2, 1))} beforehand).}
-
-\item{verbose}{integer; currently computed from
-\code{x$meta$verbose}/\code{getOption("DescTools.verbose")} for
-consistency with other \verb{plot.Desc.*} methods, but not yet
-consulted to pick a default \code{which}.}
 
 \item{col}{color specification. \code{.useTheme} (default) resolves a
 panel-appropriate default rather than one shared color, since fill
@@ -133,7 +127,8 @@ Invisibly returns \code{x}.
 Visualises a (two-dimensional) cross-tabulation, as computed by
 \code{DescToolsX::desc()} for a categorical/categorical pair.
 Four panel types are available, selectable (and combinable) via
-\code{which}. Higher-dimensional tables (more than two margins) are not
+\code{which}. One-dimensional tables are drawn by \code{\link[=plotCatDist]{plotCatDist()}}.
+Higher-dimensional tables (more than two margins) are not
 supported; a message is issued and the call returns invisibly.
 }
 \details{
@@ -141,8 +136,9 @@ The left margin is sized automatically from the longest of: the y-axis
 label, and - for panels 1/2 - the row names of \code{tab} drawn as
 axis tick labels, so neither is ever clipped regardless of \code{which}.
 
-Only two-dimensional tables are supported. If \code{x} carries a table
-with more than two margins, a message is issued and the function returns
+A one-dimensional table has no cross-tabulation to show. It is drawn by
+\code{\link[=plotCatDist]{plotCatDist()}}, as \code{desc()} of a factor is; \code{xlab}, \code{ylab}, \code{which} and
+\code{box} have no effect then. If \code{x} carries a table with more than two margins, a message is issued and the function returns
 invisibly without drawing anything.
 }
 \examples{
@@ -159,7 +155,7 @@ plot(d, which = 2)      # mosaic plot
 }
 \seealso{
 \code{DescToolsX::desc}, \code{\link[=plotAssoc]{plotAssoc()}},
-\code{\link[=plotHeatmap]{plotHeatmap()}}, \code{\link[=plotMosaic]{plotMosaic()}},
+\code{\link[=plotCatDist]{plotCatDist()}}, \code{\link[=plotHeatmap]{plotHeatmap()}}, \code{\link[=plotMosaic]{plotMosaic()}},
 \code{\link[graphics:spineplot]{graphics::spineplot()}}
 
 Other plot.s3:

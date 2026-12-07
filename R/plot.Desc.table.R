@@ -5,7 +5,8 @@
 #' Visualises a (two-dimensional) cross-tabulation, as computed by
 #' `DescToolsX::desc()` for a categorical/categorical pair.
 #' Four panel types are available, selectable (and combinable) via
-#' `which`. Higher-dimensional tables (more than two margins) are not
+#' `which`. One-dimensional tables are drawn by [plotCatDist()].
+#' Higher-dimensional tables (more than two margins) are not
 #' supported; a message is issued and the call returns invisibly.
 #'
 #' @param x an object of class `"Desc.table"`, as returned by
@@ -48,10 +49,6 @@
 #'   implicit `mfrow`) - as with other `plot.Desc.*` methods,
 #'   arranging multiple panels on one device is left to the caller (e.g.
 #'   `par(mfrow = c(2, 1))` beforehand).
-#' @param verbose integer; currently computed from
-#'   `x$meta$verbose`/`getOption("DescTools.verbose")` for
-#'   consistency with other `plot.Desc.*` methods, but not yet
-#'   consulted to pick a default `which`.
 #'
 #' @param col color specification. `.useTheme` (default) resolves a
 #'   panel-appropriate default rather than one shared color, since fill
@@ -117,8 +114,9 @@
 #' label, and - for panels 1/2 - the row names of `tab` drawn as
 #' axis tick labels, so neither is ever clipped regardless of `which`.
 #'
-#' Only two-dimensional tables are supported. If `x` carries a table
-#' with more than two margins, a message is issued and the function returns
+#' A one-dimensional table has no cross-tabulation to show. It is drawn by
+#' [plotCatDist()], as `desc()` of a factor is; `xlab`, `ylab`, `which` and
+#' `box` have no effect then. If `x` carries a table with more than two margins, a message is issued and the function returns
 #' invisibly without drawing anything.
 #'
 #' @return Invisibly returns `x`.
@@ -135,7 +133,7 @@
 #' plot(d, which = 2)      # mosaic plot
 #'
 #' @seealso `DescToolsX::desc`, [plotAssoc()],
-#'   [plotHeatmap()], [plotMosaic()],
+#'   [plotCatDist()], [plotHeatmap()], [plotMosaic()],
 #'   [graphics::spineplot()]
 #'
 #' @family plot.s3  
@@ -160,8 +158,7 @@ plot.Desc.table <- function(x,
                             ylab = NULL,
                             
                             # STRUCTURE
-                            which   = 1,
-                            verbose = NULL,
+                            which = 1,
                             
                             # STYLE
                             col = .useTheme,
@@ -172,9 +169,6 @@ plot.Desc.table <- function(x,
                             
                             ...) {
   
-  verbose <- verbose %||% x$meta$verbose %||%
-    getOption("DescTools.verbose", default = 2L)
-  
   tab <- x$tab
   
   if (length(dim(tab)) > 2L) {
@@ -182,14 +176,22 @@ plot.Desc.table <- function(x,
     return(invisible(x))
   }
   
-  ncolTab <- ncol(tab)
-  
   # x$meta carries a single 'xname' (the deparsed expression originally
   # passed to desc(), e.g. "table(Pizza$area, Pizza$driver)") - there is
   # no y ~ x formula pair at this level, so no yname exists to invent a
   # "y ~ x" title from. The default title is simply xname itself, with a
   # panel-type suffix appended for context when multiple panels are shown.
   xName <- x$meta$xname %||% deparse(substitute(x))
+  
+  # one-dimensional table: no columns, so none of the panels below applies
+  if (length(dim(tab)) == 1L) {
+    plotCatDist(as.table(tab),
+                main  = .resolveTitle(main, default = xName, always = TRUE),
+                col   = if (identical(col, .useTheme)) "grey80" else col,
+                stamp = stamp,
+                ...)
+    return(invisible(x))
+  }
   
   .panelDefault <- function(label) sprintf("%s (%s)", xName, label)
   
@@ -228,10 +230,10 @@ plot.Desc.table <- function(x,
     # differs by panel: panel 1 draws spineplot(t(tab)) and panel 3 passes
     # swap = TRUE to plotMosaic() - both fill by the ROWS of tab. Panel 2
     # passes tab untransposed, filling by the columns. Sizing everything
-    # from ncolTab (as previously) made the ramp run over the x-axis
+    # from the columns (as previously) made the ramp run over the x-axis
     # levels instead of the stack segments in panels 1/3.
     colRowDefault <- colorRampPalette(c("grey30", "grey90"))(nrow(tab))
-    colColDefault <- colorRampPalette(c("grey30", "grey90"))(ncolTab)
+    colColDefault <- colorRampPalette(c("grey30", "grey90"))(ncol(tab))
     
     resolveCol <- function(default) {
       if (identical(col, .useTheme)) default else col
