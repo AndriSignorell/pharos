@@ -3,6 +3,7 @@
 Visualises a (two-dimensional) cross-tabulation, as computed by
 `DescToolsX::desc()` for a categorical/categorical pair. Four panel
 types are available, selectable (and combinable) via `which`.
+One-dimensional tables are drawn by [`plotCatDist()`](plotCatDist.md).
 Higher-dimensional tables (more than two margins) are not supported; a
 message is issued and the call returns invisibly.
 
@@ -16,7 +17,6 @@ plot(
   xlab = NULL,
   ylab = NULL,
   which = 1,
-  verbose = NULL,
   col = .useTheme,
   box = .useTheme,
   stamp = .useTheme,
@@ -91,13 +91,6 @@ plot(
   implicit `mfrow`) - as with other `plot.Desc.*` methods, arranging
   multiple panels on one device is left to the caller (e.g.
   `par(mfrow = c(2, 1))` beforehand).
-
-- verbose:
-
-  integer; currently computed from
-  `x$meta$verbose`/`getOption("DescTools.verbose")` for consistency with
-  other `plot.Desc.*` methods, but not yet consulted to pick a default
-  `which`.
 
 - col:
 
@@ -205,14 +198,17 @@ The left margin is sized automatically from the longest of: the y-axis
 label, and - for panels 1/2 - the row names of `tab` drawn as axis tick
 labels, so neither is ever clipped regardless of `which`.
 
-Only two-dimensional tables are supported. If `x` carries a table with
-more than two margins, a message is issued and the function returns
+A one-dimensional table has no cross-tabulation to show. It is drawn by
+[`plotCatDist()`](plotCatDist.md), as `desc()` of a factor is; `xlab`,
+`ylab`, `which` and `box` have no effect then. If `x` carries a table
+with more than two margins, a message is issued and the function returns
 invisibly without drawing anything.
 
 ## See also
 
 `DescToolsX::desc`, [`plotAssoc()`](plotAssoc.md),
-[`plotHeatmap()`](plotHeatmap.md), [`plotMosaic()`](plotMosaic.md),
+[`plotCatDist()`](plotCatDist.md), [`plotHeatmap()`](plotHeatmap.md),
+[`plotMosaic()`](plotMosaic.md),
 [`graphics::spineplot()`](https://rdrr.io/r/graphics/spineplot.html)
 
 Other plot.s3: [`plot.BlandAltman()`](plot.BlandAltman.md),

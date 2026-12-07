@@ -8,11 +8,13 @@
 </script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Plot Method for Categorical-Categorical Desc Objects — plot.Desc.table"><meta name="description" content="Visualises a (two-dimensional) cross-tabulation, as computed by
 DescToolsX::desc() for a categorical/categorical pair.
 Four panel types are available, selectable (and combinable) via
-which. Higher-dimensional tables (more than two margins) are not
+which. One-dimensional tables are drawn by plotCatDist().
+Higher-dimensional tables (more than two margins) are not
 supported; a message is issued and the call returns invisibly."><meta property="og:description" content="Visualises a (two-dimensional) cross-tabulation, as computed by
 DescToolsX::desc() for a categorical/categorical pair.
 Four panel types are available, selectable (and combinable) via
-which. Higher-dimensional tables (more than two margins) are not
+which. One-dimensional tables are drawn by plotCatDist().
+Higher-dimensional tables (more than two margins) are not
 supported; a message is issued and the call returns invisibly."><meta property="og:image" content="/logo.png"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
@@ -21,7 +23,7 @@ supported; a message is issued and the call returns invisibly."><meta property="
 
     <a class="navbar-brand me-2" href="../index.html">pharos</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.14</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.15</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -59,7 +61,8 @@ supported; a message is issued and the call returns invisibly."><meta property="
     <p>Visualises a (two-dimensional) cross-tabulation, as computed by
 <code>DescToolsX::desc()</code> for a categorical/categorical pair.
 Four panel types are available, selectable (and combinable) via
-<code>which</code>. Higher-dimensional tables (more than two margins) are not
+<code>which</code>. One-dimensional tables are drawn by <code><a href="plotCatDist.html">plotCatDist()</a></code>.
+Higher-dimensional tables (more than two margins) are not
 supported; a message is issued and the call returns invisibly.</p>
     </div>
 
@@ -72,7 +75,6 @@ supported; a message is issued and the call returns invisibly.</p>
 <span>  xlab <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  ylab <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  which <span class="op">=</span> <span class="fl">1</span>,</span>
-<span>  verbose <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  col <span class="op">=</span> <span class="va">.useTheme</span>,</span>
 <span>  box <span class="op">=</span> <span class="va">.useTheme</span>,</span>
 <span>  stamp <span class="op">=</span> <span class="va">.useTheme</span>,</span>
@@ -143,13 +145,6 @@ Default.</p></dd>
 implicit <code>mfrow</code>) - as with other <code>plot.Desc.*</code> methods,
 arranging multiple panels on one device is left to the caller (e.g.
 <code>par(mfrow = c(2, 1))</code> beforehand).</p></dd>
-
-
-<dt id="arg-verbose">verbose<a class="anchor" aria-label="anchor" href="#arg-verbose"></a></dt>
-<dd><p>integer; currently computed from
-<code>x$meta$verbose</code>/<code>getOption("DescTools.verbose")</code> for
-consistency with other <code>plot.Desc.*</code> methods, but not yet
-consulted to pick a default <code>which</code>.</p></dd>
 
 
 <dt id="arg-col">col<a class="anchor" aria-label="anchor" href="#arg-col"></a></dt>
@@ -244,14 +239,15 @@ or <code><a href="plotHeatmap.html">plotHeatmap()</a></code>, depending on the s
     <p>The left margin is sized automatically from the longest of: the y-axis
 label, and - for panels 1/2 - the row names of <code>tab</code> drawn as
 axis tick labels, so neither is ever clipped regardless of <code>which</code>.</p>
-<p>Only two-dimensional tables are supported. If <code>x</code> carries a table
-with more than two margins, a message is issued and the function returns
+<p>A one-dimensional table has no cross-tabulation to show. It is drawn by
+<code><a href="plotCatDist.html">plotCatDist()</a></code>, as <code>desc()</code> of a factor is; <code>xlab</code>, <code>ylab</code>, <code>which</code> and
+<code>box</code> have no effect then. If <code>x</code> carries a table with more than two margins, a message is issued and the function returns
 invisibly without drawing anything.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p><code>DescToolsX::desc</code>, <code><a href="plotAssoc.html">plotAssoc()</a></code>,
-<code><a href="plotHeatmap.html">plotHeatmap()</a></code>, <code><a href="plotMosaic.html">plotMosaic()</a></code>,
+<code><a href="plotCatDist.html">plotCatDist()</a></code>, <code><a href="plotHeatmap.html">plotHeatmap()</a></code>, <code><a href="plotMosaic.html">plotMosaic()</a></code>,
 <code><a href="https://rdrr.io/r/graphics/spineplot.html" class="external-link">graphics::spineplot()</a></code></p>
 <p>Other plot.s3:
 <code><a href="plot.BlandAltman.html">plot.BlandAltman()</a></code>,

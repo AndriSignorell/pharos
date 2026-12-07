@@ -19,7 +19,7 @@ a numeric/categorical pair. Five panel types are available, selectable
 
     <a class="navbar-brand me-2" href="../index.html">pharos</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.14</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.15</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -69,7 +69,6 @@ a numeric/categorical pair. Five panel types are available, selectable
 <span>  xlab <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  ylab <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  which <span class="op">=</span> <span class="fl">2</span>,</span>
-<span>  verbose <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  col <span class="op">=</span> <span class="va">.useTheme</span>,</span>
 <span>  box <span class="op">=</span> <span class="va">.useTheme</span>,</span>
 <span>  legend <span class="op">=</span> <span class="cn">TRUE</span>,</span>
@@ -137,13 +136,6 @@ issued and the panel skipped otherwise.</p></dd>
 </dl><p>Selecting multiple panels does not change the plotting layout (no
 implicit <code>mfrow</code>) - arranging multiple panels on one device is
 left to the caller (e.g. <code>par(mfrow = c(2, 1))</code> beforehand).</p></dd>
-
-
-<dt id="arg-verbose">verbose<a class="anchor" aria-label="anchor" href="#arg-verbose"></a></dt>
-<dd><p>integer; currently computed from
-<code>x$meta$verbose</code>/<code>getOption("DescTools.verbose")</code> for
-consistency with other <code>plot.Desc.*</code> methods, but not yet
-consulted to pick a default <code>which</code>.</p></dd>
 
 
 <dt id="arg-col">col<a class="anchor" aria-label="anchor" href="#arg-col"></a></dt>

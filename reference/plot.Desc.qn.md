@@ -15,7 +15,6 @@ plot(
   xlab = NULL,
   ylab = NULL,
   which = 2,
-  verbose = NULL,
   col = .useTheme,
   box = .useTheme,
   legend = TRUE,
@@ -90,13 +89,6 @@ plot(
   Selecting multiple panels does not change the plotting layout (no
   implicit `mfrow`) - arranging multiple panels on one device is left to
   the caller (e.g. `par(mfrow = c(2, 1))` beforehand).
-
-- verbose:
-
-  integer; currently computed from
-  `x$meta$verbose`/`getOption("DescTools.verbose")` for consistency with
-  other `plot.Desc.*` methods, but not yet consulted to pick a default
-  `which`.
 
 - col:
 

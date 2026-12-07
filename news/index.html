@@ -13,7 +13,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">pharos</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.14</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.15</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -51,6 +51,8 @@
 <div class="section level3">
 <h3 id="breaking-changes-development-version">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-development-version"></a></h3>
 <ul><li>The plot functions that now take <code>xax</code>/<code>yax</code> draw their axes themselves. Passing <code>xaxt</code> or <code>yaxt</code> through <code>...</code> therefore fails with “formal argument matched by multiple actual arguments”; use <code>xax = FALSE</code> or <code>yax = FALSE</code> instead. In <code><a href="../reference/plotLines.html">plotLines()</a></code>, <code>yax</code> was previously passed on as <code>yaxt</code>; <code>yax = "n"</code> is now read as a label format.</li>
+<li>
+<code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> for <code>Desc.table</code> and <code>Desc.qn</code> objects loses the argument <code>verbose</code>, which never had an effect.</li>
 </ul></div>
 <div class="section level3">
 <h3 id="new-features-development-version">New features<a class="anchor" aria-label="anchor" href="#new-features-development-version"></a></h3>
@@ -61,7 +63,11 @@
 </ul></div>
 <div class="section level3">
 <h3 id="bug-fixes-development-version">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
-<ul><li>Default axis limits no longer use <code><a href="https://rdrr.io/r/base/pretty.html" class="external-link">pretty()</a></code>, which switched to a coarser step and added an empty band on either side: x-axis of <code><a href="../reference/plotLines.html">plotLines()</a></code> and <code><a href="../reference/plotArea.html">plotArea()</a></code> from 9 points on, and <code><a href="../reference/plotHexbin.html">plotHexbin()</a></code>. <code><a href="../reference/plotFreqDist.html">plotFreqDist()</a></code> takes its limits from the histogram breaks.</li>
+<ul><li>
+<code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> of a one-dimensional <code>Desc.table</code> failed with “‘length.out’ must be a finite number”; it now draws <code><a href="../reference/plotCatDist.html">plotCatDist()</a></code>.</li>
+<li>
+<code><a href="../reference/plotCatDist.html">plotCatDist()</a></code> drew its grid lines off the axis ticks and warned that “panel.first” is not a graphical parameter.</li>
+<li>Default axis limits no longer use <code><a href="https://rdrr.io/r/base/pretty.html" class="external-link">pretty()</a></code>, which switched to a coarser step and added an empty band on either side: x-axis of <code><a href="../reference/plotLines.html">plotLines()</a></code> and <code><a href="../reference/plotArea.html">plotArea()</a></code> from 9 points on, and <code><a href="../reference/plotHexbin.html">plotHexbin()</a></code>. <code><a href="../reference/plotFreqDist.html">plotFreqDist()</a></code> takes its limits from the histogram breaks.</li>
 <li>
 <code><a href="../reference/plotBubble.html">plotBubble()</a></code> computes its default limits from the data and the bubble radii, so bubbles at the edges are no longer clipped.</li>
 <li>An axis specification with unknown or abbreviated names (<code>list(d = 0)</code>) now warns instead of silently ignoring them; the <code><a href="../reference/plotBar.html">plotBar()</a></code> example used such abbreviations and is corrected.</li>

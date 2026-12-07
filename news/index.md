@@ -10,6 +10,9 @@
   `xax = FALSE` or `yax = FALSE` instead. In
   [`plotLines()`](../reference/plotLines.md), `yax` was previously
   passed on as `yaxt`; `yax = "n"` is now read as a label format.
+- [`plot()`](https://rdrr.io/r/graphics/plot.default.html) for
+  `Desc.table` and `Desc.qn` objects loses the argument `verbose`, which
+  never had an effect.
 
 ### New features
 
@@ -52,6 +55,13 @@
 
 ### Bug fixes
 
+- [`plot()`](https://rdrr.io/r/graphics/plot.default.html) of a
+  one-dimensional `Desc.table` failed with “‘length.out’ must be a
+  finite number”; it now draws
+  [`plotCatDist()`](../reference/plotCatDist.md).
+- [`plotCatDist()`](../reference/plotCatDist.md) drew its grid lines off
+  the axis ticks and warned that “panel.first” is not a graphical
+  parameter.
 - Default axis limits no longer use
   [`pretty()`](https://rdrr.io/r/base/pretty.html), which switched to a
   coarser step and added an empty band on either side: x-axis of
