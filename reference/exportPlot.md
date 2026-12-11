@@ -158,7 +158,7 @@ f <- plot(1:10, main = "Demo") |>
   exportPlot(file.path(tempdir(), "demo"), type = c("png", "pdf"),
              width = 4, create = TRUE, screen = FALSE)
 f
-#> [1] "/tmp/Rtmp80CTuV/demo.png" "/tmp/Rtmp80CTuV/demo.pdf"
+#> [1] "/tmp/RtmpGF5fy8/demo.png" "/tmp/RtmpGF5fy8/demo.pdf"
 file.exists(f)
 #> [1] TRUE TRUE
 unlink(f)

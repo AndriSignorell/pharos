@@ -23,6 +23,7 @@ style(
   width = NULL,
   align = NULL,
   lang = NULL,
+  sigDigits = NULL,
   label = NULL,
   ...
 )
@@ -120,6 +121,18 @@ print(x, ...)
   be either `"local"` for current locale or `"en"` for english. If left
   to `NULL`, the option `DescToolsX.lang` is used, falling back to
   `"en"`
+
+- sigDigits:
+
+  integer, the number of significant digits, as an alternative to
+  `digits`. Every value is rounded to this number of significant digits
+  and shown with exactly the decimals they need, trailing zeros
+  included: `fm(c(0.012345, 1, 32363), sigDigits = 2)` gives `"0.012"`,
+  `"1.0"`, `"32000"`. Use it for columns whose values differ by orders
+  of magnitude, such as counts from 10 to 100'000. Cannot be combined
+  with `digits`; available for plain numbers, `fmt = "%"` and
+  `fmt = "e"` (digits of the mantissa), not for the other special
+  formats.
 
 - label:
 
@@ -280,7 +293,7 @@ fm(314.1563, fmt=num.sty)
 #> [1] 314.16
 
 fm(Sys.Date(), fmt=dat.sty)
-#> [1] 12, 07 2026
+#> [1] 12, 11 2026
 
 # remove the option again
 options(nob.sty=NULL)

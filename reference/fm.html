@@ -23,7 +23,7 @@ less technical, but still flexible interface."><meta property="og:image" content
 
     <a class="navbar-brand me-2" href="../index.html">pharos</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.15</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.16</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -82,6 +82,7 @@ less technical, but still flexible interface.</p>
 <span>  width <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  align <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  lang <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  sigDigits <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span>
 <span></span>
@@ -100,6 +101,7 @@ less technical, but still flexible interface.</p>
 <span>  width <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  align <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  lang <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  sigDigits <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span>
 <span></span>
@@ -118,6 +120,7 @@ less technical, but still flexible interface.</p>
 <span>  width <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  align <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  lang <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  sigDigits <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span>
 <span></span>
@@ -136,6 +139,7 @@ less technical, but still flexible interface.</p>
 <span>  width <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  align <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  lang <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  sigDigits <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span>
 <span></span>
@@ -154,6 +158,7 @@ less technical, but still flexible interface.</p>
 <span>  width <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  align <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  lang <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  sigDigits <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span>
 <span></span>
@@ -172,6 +177,7 @@ less technical, but still flexible interface.</p>
 <span>  width <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  align <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  lang <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  sigDigits <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
@@ -263,6 +269,17 @@ to the function <code><a href="strAlign.html">strAlign()</a></code> as argument 
 Can be either <code>"local"</code> for current locale or <code>"en"</code> for english.
 If left to <code>NULL</code>, the option <code>DescToolsX.lang</code> is used, falling
 back to <code>"en"</code></p></dd>
+
+
+<dt id="arg-sigdigits">sigDigits<a class="anchor" aria-label="anchor" href="#arg-sigdigits"></a></dt>
+<dd><p>integer, the number of significant digits, as an
+alternative to <code>digits</code>. Every value is rounded to this number of
+significant digits and shown with exactly the decimals they need,
+trailing zeros included: <code>fm(c(0.012345, 1, 32363), sigDigits = 2)</code> gives
+<code>"0.012"</code>, <code>"1.0"</code>, <code>"32000"</code>. Use it for columns whose values differ by
+orders of magnitude, such as counts from 10 to 100'000. Cannot be combined
+with <code>digits</code>; available for plain numbers, <code>fmt = "%"</code> and <code>fmt = "e"</code>
+(digits of the mantissa), not for the other special formats.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
@@ -381,6 +398,10 @@ different functions or Styles by column.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [11] 314.159%     3141.593%    31415.927%   314159.265%  3141592.654%</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [16] 3.142e+07%   3.142e+08%   3.142e+09%   3.142e+10%   3.142e+11%  </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [21] 3.142e+12%  </span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># significant instead of fixed digits</span></span></span>
+<span class="r-in"><span><span class="fu">fm</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.012345</span>, <span class="fl">1</span>, <span class="fl">15.7</span>, <span class="fl">32363</span><span class="op">)</span>, sigDigits <span class="op">=</span> <span class="fl">2</span>, bigMark <span class="op">=</span> <span class="st">"'"</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.012  1.0    16     32'000</span>
 <span class="r-in"><span><span class="fu">fm</span><span class="op">(</span><span class="va">x</span>, digits<span class="op">=</span><span class="fl">4</span>, sci<span class="op">=</span><span class="fl">4</span>, leadDigits<span class="op">=</span><span class="fl">0</span>, width<span class="op">=</span><span class="fl">9</span>, align<span class="op">=</span><span class="st">"."</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  [1]     3.1416e-10     3.1416e-09     3.1416e-08     3.1416e-07     3.1416e-06</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  [6]     3.1416e-05      .0003          .0031          .0314          .3142    </span>

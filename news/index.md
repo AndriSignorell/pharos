@@ -16,6 +16,23 @@
 
 ### New features
 
+- [`fm()`](../reference/fm.md) gains `sigDigits`, the number of
+  significant digits as an alternative to the fixed `digits`: every
+  value is rounded to that many significant digits and keeps its
+  trailing zeros (`fm(c(0.012345, 1, 32363), sigDigits = 2)` gives
+  `"0.012"`, `"1.0"`, `"32000"`). It works for plain numbers,
+  `fmt = "%"` and `fmt = "e"`, in all methods of
+  [`fm()`](../reference/fm.md) and in
+  [`style()`](../reference/style.md); it cannot be combined with
+  `digits`. In a call with a Style, `digits` replaces the Style’s
+  `sigDigits` and vice versa. The argument comes last, before `...`, so
+  that positional calls of [`fm()`](../reference/fm.md) keep their
+  meaning.
+
+- `fmCI(sigDigits = )` rounds the estimate and its bounds to one decimal
+  position, set by the estimate: `fmCI(c(15.7, 3.2, 72), sigDigits = 2)`
+  gives `"16 [3, 72]"`.
+
 - Axis specification `xax`/`yax` throughout:
   [`plotLines()`](../reference/plotLines.md),
   [`plotArea()`](../reference/plotArea.md),
@@ -45,9 +62,11 @@
   [`axis()`](https://rdrr.io/r/graphics/axis.html)
   (`yax = list(fmt = "%", digits = 0, las = 1)`). An `at` in the list
   sets the tick positions.
+
 - Date axes: for a `Date` or `POSIXct` x, ticks fall on calendar
   boundaries and can be labelled with the date patterns of
   [`fm()`](../reference/fm.md) (`xax = "yyyy"`).
+
 - [`outDir()`](../reference/outDir.md) returns the output directory set
   by the option `pharos.outDir`, or a path within it, e.g.
   `exportPlot(file = outDir("Figure 1"))`. Absolute paths, `..`

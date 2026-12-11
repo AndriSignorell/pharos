@@ -13,7 +13,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">pharos</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.15</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.16</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -80,6 +80,15 @@ is <code>`"%s [%s, %s]"`</code> for <code>&lt;est&gt; [&lt;lci&gt;, &lt;uci&gt;]
     <p>a formatted string</p>
     </div>
     <div class="section level2">
+    <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
+    <p>With <code>sigDigits</code>, the estimate and its bounds are rounded to the same
+decimal position, the one that gives the estimate <code>sigDigits</code> significant
+digits: <code>fmCI(c(15.7, 3.2, 72), sigDigits = 2)</code> gives <code>"16 [3, 72]"</code>, not
+<code>"16 [3.2, 72]"</code>. Without an estimate (<code>x</code> of length 2) the larger bound
+in absolute value sets the position. A matrix or data frame is formatted
+row by row, each row with its own position.</p>
+    </div>
+    <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p><code><a href="fm.html">fm()</a></code></p>
 <p>Other format:
@@ -101,6 +110,12 @@ is <code>`"%s [%s, %s]"`</code> for <code>&lt;est&gt; [&lt;lci&gt;, &lt;uci&gt;]
 <span class="r-in"><span><span class="co"># user defined template (note the double percent code)</span></span></span>
 <span class="r-in"><span><span class="fu">fmCI</span><span class="op">(</span><span class="va">x</span>, template<span class="op">=</span><span class="st">"%s (95%%-CI %s-%s)"</span>, digits<span class="op">=</span><span class="fl">1</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] "2.1 (95%-CI 1.5-3.8)"</span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># significant digits, one decimal position for estimate and bounds</span></span></span>
+<span class="r-in"><span><span class="fu">fmCI</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">15.7</span>, <span class="fl">3.2</span>, <span class="fl">72.0</span><span class="op">)</span>, sigDigits <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "16 [3, 72]"</span>
+<span class="r-in"><span><span class="fu">fmCI</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">4845.4</span>, <span class="fl">4557.0</span>, <span class="fl">5148.7</span><span class="op">)</span>, sigDigits <span class="op">=</span> <span class="fl">2</span>, bigMark <span class="op">=</span> <span class="st">"'"</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "4'800 [4'600, 5'100]"</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># in higher datastructures</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/tapply.html" class="external-link">tapply</a></span><span class="op">(</span><span class="va">warpbreaks</span><span class="op">$</span><span class="va">breaks</span>, <span class="va">warpbreaks</span><span class="op">$</span><span class="va">wool</span>, </span></span>

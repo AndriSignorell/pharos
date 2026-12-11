@@ -17,7 +17,7 @@ and easily change or modify them later."><meta property="og:image" content="/log
 
     <a class="navbar-brand me-2" href="../index.html">pharos</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.15</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.16</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -75,6 +75,7 @@ and easily change or modify them later.</p>
 <span>  width <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  align <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  lang <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  sigDigits <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  label <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span>
@@ -173,6 +174,17 @@ to the function <code><a href="strAlign.html">strAlign()</a></code> as argument 
 Can be either <code>"local"</code> for current locale or <code>"en"</code> for english.
 If left to <code>NULL</code>, the option <code>DescToolsX.lang</code> is used, falling
 back to <code>"en"</code></p></dd>
+
+
+<dt id="arg-sigdigits">sigDigits<a class="anchor" aria-label="anchor" href="#arg-sigdigits"></a></dt>
+<dd><p>integer, the number of significant digits, as an
+alternative to <code>digits</code>. Every value is rounded to this number of
+significant digits and shown with exactly the decimals they need,
+trailing zeros included: <code>fm(c(0.012345, 1, 32363), sigDigits = 2)</code> gives
+<code>"0.012"</code>, <code>"1.0"</code>, <code>"32000"</code>. Use it for columns whose values differ by
+orders of magnitude, such as counts from 10 to 100'000. Cannot be combined
+with <code>digits</code>; available for plain numbers, <code>fmt = "%"</code> and <code>fmt = "e"</code>
+(digits of the mantissa), not for the other special formats.</p></dd>
 
 
 <dt id="arg-label">label<a class="anchor" aria-label="anchor" href="#arg-label"></a></dt>
@@ -322,7 +334,7 @@ package (e.g. <code><a href="plotHeatmap.html">plotHeatmap()</a></code>) and by 
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 314.16</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu"><a href="fm.html">fm</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Sys.time.html" class="external-link">Sys.Date</a></span><span class="op">(</span><span class="op">)</span>, fmt<span class="op">=</span><span class="va">dat.sty</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 12, 07 2026</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 12, 11 2026</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># remove the option again</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">options</a></span><span class="op">(</span>nob.sty<span class="op">=</span><span class="cn">NULL</span><span class="op">)</span></span></span>
