@@ -23,6 +23,7 @@ fm(
   width = NULL,
   align = NULL,
   lang = NULL,
+  sigDigits = NULL,
   ...
 )
 
@@ -40,6 +41,7 @@ fm(
   width = NULL,
   align = NULL,
   lang = NULL,
+  sigDigits = NULL,
   ...
 )
 
@@ -57,6 +59,7 @@ fm(
   width = NULL,
   align = NULL,
   lang = NULL,
+  sigDigits = NULL,
   ...
 )
 
@@ -74,6 +77,7 @@ fm(
   width = NULL,
   align = NULL,
   lang = NULL,
+  sigDigits = NULL,
   ...
 )
 
@@ -91,6 +95,7 @@ fm(
   width = NULL,
   align = NULL,
   lang = NULL,
+  sigDigits = NULL,
   ...
 )
 
@@ -108,6 +113,7 @@ fm(
   width = NULL,
   align = NULL,
   lang = NULL,
+  sigDigits = NULL,
   ...
 )
 }
@@ -170,6 +176,15 @@ to the function \code{\link[=strAlign]{strAlign()}} as argument \code{sep}.}
 Can be either \code{"local"} for current locale or \code{"en"} for english.
 If left to \code{NULL}, the option \code{DescToolsX.lang} is used, falling
 back to \code{"en"}}
+
+\item{sigDigits}{integer, the number of significant digits, as an
+alternative to \code{digits}. Every value is rounded to this number of
+significant digits and shown with exactly the decimals they need,
+trailing zeros included: \code{fm(c(0.012345, 1, 32363), sigDigits = 2)} gives
+\code{"0.012"}, \code{"1.0"}, \code{"32000"}. Use it for columns whose values differ by
+orders of magnitude, such as counts from 10 to 100'000. Cannot be combined
+with \code{digits}; available for plain numbers, \code{fmt = "\%"} and \code{fmt = "e"}
+(digits of the mantissa), not for the other special formats.}
 
 \item{\dots}{additional arguments passed to methods or to a formatting
 function supplied through \code{fmt}}
@@ -298,6 +313,9 @@ gettextf("Report generated on \%s",
 x <- pi * 10^(-10:10)
 
 fm(x, digits=3, fmt="\%")
+
+# significant instead of fixed digits
+fm(c(0.012345, 1, 15.7, 32363), sigDigits = 2, bigMark = "'")
 fm(x, digits=4, sci=4, leadDigits=0, width=9, align=".")
 
 

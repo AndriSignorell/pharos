@@ -132,6 +132,14 @@
 #' mantissa. Negative numbers of digits round to
 #' a power of ten (`digits=-2` would round to the nearest hundred) for
 #' standard numeric formats; engineering formats require nonnegative values
+#' @param sigDigits integer, the number of significant digits, as an
+#' alternative to `digits`. Every value is rounded to this number of
+#' significant digits and shown with exactly the decimals they need,
+#' trailing zeros included: `fm(c(0.012345, 1, 32363), sigDigits = 2)` gives
+#' `"0.012"`, `"1.0"`, `"32000"`. Use it for columns whose values differ by
+#' orders of magnitude, such as counts from 10 to 100'000. Cannot be combined
+#' with `digits`; available for plain numbers, `fmt = "%"` and `fmt = "e"`
+#' (digits of the mantissa), not for the other special formats.
 #' @param leadDigits number of leading zeros. `leadDigits=3` would make sure
 #' that at least 3 digits on the left side will be printed, say `3.4` will
 #' be printed as `003.4`. Setting `leadDigits` to `0` will yield
@@ -196,6 +204,9 @@
 #' x <- pi * 10^(-10:10)
 #' 
 #' fm(x, digits=3, fmt="%")
+#'
+#' # significant instead of fixed digits
+#' fm(c(0.012345, 1, 15.7, 32363), sigDigits = 2, bigMark = "'")
 #' fm(x, digits=4, sci=4, leadDigits=0, width=9, align=".")
 #' 
 #' 
@@ -239,7 +250,7 @@ fm <- function(x, digits = NULL, leadDigits = NULL,
                naForm = NULL, zeroForm = NULL,
                fmt = NULL, pThreshold = NULL,
                width = NULL, align = NULL,
-               lang = NULL, ...) {
+               lang = NULL, sigDigits = NULL, ...) {
   UseMethod("fm")
 }
 
@@ -252,7 +263,7 @@ fm.default <- function(x, digits = NULL, leadDigits = NULL, sci = NULL,
                        naForm = NULL, zeroForm = NULL,
                        fmt = NULL, pThreshold = NULL,
                        width = NULL, align = NULL,
-                       lang = NULL, ...) {
+                       lang = NULL, sigDigits = NULL, ...) {
 
   specialFormats <- c("*", "p", "p*", "eng", "engabb", "e", "%", "frac")
 
@@ -298,11 +309,22 @@ fm.default <- function(x, digits = NULL, leadDigits = NULL, sci = NULL,
       setdiff(names(formals(fm.default)), c("x", "fmt", "..."))
     )
 
+    given <- character()
     for (arg in supplied) {
       value <- get(arg, inherits = FALSE)
-      if (!is.null(value))
+      if (!is.null(value)) {
         styleArgs[[arg]] <- value
+        given <- c(given, arg)
+      }
     }
+
+    # digits and sigDigits are two ways of saying the same thing: the one
+    # given in the call replaces the other one of the Style, instead of the
+    # two colliding as "give either 'digits' or 'sigDigits'"
+    if ("digits" %in% given && !"sigDigits" %in% given)
+      styleArgs[["sigDigits"]] <- NULL
+    if ("sigDigits" %in% given && !"digits" %in% given)
+      styleArgs[["digits"]] <- NULL
 
     styleArgs[["x"]] <- NULL
 
@@ -366,6 +388,17 @@ fm.default <- function(x, digits = NULL, leadDigits = NULL, sci = NULL,
   }
 
   .validateScalar(digits, "digits", integer = TRUE)
+  .validateScalar(sigDigits, "sigDigits", integer = TRUE, lower = 1)
+  if (!is.null(digits) && !is.null(sigDigits))
+    stop("give either 'digits' or 'sigDigits', not both", call. = FALSE)
+  # significant digits are defined for plain numbers, percentages and the
+  # mantissa of "e"; a p-value, stars, fractions or an engineering mantissa
+  # (1 to 999) have their own rules
+  if (!is.null(sigDigits) && !is.null(fmt) && !is.function(fmt) &&
+      !inherits(fmt, "Style") && fmt %in% specialFormats &&
+      !fmt %in% c("%", "e"))
+    stop(gettextf("'sigDigits' is not available for fmt = \"%s\"", fmt),
+         call. = FALSE)
   .validateScalar(leadDigits, "leadDigits", integer = TRUE, lower = 0)
   .validateScalar(sci, "sci")
   .validateScalar(bigMark, "bigMark", mode = "character")
@@ -479,7 +512,10 @@ fm.default <- function(x, digits = NULL, leadDigits = NULL, sci = NULL,
     result <- as.character(values)
 
   } else if (is.null(fmt)) {
-    if (is.null(digits)) digits <- max(.countDecimals(values))
+    if (!is.null(sigDigits))
+      digits <- .sigDecimals(values, sigDigits, sci)
+    else if (is.null(digits))
+      digits <- max(.countDecimals(values))
 
     result <- formatNum_cpp(values, digits = digits, leadDigits = leadDigits,
                         bigMark = bigMark, sciSmall = -sci, sciBig = sci)
@@ -496,10 +532,15 @@ fm.default <- function(x, digits = NULL, leadDigits = NULL, sci = NULL,
                           leadDigits = leadDigits, bigMark = bigMark),
       "engabb" = .formatEngabb(values, digits = digits,
                                 leadDigits = leadDigits, bigMark = bigMark),
-      "e" = formatNum_cpp(values, digits = digits, leadDigits = leadDigits,
+      "e" = formatNum_cpp(values,
+                       digits = if (is.null(sigDigits)) digits
+                                else as.integer(sigDigits - 1L),
+                       leadDigits = leadDigits,
                        bigMark = bigMark, sciSmall = 0, sciBig = 0),
       "%" = paste0(
-        formatNum_cpp(values * 100, digits = digits %||% 1L,
+        formatNum_cpp(values * 100,
+                  digits = if (is.null(sigDigits)) digits %||% 1L
+                           else .sigDecimals(values * 100, sigDigits, sci),
                   leadDigits = leadDigits, bigMark = bigMark,
                   sciSmall = -sci, sciBig = sci),
         "%"
@@ -542,7 +583,7 @@ fm.data.frame <- function(x,
                           naForm = NULL, zeroForm = NULL,
                           fmt = NULL, pThreshold = NULL,
                           width = NULL, align = NULL,
-                          lang = NULL, ...) {
+                          lang = NULL, sigDigits = NULL, ...) {
   
   n <- ncol(x)
   
@@ -559,7 +600,8 @@ fm.data.frame <- function(x,
     pThreshold      = pThreshold,
     width      = width,
     align      = align,
-    lang       = lang
+    lang       = lang,
+    sigDigits  = sigDigits
   )
   
   ## drop NULL arguments
@@ -596,14 +638,16 @@ fm.data.frame <- function(x,
 fm.matrix <- function(x, digits = NULL, leadDigits = NULL, sci = NULL, 
                       bigMark = NULL, decMark = NULL, naForm = NULL, 
                       zeroForm = NULL, fmt = NULL, pThreshold = NULL, 
-                      width = NULL, align = NULL, lang = NULL, ...) {
+                      width = NULL, align = NULL, lang = NULL,
+                      sigDigits = NULL, ...) {
   dn <- dimnames(x)
   d  <- dim(x)
   result <- fm.default(x = as.vector(x), digits = digits, sci = sci, 
                        bigMark = bigMark, leadDigits = leadDigits, 
                        zeroForm = zeroForm, naForm = naForm, fmt = fmt, 
                        align = align, width = width, lang = lang, 
-                       pThreshold = pThreshold, decMark = decMark, ...)
+                       pThreshold = pThreshold, decMark = decMark,
+                       sigDigits = sigDigits, ...)
   
   # No padding to a common width: a matrix is formatted exactly like the
   # vector of its entries. Padding was once added here for the console, but
@@ -626,7 +670,8 @@ fm.matrix <- function(x, digits = NULL, leadDigits = NULL, sci = NULL,
 fm.table <- function(x, digits = NULL, leadDigits = NULL, sci = NULL,
                      bigMark = NULL, decMark = NULL, naForm = NULL, 
                      zeroForm = NULL, fmt = NULL, pThreshold = NULL,
-                     width = NULL, align = NULL, lang = NULL, ...) {
+                     width = NULL, align = NULL, lang = NULL,
+                     sigDigits = NULL, ...) {
   
   dn <- dimnames(x)
   d  <- dim(x)
@@ -634,7 +679,8 @@ fm.table <- function(x, digits = NULL, leadDigits = NULL, sci = NULL,
                        bigMark = bigMark, leadDigits = leadDigits,
                        zeroForm = zeroForm, naForm = naForm, fmt = fmt,
                        align = align, width = width, lang = lang,
-                       pThreshold = pThreshold, decMark = decMark, ...)
+                       pThreshold = pThreshold, decMark = decMark,
+                       sigDigits = sigDigits, ...)
   
   # cell by cell, without a common width - see fm.matrix(). A table prints
   # unquoted by itself; print(..., right = TRUE) lines it up.
@@ -650,14 +696,16 @@ fm.table <- function(x, digits = NULL, leadDigits = NULL, sci = NULL,
 fm.ftable <- function(x, digits = NULL, leadDigits = NULL, sci = NULL,
                       bigMark = NULL, decMark = NULL, naForm = NULL, 
                       zeroForm = NULL, fmt = NULL, pThreshold = NULL,
-                      width = NULL, align = NULL, lang = NULL, ...) {
+                      width = NULL, align = NULL, lang = NULL,
+                      sigDigits = NULL, ...) {
   
   # convert ftable first to matrix, then to data.frame in order to
   # apply recycled arguments columnwise, which is a common need
   res <- fm(as.data.frame(as.matrix(x)), digits = digits, sci = sci, 
             bigMark = bigMark, leadDigits = leadDigits, zeroForm = zeroForm, 
             naForm = naForm, fmt = fmt, align = align, width = width, 
-            lang = lang, pThreshold = pThreshold, decMark = decMark, ...)
+            lang = lang, pThreshold = pThreshold, decMark = decMark,
+            sigDigits = sigDigits, ...)
   
   m <- as.matrix(res)
   x[] <- m[seq_len(prod(dim(x)))]
@@ -689,6 +737,28 @@ fm.ftable <- function(x, digits = NULL, leadDigits = NULL, sci = NULL,
 .asColumnArgument <- function(x) {
   if (is.function(x) || inherits(x, "Style")) return(list(x))
   as.list(x)
+}
+
+
+# Decimals per value that show 'sig' significant digits; passed to
+# formatNum_cpp(), which takes one 'digits' per element. The magnitude is
+# taken after rounding, so that 9.96 with two digits becomes "10" and not
+# "10.0"; trailing zeros are kept ("1.0"), and a negative count rounds to a
+# power of ten (123456 -> "120000"). Zero counts as magnitude 0 ("0.0").
+# Values that formatNum_cpp() prints in scientific notation (|x| >= 10^sci
+# or < 10^-sci) get sig - 1 decimals of the mantissa instead.
+#' @noRd
+.sigDecimals <- function(x, sig, sci) {
+  r   <- signif(x, sig)
+  ok  <- is.finite(r) & r != 0
+  mag <- rep.int(0, length(x))
+  mag[ok] <- floor(log10(abs(r[ok])))
+  d <- as.integer(sig - 1 - mag)
+  lg <- rep.int(0, length(x))
+  lg[ok] <- log10(abs(x[ok]))
+  isSci <- ok & (lg >= sci | lg < -sci)
+  d[isSci] <- as.integer(sig - 1)
+  d
 }
 
 

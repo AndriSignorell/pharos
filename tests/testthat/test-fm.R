@@ -184,18 +184,18 @@ test_that(".formatDateTime: literal characters pass through", {
 })
 
 test_that(".formatDateTime: strict=TRUE rejects 'yyy'", {
-  expect_error(.formatDateTime(d1, "yyy"), regex = "yyy|yyyy")
+  expect_error(.formatDateTime(d1, "yyy"), regexp = "yyy|yyyy")
 })
 
 test_that(".formatDateTime: strict=TRUE rejects unknown alpha token", {
-  expect_error(.formatDateTime(d1, "dd/MM/yyyy Z"), regex = "Unknown|token")
+  expect_error(.formatDateTime(d1, "dd/MM/yyyy Z"), regexp = "Unknown|token")
 })
 
 test_that(".formatDateTime: strict=TRUE requires t with 12h format", {
   expect_error(.formatDateTime(
     as.POSIXct("2024-03-05 14:30:00"),
     "hh:mm"
-  ), regex = "AM/PM|12-hour|tt")
+  ), regexp = "AM/PM|12-hour|tt")
 })
 
 test_that(".formatDateTime: POSIXct HH:mm:ss", {

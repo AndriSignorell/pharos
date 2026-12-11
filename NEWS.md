@@ -14,6 +14,19 @@
 
 ## New features
 
+- `fm()` gains `sigDigits`, the number of significant digits as an
+  alternative to the fixed `digits`: every value is rounded to that many
+  significant digits and keeps its trailing zeros
+  (`fm(c(0.012345, 1, 32363), sigDigits = 2)` gives `"0.012"`, `"1.0"`,
+  `"32000"`). It works for plain numbers, `fmt = "%"` and `fmt = "e"`,
+  in all methods of `fm()` and in `style()`; it cannot be combined with
+  `digits`. In a call with a Style, `digits` replaces the Style's
+  `sigDigits` and vice versa. The argument comes last, before `...`, so
+  that positional calls of `fm()` keep their meaning.
+- `fmCI(sigDigits = )` rounds the estimate and its bounds to one decimal
+  position, set by the estimate: `fmCI(c(15.7, 3.2, 72), sigDigits = 2)`
+  gives `"16 [3, 72]"`.
+
 - Axis specification `xax`/`yax` throughout: `plotLines()`, `plotArea()`,
   `plotXY()`, `plotBox()`, `plotViolin()`, `plotDensBox()`, `plotECDF()`,
   `plotLift()`, `plotMiss()`, `plotRidge()`, `plotFacet()`,

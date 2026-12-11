@@ -22,6 +22,14 @@ a formatted string
 \description{
 Format confidence intervals using a flexible template.
 }
+\details{
+With \code{sigDigits}, the estimate and its bounds are rounded to the same
+decimal position, the one that gives the estimate \code{sigDigits} significant
+digits: \code{fmCI(c(15.7, 3.2, 72), sigDigits = 2)} gives \code{"16 [3, 72]"}, not
+\code{"16 [3.2, 72]"}. Without an estimate (\code{x} of length 2) the larger bound
+in absolute value sets the position. A matrix or data frame is formatted
+row by row, each row with its own position.
+}
 \examples{
 
 x <- c(est=2.1, lci=1.5, uci=3.8)
@@ -30,6 +38,10 @@ x <- c(est=2.1, lci=1.5, uci=3.8)
 fmCI(x)
 # user defined template (note the double percent code)
 fmCI(x, template="\%s (95\%\%-CI \%s-\%s)", digits=1)
+
+# significant digits, one decimal position for estimate and bounds
+fmCI(c(15.7, 3.2, 72.0), sigDigits = 2)
+fmCI(c(4845.4, 4557.0, 5148.7), sigDigits = 2, bigMark = "'")
 
 # in higher datastructures
 tapply(warpbreaks$breaks, warpbreaks$wool, 

@@ -165,6 +165,7 @@ style <- function( x, digits = NULL, leadDigits = NULL, sci = NULL
                    , fmt = NULL, pThreshold = NULL
                    , width = NULL, align = NULL
                    , lang = NULL
+                   , sigDigits = NULL
                    , label = NULL
                    , ...){
   
