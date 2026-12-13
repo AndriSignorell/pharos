@@ -48,6 +48,9 @@
 #'   The element `panel.last` adds to the histogram after it is drawn:
 #'   a function without arguments or a quoted call, e.g.
 #'   `list(panel.last = quote(abline(v = 0, lty = 2)))`.
+#'   With `freq = TRUE` the bars show counts; density and fitted curve are
+#'   scaled by `n` times the class width to match. They are left out, with
+#'   a warning, if the classes are of unequal width.
 #' @param dens controls the kernel density curve. `TRUE` (default)
 #'   draws a curve via [stats::density()]; a list overrides
 #'   specific arguments (e.g. `list(bw = 0.1, col = "red")`).
@@ -221,13 +224,13 @@ plotFreqDist <- function(x,
   # or a one-sided formula in x; the formula is evaluated in its own
   # environment, so local variables of the calling function resolve
   # without any string evaluation (design rules §2.3).
-  .drawCurve <- function(args) {
+  .drawCurve <- function(args, scale = 1) {
     f <- .curveFun(args$expr)
     xx <- seq.int(args$from %||% par("usr")[1],
                   args$to   %||% par("usr")[2],
                   length.out = args$n %||% 101)
     args[c("expr", "n", "add", "from", "to")] <- NULL
-    do.call("lines", c(list(x = xx, y = f(xx)), args))
+    do.call("lines", c(list(x = xx, y = f(xx) * scale), args))
   }
   
   
@@ -407,6 +410,26 @@ plotFreqDist <- function(x,
         
         if (do.hist) {
           
+          # The unit of the y-axis is fixed before the limits: with
+          # freq = TRUE the bars are counts, and density and fitted curve are
+          # scaled by n * class width to match. Limits taken from the
+          # densities cut every bar off. With unequal class widths there is
+          # no common scale; the curves are left out then.
+          freq      <- isTRUE(hist_args$freq)
+          yScale    <- 1
+          if (freq) {
+            widths <- diff(x.hist$breaks)
+            if (isTRUE(all.equal(widths, rep(widths[1L], length(widths))))) {
+              yScale <- length(x) * widths[1L]
+            } else if (add.dens || add.dcurve) {
+              warning("density and fitted curve are not drawn with ",
+                      "'freq = TRUE' and unequal class widths", call. = FALSE)
+              add.dens   <- FALSE
+              add.dcurve <- FALSE
+            }
+          }
+          yBars <- if (freq) x.hist$counts else x.hist$density
+          
           if (add.dens) {
             x.dens <- tryCatch(
               .densityBounded(
@@ -420,8 +443,9 @@ plotFreqDist <- function(x,
             if (is.null(x.dens)) {
               add.dens <- FALSE
             } else if (is.null(hist_args[["ylim"]])) {
+              x.dens$y <- x.dens$y * yScale
               hist_args[["ylim"]] <-
-                range(pretty(c(0, max(c(x.dens$y, x.hist$density)))))
+                range(pretty(c(0, max(c(x.dens$y, yBars)))))
             }
           }
           
@@ -450,7 +474,7 @@ plotFreqDist <- function(x,
                   lty = dens_args$lty)
           
           if (add.dcurve)
-            .drawCurve(curve_args)
+            .drawCurve(curve_args, scale = yScale)
           
           if (add.rug)
             do.call("rug", rug_args)

@@ -135,13 +135,15 @@ fcol <- .pal_data$discrete$helsana
 #'   expression (used as the stamp text itself), or a list of arguments
 #'   for [pharos::stamp()] (e.g. `list(text = "...", las = 2)`).
 #' @param resetLayout logical; if `TRUE`, the layout is reset to a single
-#'   panel (`layout(matrix(1))`) after successful completion. Use this in
+#'   panel (`layout(matrix(1))`) on exit, also after an error. Use this in
 #'   plot functions that set up multi-panel layouts internally.
 #' @param add logical; `TRUE` for calls that draw into an existing plot
 #'   (e.g. `plotPyramid(..., add = TRUE)`). The margins of that plot are
 #'   then neither restored on entry, which would move its plot region
 #'   before the additions are drawn, nor recorded on exit: the pending
-#'   restore is left for the next new plot.
+#'   restore is left for the next new plot. In `.applyParFromDots()`,
+#'   parameters that change the plot region (margins, figure and outer
+#'   region) are then not applied from any tier.
 #'
 #' @return Invisibly `NULL`; called for its side effects.
 #'
@@ -166,9 +168,13 @@ fcol <- .pal_data$discrete$helsana
 #' appear in the context of the failing plot call rather than being
 #' deferred to the end of the top-level call.
 #'
-#' The success flag `ok` ensures that neither the stamp nor the layout
-#' reset fires when `expr` throws: a half-drawn plot is not stamped, and
-#' the (possibly user-owned) layout is left untouched for inspection.
+#' The success flag `ok` ensures that the stamp does not fire when `expr`
+#' throws: a half-drawn plot is not stamped. The graphical parameters and,
+#' with `resetLayout = TRUE`, the layout and outer margins are restored
+#' after an error as well.
+#'
+#' The pending restore of the margins is kept per graphics device, so a
+#' plot on one device never restores margins recorded on another.
 #'
 #' @rdname graphics-framework
 #' @export
@@ -187,12 +193,16 @@ fcol <- .pal_data$discrete$helsana
     #,"oma", "omi"
   )
 
-  # margins left behind by the previous pharos plot (see below) go back to
-  # what they were before it, unless they have been changed since; an
-  # addition to an existing plot must keep that plot's region
-  if (!add && !is.null(.plotState$left) &&
-      identical(par("mar"), .plotState$left))
-    par(mar = .plotState$before)
+  # margins left behind by the previous pharos plot on this device (see
+  # below) go back to what they were before it, unless they have been
+  # changed since; an addition to an existing plot must keep that plot's
+  # region
+  curMar <- par("mar")              # opens a device if none is open
+  dev    <- .plotStateDevice()
+  left   <- .plotState[[dev$key]]
+  if (!add && !is.null(left) && identical(left$din, dev$din) &&
+      identical(curMar, left$left) && !.freshDevice(left))
+    par(mar = left$before)
 
   op <- par(keep)
   # a function that resets the layout owns the whole page, so its outer
@@ -204,15 +214,17 @@ fcol <- .pal_data$discrete$helsana
   geometry <- c("mar", "mai", "plt", "pty")
   
   withr::defer({
-    if (resetLayout) {
-      par(op)
-      .plotState$left <- NULL
-    } else {
-      par(op[setdiff(names(op), geometry)])
-      # an addition leaves the pending restore of the plot it drew into
-      if (!add) {
-        .plotState$before <- op$mar
-        .plotState$left   <- par("mar")
+    # the device may have been closed (or switched) inside expr
+    if (dev.cur() == dev$num) {
+      if (resetLayout) {
+        par(op)
+        .plotState[[dev$key]] <- NULL
+      } else {
+        par(op[setdiff(names(op), geometry)])
+        # an addition leaves the pending restore of the plot it drew into
+        if (!add)
+          .plotState[[dev$key]] <- list(before = op$mar, left = par("mar"),
+                                        din = dev$din, usr = par("usr"))
       }
     }
   })
@@ -229,7 +241,9 @@ fcol <- .pal_data$discrete$helsana
     if (ok)
       tryCatch(do.call(pharos::stamp, stampArgs), error = function(e) NULL)
     
-    if (ok && resetLayout) {
+    # the page is reset after an error as well: a failed multi-panel plot
+    # must not leave its split page to the next plot
+    if (resetLayout && dev.cur() == dev$num) {
       # 'stamp' here refers to the exported pharos::stamp() function, not
       # the local formal argument 'stamp' of this call - R's function
       # lookup skips non-functions in call position, so the name resolves
@@ -289,7 +303,13 @@ fcol <- .pal_data$discrete$helsana
 #'
 #' @rdname graphics-framework
 #' @export
-.applyParFromDots <- function(..., exclude = "cex", defaults = list()) {
+.applyParFromDots <- function(..., exclude = "cex", defaults = list(),
+                              add = FALSE) {
+
+  # an addition to an existing plot must not move its plot region: the
+  # geometry is then left alone in all tiers
+  if (add)
+    exclude <- union(exclude, .geometryPar)
 
   patch_fourpar <- function(new_val, old_val, pname) {
 
@@ -314,6 +334,8 @@ fcol <- .pal_data$discrete$helsana
 
     if (useExclude && !is.null(exclude))
       args <- args[!names(args) %in% exclude]
+    else if (add)
+      args <- args[!names(args) %in% .geometryPar]
 
     if (!length(args)) return(invisible())
 
@@ -871,5 +893,27 @@ fcol <- .pal_data$discrete$helsana
 
 # Margins that .withGraphicsState() left in place after the last plot
 # ('left') and the ones before it ('before'), to undo them when the next
-# plot starts.
+# plot on the same device starts. One entry per device, keyed by its number
+# and type; entries of closed devices are dropped. A device number reused
+# for a new device of the same type is told apart by its size ('din'), its
+# margins and, if size and margins match, by its user coordinates: a device
+# on which nothing has been plotted yet still has the default c(0, 1, 0, 1).
 .plotState <- new.env(parent = emptyenv())
+
+# Graphical parameters that move the plot region; left alone with add = TRUE
+.geometryPar <- c("mar", "mai", "plt", "pty", "pin", "fig", "fin",
+                  "oma", "omi", "omd", "mfrow", "mfcol", "mfg")
+
+.freshDevice <- function(left) {
+  usr <- par("usr")
+  identical(usr, c(0, 1, 0, 1)) && !identical(usr, left$usr)
+}
+
+.plotStateDevice <- function() {
+  open <- dev.list()
+  keys <- paste(open, names(open), sep = ":")
+  rm(list = setdiff(ls(.plotState, all.names = TRUE), keys), envir = .plotState)
+  num <- dev.cur()
+  list(num = num, key = paste(num, names(num), sep = ":"),
+       din = par("din"))
+}

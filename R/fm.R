@@ -480,7 +480,8 @@ fm.default <- function(x, digits = NULL, leadDigits = NULL, sci = NULL,
     return(noquote(result))
   }
 
-  zero <- if (isNumber) isZero(values) else rep.int(FALSE, length(values))
+  # exact zeros only: isZero()'s tolerance replaced 1e-12 by zeroForm too
+  zero <- if (isNumber) values == 0 else rep.int(FALSE, length(values))
 
   if (is.function(fmt)) {
     result <- do.call(fmt, c(list(values), dots))
@@ -851,6 +852,27 @@ fm.ftable <- function(x, digits = NULL, leadDigits = NULL, sci = NULL,
 }
 
 
+# The threshold of fm(fmt = "p") as it is printed: exact with up to 'maxSig'
+# significant digits, otherwise rounded up to 'maxSig', so that the printed
+# bound is never below the threshold.
+.thresholdBound <- function(x, maxSig = 7L) {
+  k <- .sigDigitsExact(x)
+  if (k <= maxSig)
+    return(list(value = signif(x, k), sig = k))
+  s <- 10^(maxSig - 1L - floor(log10(x)))
+  list(value = ceiling(x * s * (1 - 4 * .Machine$double.eps)) / s, sig = maxSig)
+}
+
+
+# The smallest number of significant digits (at most 15) that reproduces x
+.sigDigitsExact <- function(x) {
+  for (k in seq_len(15L))
+    if (abs(signif(x, k) - x) <= 4 * .Machine$double.eps * abs(x))
+      return(k)
+  15L
+}
+
+
 .formatPval <- function(x, pThreshold = 0.001, digits = 3,
                         leadDigits = 1) {
   invalid <- is.na(x) | !is.finite(x) | x < 0 | x > 1
@@ -878,13 +900,23 @@ fm.ftable <- function(x, digits = NULL, leadDigits = NULL, sci = NULL,
   }
 
   if (any(below)) {
-    # The label needs at least the decimals of the threshold itself: with
-    # digits = 2 the default threshold was printed as "< 0.00".
-    threshold <- if (log10(pThreshold) >= -3) {
-      fm(pThreshold, digits = max(digits, .countDecimals(pThreshold)),
+    # The bound printed must be the threshold itself or lie above it, else
+    # "< bound" is false for p just below the threshold. Its precision is
+    # therefore taken from the threshold, not from getOption("digits") or
+    # the digits of regular p-values: a threshold with up to 7 significant
+    # digits is shown exactly, a longer one (0.05/7) rounded up to 7.
+    # Rounding to one mantissa decimal printed "< 1.2e-04" for 1.234e-4,
+    # format() printed "< 0.007142857" for 0.05/7.
+    b <- .thresholdBound(pThreshold)
+    e <- floor(log10(b$value))
+    threshold <- if (e >= -3) {
+      # at least the decimals of 'digits': the default threshold stays
+      # "< 0.001" with digits = 3 and is not cut to "< 0.00" with digits = 2
+      fm(b$value, digits = max(digits, b$sig - 1L - e),
          leadDigits = leadDigits)
     } else {
-      fm(pThreshold, digits = 1L, fmt = "e", leadDigits = leadDigits)
+      fm(b$value, digits = max(1L, b$sig - 1L), fmt = "e",
+         leadDigits = leadDigits)
     }
     result[below] <- gettextf("< %s", threshold)
   }

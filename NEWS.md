@@ -25,7 +25,14 @@
   that positional calls of `fm()` keep their meaning.
 - `fmCI(sigDigits = )` rounds the estimate and its bounds to one decimal
   position, set by the estimate: `fmCI(c(15.7, 3.2, 72), sigDigits = 2)`
-  gives `"16 [3, 72]"`.
+  gives `"16 [3, 72]"`. The position is counted on the
+  percentage scale with `fmt = "%"` (`"16% [12%, 20%]"`), and in scientific
+  notation each mantissa gets the decimals that reach it
+  (`"1.6e+08 [1.2e+08, 2.0e+08]"`). Whether a value is shown in scientific
+  notation is decided for each value, as in `fm()`
+  (`fmCI(c(950, 820, 1230), sigDigits = 2, sci = 3)` gives
+  `"950 [820, 1.23e+03]"`). A Style in `fmt` (`style(fmt = "%")`, also with
+  its own `sigDigits`) is treated like the direct arguments.
 
 - Axis specification `xax`/`yax` throughout: `plotLines()`, `plotArea()`,
   `plotXY()`, `plotBox()`, `plotViolin()`, `plotDensBox()`, `plotECDF()`,
@@ -64,6 +71,51 @@
   `legend()`, ...) were shifted, as the plot region was reset on exit while
   the user coordinates stayed. The region now stays as drawn and is undone
   when the next plot starts, unless the margins have been changed in between.
+- `lines.lm()` drew the fit of `y ~ x - 1` one unit to the left, as the
+  whole right-hand side was evaluated as the abscissa; `y ~ stats::poly(x, 2)`
+  gave three x values for six predictions. The abscissa now comes from the
+  model terms.
+- `plotQQ(datax = TRUE)` swapped only the points: band and reference line
+  were computed from the theoretical quantiles as sample, and the axis titles
+  stayed. Fit and band are now computed once and only the drawing swaps.
+- `plotTimeSeries()` ignored `maxLag` and labelled lag k at lag k - 1; `...`
+  now reaches the series plot as documented.
+- `fm(fmt = "p")` and `"p*"` rounded `pThreshold` and could print a false
+  inequality (`< 1.2e-04` for `p = 1.232e-4` with threshold `1.234e-4`,
+  `< 0.007142857` for a Bonferroni threshold of `0.05/7`). The threshold is
+  now shown exactly up to 7 significant digits and rounded up beyond,
+  independent of `getOption("digits")`. `zeroForm` replaces exact zeros
+  only, no longer values such as `1e-12`.
+- `fm()` printed `"inf."` for finite extremes in fixed notation
+  (`fm(1e308, sci = 400, digits = 2)`).
+- `plotFreqDist(hist = list(freq = TRUE))` cut off all bars at the height of
+  the density. Counts are now supported; density and fitted curve are scaled
+  to match, and left out with a warning for unequal class widths.
+- `plotBox()` computed the overall mean and the value axis from all values,
+  including those without a group; the vector method now uses the same cases
+  as the formula method. Unequal lengths of `x` and `groups` are an error.
+- With `add = TRUE`, `plotECDF()`, `plotDens()`, `plotQQ()`, `plotFun()`,
+  `plotBubble()`, `plotRidge()`, `plotViolin()`, `plotTernary()`,
+  `plotPolar()` and `plotLines()` changed the margins of the existing plot,
+  so that the additions were shifted. They now leave its geometry alone
+  and are not stamped. `plotLines(add = TRUE)` failed altogether.
+- A failed multi-panel plot (`plotFreqDist()`, `plotCatDist()`,
+  `plotDensBox()`) left its split page behind. The pending margin restore
+  is kept per graphics device and no longer carries margins from one device
+  to another, nor to a device reopened under the same number.
+- Reversed date axes (`xlim = rev(range(d))`) lost all calendar ticks.
+- `plotECDF(yax = list(at = ...))` ignored the given positions.
+- `plotCor()`, `plotWeb()` and `plotMiss(cluster = TRUE)` returned `NULL`
+  instead of the documented values; `plotMiss(cluster = TRUE)` failed for a
+  single variable.
+- `plotBar(connLines = TRUE)` started the connecting lines at the edges of
+  bars of width 1 whatever `width` was, and failed for a one-row matrix.
+  `plotBar(axes = FALSE)` failed with "matched by multiple actual arguments".
+- `plotFun()` took the first variable of the expression as the running
+  variable (`pi` in `y ~ sin(2*pi*x)`), mirrored the x-limits to the y-axis
+  of Cartesian functions (`y ~ 100 + x` was out of view), joined the points
+  on both sides of a pole and failed for a constant parametric coordinate.
+  Non-finite values now interrupt the curve and are returned as `NA`.
 
   
 # pharos 0.1.2

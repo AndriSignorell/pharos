@@ -198,21 +198,33 @@ lines.lmlog <- function(
 }
 
 
-.getPlotX <- function(model, rawx) {
+.getPlotX <- function(model, rawx, predictor = names(rawx)[1L]) {
   
-  rhs <- formula(model)[[3]]
+  # The abscissa is taken from the terms, not from the right-hand side as a
+  # whole: evaluating y ~ x - 1 arithmetically shifted the curve by one, and
+  # y ~ x + I(x^2) gave x + x^2. A single transformed term is drawn against
+  # its transformed values (y ~ log(x) as in plot(y ~ log(x))); several terms,
+  # multi-column bases (poly(), stats::poly(), splines) and anything that
+  # does not yield one value per grid point are drawn against the raw
+  # predictor.
+  raw   <- rawx[[predictor]]
+  terms <- attr(terms(model), "term.labels")
+  if (length(terms) != 1L)
+    return(raw)
   
-  # Only a single, transformed term is drawn against its transformed values
-  # (y ~ log(x) as in plot(y ~ log(x))). A polynomial is drawn against x:
-  # evaluating the whole right-hand side of y ~ x + I(x^2) computed x + x^2
-  # as the x-coordinates.
-  singleTerm <- length(attr(terms(formula(model)), "term.labels")) == 1L
-  isPoly     <- is.call(rhs) && identical(rhs[[1]], as.name("poly"))
+  expr <- str2lang(terms)
+  if (is.name(expr))
+    return(raw)
   
-  if (singleTerm && !isPoly)
-    eval(rhs, rawx)
+  tx <- tryCatch(
+    eval(expr, rawx, environment(formula(model))),
+    error = function(e) NULL
+  )
+  
+  if (is.numeric(tx) && is.null(dim(tx)) && length(tx) == length(raw))
+    as.numeric(tx)
   else
-    rawx
+    raw
   
 }
 
@@ -276,7 +288,7 @@ lines.lmlog <- function(
   
   fit <- predict(x, newdata = rawx)
   
-  newx <- .getPlotX(x, rawx)
+  newx <- .getPlotX(x, rawx, predictor = pred)
   
   # conf.level only, see .bandLevel(): with the whole spec, every graphical
   # parameter other than col/border reached .calcInterval()

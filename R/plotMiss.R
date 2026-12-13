@@ -118,7 +118,7 @@ plotMiss <- function(
       orderIndex <- order.dendrogram(
                        as.dendrogram(hclust(dist(missingIndex * 1), 
                                              method = "mcquitty")))
-      missingIndex <- missingIndex[orderIndex, ]
+      missingIndex <- missingIndex[orderIndex, , drop = FALSE]
       res <- orderIndex
     } else {
       res <- NULL
@@ -143,9 +143,10 @@ plotMiss <- function(
                                             100 * miss/nrow(missingIndex))),
           at = (1:n)-0.5, las=1, adj = 0, line = 1, cex = cex)
 
-  invisible(res)
-  
   }, stamp = stamp)
+  
+  # .withGraphicsState() returns NULL, the result is handed on here
+  invisible(res)
   
 }
 

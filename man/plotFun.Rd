@@ -40,10 +40,11 @@ as given.}
 \item{xlab, ylab}{labels for the axes.}
 
 \item{xlim, ylim}{numeric vectors of length 2 defining axis limits.
-For Cartesian functions, \code{xlim} defaults to \code{c(from, to)}.
-For polar and parametric plots, limits are derived from the data.
-If only \code{xlim} is supplied for polar/parametric plots, \code{ylim}
-mirrors it (ensures \code{asp=1} renders correctly).}
+For Cartesian functions, \code{xlim} defaults to \code{c(from, to)} and \code{ylim}
+to the range of the finite function values.
+For polar and parametric plots, limits are derived from the data and
+drawn with \code{asp = 1}. If only \code{xlim} is supplied for polar/parametric
+plots, \code{ylim} mirrors it (ensures \code{asp=1} renders correctly).}
 
 \item{xax, yax}{control the x- and the y-axis. \code{NULL} (default) draws
 the axis with default settings, \code{FALSE} suppresses it. A string is
@@ -84,8 +85,9 @@ resolves to \code{getTheme()$stamp}. \code{TRUE}/\code{FALSE}/
 \code{\link[graphics:par]{graphics::par()}} via the internal framework.}
 }
 \value{
-Invisibly returns a list with components \code{x} and \code{y}
-(the plotted coordinates after finite filtering).
+Invisibly returns a list with components \code{x} and \code{y}, the
+plotted coordinates on the grid, with \code{NA} where the function is not
+finite.
 }
 \description{
 Flexible plotting of mathematical functions in Cartesian, polar, and
@@ -98,6 +100,14 @@ The function automatically detects the type of input:
 \item \strong{Polar:} \code{r ~ f(phi)} or \code{r ~ f(theta)}
 \item \strong{Parametric:} \code{list(x ~ f(t), y ~ g(t))}
 }
+
+The running variable is \code{x}, \code{phi}/\code{theta} or \code{t} (alias \code{z})
+respectively; other names in the expression are parameters, taken from
+\code{args} or the environment of the formula (\code{pi}, a loop variable). If
+the expression has no \code{x}, its single unbound variable runs instead. A
+constant (\code{y ~ 1}) spans the whole grid. Points where the function is
+not finite interrupt the curve; a pole between two grid points is not
+detected.
 
 Additional parameters fixed for the expression can be passed via
 \code{args}.

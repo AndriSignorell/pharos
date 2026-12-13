@@ -21,7 +21,7 @@
 
 .withGraphicsState(expr, stamp = .useTheme, resetLayout = FALSE, add = FALSE)
 
-.applyParFromDots(..., exclude = "cex", defaults = list())
+.applyParFromDots(..., exclude = "cex", defaults = list(), add = FALSE)
 
 .marTop(main)
 
@@ -60,14 +60,16 @@ expression (used as the stamp text itself), or a list of arguments
 for \code{\link[=stamp]{stamp()}} (e.g. \code{list(text = "...", las = 2)}).}
 
 \item{resetLayout}{logical; if \code{TRUE}, the layout is reset to a single
-panel (\code{layout(matrix(1))}) after successful completion. Use this in
+panel (\code{layout(matrix(1))}) on exit, also after an error. Use this in
 plot functions that set up multi-panel layouts internally.}
 
 \item{add}{logical; \code{TRUE} for calls that draw into an existing plot
 (e.g. \code{plotPyramid(..., add = TRUE)}). The margins of that plot are
 then neither restored on entry, which would move its plot region
 before the additions are drawn, nor recorded on exit: the pending
-restore is left for the next new plot.}
+restore is left for the next new plot. In \code{.applyParFromDots()},
+parameters that change the plot region (margins, figure and outer
+region) are then not applied from any tier.}
 
 \item{...}{user-supplied graphical parameters (the dots of the calling
 plot function).}
@@ -212,9 +214,13 @@ Warnings inside \code{expr} are raised immediately (\code{warn = 1}) so they
 appear in the context of the failing plot call rather than being
 deferred to the end of the top-level call.
 
-The success flag \code{ok} ensures that neither the stamp nor the layout
-reset fires when \code{expr} throws: a half-drawn plot is not stamped, and
-the (possibly user-owned) layout is left untouched for inspection.
+The success flag \code{ok} ensures that the stamp does not fire when \code{expr}
+throws: a half-drawn plot is not stamped. The graphical parameters and,
+with \code{resetLayout = TRUE}, the layout and outer margins are restored
+after an error as well.
+
+The pending restore of the margins is kept per graphics device, so a
+plot on one device never restores margins recorded on another.
 
 \enumerate{
 \item \strong{Theme \code{par}} (\code{getTheme()$par}) -- global styling, lowest tier.

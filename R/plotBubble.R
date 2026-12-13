@@ -188,7 +188,7 @@ plotBubble.default <- function(
 
   .withGraphicsState({
 
-    .applyParFromDots(...,
+    .applyParFromDots(..., add = add,
                       defaults=list(
                         mar=c(left=5, top=.marTop(naIf(main, ""))),
                         col.axis = "grey40",
@@ -255,7 +255,7 @@ plotBubble.default <- function(
       border = d.frm$border
     )
 
-  }, stamp = stamp)
+  }, stamp = if (add) FALSE else stamp, add = add)
 
   invisible(d.frm)
 

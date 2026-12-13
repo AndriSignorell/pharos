@@ -240,7 +240,7 @@ plotDens.default <- function(
   
   .withGraphicsState({
     
-    .applyParFromDots(...,
+    .applyParFromDots(..., add = add,
                       defaults = list(
                         mar = c(
                           left  = 5.1,
@@ -286,7 +286,7 @@ plotDens.default <- function(
     
     .densLegend(legend, names(groups), col, lwd, lty)
     
-  }, stamp=stamp)
+  }, stamp = if (add) FALSE else stamp, add = add)
   
   invisible(NULL)
 }
@@ -415,7 +415,7 @@ plotDens.default <- function(
   
   .withGraphicsState({
     
-    .applyParFromDots(...,
+    .applyParFromDots(..., add = add,
                       defaults = list(
                         mar = c(
                           left  = 5.1,
@@ -475,7 +475,7 @@ plotDens.default <- function(
     .densLegend(legend, lev, col, lwd, lty,
                 x = if (mean(rightEnd) > 0.5) "bottomright" else "topright")
     
-  }, stamp=stamp)
+  }, stamp = if (add) FALSE else stamp, add = add)
   
   invisible(NULL)
 }

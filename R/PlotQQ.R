@@ -155,26 +155,31 @@ plotQQ <- function(
     main <- .resolveTitle(main, default = gettextf("Q-Q-Plot (%s)",
                                          deparse(substitute(qFun))[1L]))
     
-    .applyParFromDots(..., 
+    .applyParFromDots(..., add = add, 
                       defaults=list(
                         mar      = c(left = 5, top=.marTop(main)),  # default
                         col.axis = "grey40", 
                         fg       = "grey30")       # border inherits from here
     ) 
     
-    xlab <- xlab %||% "Theoretical Quantiles"
-    ylab <- ylab %||% "Sample Quantiles"
+    # Sample and theoretical quantiles are kept apart: fit, band and
+    # reference line are computed once in the standard orientation, datax
+    # only exchanges the coordinates when drawing. Swapping x and y up front
+    # handed the theoretical quantiles to the band and the line as "sample".
+    smp <- sort(x)
+    tq  <- qFun(stats::ppoints(smp))
     
-    y <- sort(x)
-    p <- stats::ppoints(y)
-    x <- qFun(p)
+    xy <- function(tx, sy) if (datax) list(x = sy, y = tx) else list(x = tx, y = sy)
     
-    if(datax){
-      # Should data values be on the x-axis?
-      xy <- x
-      x <- y
-      y <- xy
-    }
+    # only automatic titles follow the axes
+    labTheo <- "Theoretical Quantiles"
+    labSmp  <- "Sample Quantiles"
+    xlab <- xlab %||% (if (datax) labSmp else labTheo)
+    ylab <- ylab %||% (if (datax) labTheo else labSmp)
+    
+    pts <- xy(tq, smp)
+    x <- pts$x
+    y <- pts$y
     
     
     # --------------------------------
@@ -214,10 +219,11 @@ plotQQ <- function(
                       col    = addOpacity(getTheme()$twin[1], 0.25), 
                       border = NA,
                       ci     = .create.qqplot.fit.confidence.interval(
-                        y, distribution = qFun, 
-                        conf=confLevel, conf.method = "pointwise")
+                        smp, distribution = qFun, 
+                        conf=confLevel, conf.method = "pointwise"),
+                      datax  = datax
                     ),
-                    forbidden = "ci",
+                    forbidden = c("ci", "datax"),
                     warn = TRUE
     )    
     
@@ -236,17 +242,19 @@ plotQQ <- function(
       .drawQQline,
       qqline,
       defaults = list(
-        y     = y,
+        y     = smp,
         qFun  = qFun,
+        datax = datax,
         probs = c(0.25, 0.75),
         qtype = 7,
         col   = par("fg"),
         lwd   = par("lwd"),
         lty   = par("lty")
-      )
+      ),
+      forbidden = c("y", "qFun", "datax")
     )
     
-  }, stamp=stamp )
+  }, stamp = if (add) FALSE else stamp, add = add)
 }
 
 
@@ -254,10 +262,12 @@ plotQQ <- function(
 
 
 .drawConfBandQQ <- function(col = addOpacity("grey", opacity = 0.5), border=NA, 
-                            ci ){
+                            ci, datax = FALSE){
   
-  polygonX(band(x = c(ci$z, rev(ci$z)),
-           y = c(ci$upper.pw, rev(ci$lower.pw))), 
+  tx <- c(ci$z, rev(ci$z))
+  sy <- c(ci$upper.pw, rev(ci$lower.pw))
+  
+  polygonX(if (datax) band(x = sy, y = tx) else band(x = tx, y = sy),
            col  = col, border = border)
   
 }
@@ -436,6 +446,7 @@ plotQQ <- function(
 
 
 .drawQQline <- function(y, qFun,
+                        datax = FALSE,
                         probs = c(0.25, 0.75),
                         qtype = 7,
                         col = par("fg"),
@@ -451,16 +462,19 @@ plotQQ <- function(
   
   lx <- qFun(probs)
   
-  slope <- diff(ly) / diff(lx)
-  intercept <- ly[1L] - slope * lx[1L]
+  # the line through the two points, in drawing orientation; a vertical
+  # line (datax with zero spread of the sample) is drawn as such
+  if (datax) {
+    tmp <- lx; lx <- unname(ly); ly <- tmp
+  }
   
-  graphics::abline(
-    a = intercept,
-    b = slope,
-    col = col,
-    lwd = lwd,
-    lty = lty
-  )
+  if (isTRUE(all.equal(lx[1L], lx[2L])))
+    graphics::abline(v = lx[1L], col = col, lwd = lwd, lty = lty)
+  else {
+    slope <- unname(diff(ly) / diff(lx))
+    graphics::abline(a = unname(ly[1L] - slope * lx[1L]), b = slope,
+                     col = col, lwd = lwd, lty = lty)
+  }
   
   invisible(NULL)
 }

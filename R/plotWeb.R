@@ -251,8 +251,9 @@ plotWeb <- function(m,
       ))
     )
     
-    invisible(xy)
-    
   }, stamp = stamp)
+  
+  # .withGraphicsState() returns NULL, the result is handed on here
+  invisible(xy)
 }
 

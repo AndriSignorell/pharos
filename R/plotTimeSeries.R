@@ -53,7 +53,10 @@ plotTimeSeries <- function (
 ) {
 
     if (!is.null(dim(x))) 
-      stop("plotTimeserie() requires univariate time series")
+      stop("plotTimeSeries() requires a univariate time series")
+    
+    ylab   <- ylab %||% deparse(substitute(x))
+    maxLag <- maxLag   # force before the layout, it depends on x
     
     
     .withGraphicsState({
@@ -63,15 +66,19 @@ plotTimeSeries <- function (
       
       # oben
       par(mar = c(3,4,3,1))
-      plot(x, main = main, xlab="", 
-           ylab = ylab %||% deparse(substitute(x)))
+      # the dots reach the series plot; reserved arguments are set once,
+      # user values override the defaults
+      do.call(plot, c(list(x),
+                      mergeArgs(defaults = list(main = main, xlab = "",
+                                                ylab = ylab),
+                                user = list(...))))
       
       # unten links
-      .plotACF(acf(x, plot=FALSE), zero = "set")
+      .plotACF(acf(x, lag.max = maxLag, plot = FALSE), zero = "set")
       
       # unten rechts
       par(mar = c(4,4,0,1))
-      .plotACF(pacf(x, plot=FALSE), zero = "add")
+      .plotACF(pacf(x, lag.max = maxLag, plot = FALSE), zero = "add")
       
       # we changed layout, so set it back here
       layout(1)
@@ -104,9 +111,11 @@ plotTimeSeries <- function (
     
     plot(x, main=main, xaxt="n", xlab="Lag k")
     
-    # special x-axis
-    i <- seq(0, length(x$lag), by=5)
-    axis(1, at=c(0, x$lag[i]), labels=c(0, seq(x$lag)[i]))
+    # special x-axis: labels count sample lags, ticks sit at the lag in
+    # units of the time base (lag k of monthly data is at k/12); element
+    # k + 1 holds lag k once the zero lag is in place
+    k <- seq.int(0L, length(x$lag) - 1L, by = 5L)
+    axis(1, at = as.numeric(x$lag)[k + 1L], labels = k)
     rug(x$lag, ticksize = -0.03)
 
 }

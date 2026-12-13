@@ -170,10 +170,10 @@ test_that("the graphics state is restored, the margins with the next plot", {
     expect_equal(par(c("xaxs", "cex", "las")), old[-1])
     # the margins stay for additions and are queued for the next plot
     expect_equal(par("mar")[2], 8)
-    expect_equal(.plotState$before, old$mar)
+    expect_equal(.plotState[[.plotStateDevice()$key]]$before, old$mar)
     
     # an overlay leaves the queue alone
     plotPyramid(rx, lx, add = TRUE, gap = 1)
-    expect_equal(.plotState$before, old$mar)
+    expect_equal(.plotState[[.plotStateDevice()$key]]$before, old$mar)
   })
-})
+})

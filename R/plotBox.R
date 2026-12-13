@@ -180,9 +180,17 @@ plotBox.default <- function(
   side_val <- if (horiz) 1L else 2L
   side_grp <- if (horiz) 2L else 1L
   
-  if (!is.null(groups))
+  if (!is.null(groups)) {
+    if (length(groups) != length(x))
+      stop("'x' and 'groups' must have the same length", call. = FALSE)
     groups <- .orderLevels(factor(groups), order)
-  else if (!is.null(order))
+    # one selection of cases for boxes, means, n and limits: observations
+    # without a group are in no box, so they leave the overall mean and the
+    # value axis too (as in the formula method, whose model frame drops them)
+    keep   <- !is.na(groups)
+    x      <- x[keep]
+    groups <- groups[keep]
+  } else if (!is.null(order))
     stop("'order' needs a grouping variable", call. = FALSE)
   
   .withGraphicsState({

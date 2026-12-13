@@ -145,7 +145,7 @@ plotTernary <- function(
   
   .withGraphicsState({
     
-    .applyParFromDots(...)
+    .applyParFromDots(..., add = add)
     
     if (!add) {
       plot(NA,
@@ -214,7 +214,7 @@ plotTernary <- function(
            pch = th$point$pch,
            cex = th$point$cex)
     
-  }, stamp = stamp)
+  }, stamp = if (add) FALSE else stamp, add = add)
 }
 
 

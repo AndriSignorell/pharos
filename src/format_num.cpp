@@ -8,6 +8,9 @@ using namespace Rcpp;
 // Hilfsfunktion: Rundung auf 10er, 100er etc.
 double round_to_power(double value, int power) {
   double factor = std::pow(10.0, -power);
+  // beyond the double range every finite value rounds to zero (Inf * 0 = NaN)
+  if (!std::isfinite(factor))
+    return 0.0;
   return std::round(value / factor) * factor;
 }
 
@@ -149,7 +152,14 @@ CharacterVector formatNum_cpp(NumericVector x,
     int effective_digits;
     
     if (d >= 0) {
-      rounded_val = std::round(val * std::pow(10.0, d)) / std::pow(10.0, d);
+      // Scaling may overflow for finite extremes (1e308 * 100 = Inf, which
+      // printed as "inf."). Such magnitudes carry no decimals anyway, so
+      // the value is then formatted as it is.
+      const double scale = std::pow(10.0, d);
+      const double prod  = val * scale;
+      rounded_val = (std::isfinite(scale) && std::isfinite(prod))
+                    ? std::round(prod) / scale
+                    : val;
       effective_digits = d;
     } else {
       rounded_val = round_to_power(val, d);

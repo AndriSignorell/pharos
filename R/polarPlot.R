@@ -85,7 +85,7 @@ plotPolar <- function(
   .withGraphicsState({
 
     # par() from ...
-    .applyParFromDots(...)
+    .applyParFromDots(..., add = add)
     
     if( ncol(r <- as.matrix(r)) == 1) r <- t(r)
     k <- nrow(r)
@@ -132,7 +132,7 @@ plotPolar <- function(
       }
     }
   
-  }, stamp = stamp)
+  }, stamp = if (add) FALSE else stamp, add = add)
   
 }
 

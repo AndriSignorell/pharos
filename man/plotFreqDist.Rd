@@ -51,7 +51,10 @@ for continuous or high-cardinality data) or \code{"mass"} (vertical
 bars per unique value, for discrete/low-cardinality data).
 The element \code{panel.last} adds to the histogram after it is drawn:
 a function without arguments or a quoted call, e.g.
-\code{list(panel.last = quote(abline(v = 0, lty = 2)))}.}
+\code{list(panel.last = quote(abline(v = 0, lty = 2)))}.
+With \code{freq = TRUE} the bars show counts; density and fitted curve are
+scaled by \code{n} times the class width to match. They are left out, with
+a warning, if the classes are of unequal width.}
 
 \item{dens}{controls the kernel density curve. \code{TRUE} (default)
 draws a curve via \code{\link[stats:density]{stats::density()}}; a list overrides

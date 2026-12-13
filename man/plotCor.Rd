@@ -90,7 +90,9 @@ resolves to \code{getTheme()$stamp}. \code{TRUE}/\code{FALSE}/
 \code{\link[graphics:par]{graphics::par()}} and \code{\link[graphics:image]{graphics::image()}}.}
 }
 \value{
-Invisibly returns the (possibly reordered) matrix used for plotting.
+Invisibly returns the matrix as displayed: reordered if
+\code{cluster = TRUE}, with the entries masked by \code{triangle}, \code{diag} and
+\code{minCor} set to \code{NA}.
 }
 \description{
 Draws a correlation matrix using \code{\link[graphics:image]{graphics::image()}} with

@@ -293,14 +293,17 @@ plotBar <- function(height,
     )
     
     # --- echte Balken ---
-    barplot(height = height,
-            col    = col,
-            border = border,
-            add    = TRUE,
-            axes   = FALSE,
-            beside = beside, 
-            horiz  = horiz, 
-            ...)
+    # the filtered dots, as for the setup: col, border and axes are set
+    # here, the unfiltered ... passed them twice (axes = FALSE failed)
+    do.call(barplot, c(list(
+      height = height,
+      col    = col,
+      border = border,
+      add    = TRUE,
+      axes   = FALSE,
+      beside = beside, 
+      horiz  = horiz),
+    dots))
     
     # --- Connecting Lines (stacked only) ---
     if (!is.null(connLines)) {
@@ -317,7 +320,8 @@ plotBar <- function(height,
             height = height,
             b      = b,
             horiz  = horiz,
-            width  = 1,
+            # the effective bar widths, as barplot() recycles them
+            width  = rep_len(dots$width %||% 1, length(b)),
             col    = "grey40",
             lwd    = 1,
             lty    = 2
@@ -406,10 +410,11 @@ plotBar <- function(height,
     return(invisible())
   }
   
-  cumh <- apply(height, 2, cumsum)
-  
   nc <- ncol(height)
   nr <- nrow(height)
+  
+  # apply() drops the dimension of a one-row matrix
+  cumh <- matrix(apply(height, 2, cumsum), nrow = nr, ncol = nc)
   
   # width kann Vektor oder Skalar sein
   if (length(width) == 1)

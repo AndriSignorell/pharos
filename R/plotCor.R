@@ -95,7 +95,9 @@
 #' padding unrelated to `image()`'s integer cell geometry, whereas the
 #' clipped approach stays exact regardless of that padding.
 #'
-#' @return Invisibly returns the (possibly reordered) matrix used for plotting.
+#' @return Invisibly returns the matrix as displayed: reordered if
+#'   `cluster = TRUE`, with the entries masked by `triangle`, `diag` and
+#'   `minCor` set to `NA`.
 #'
 #' @examples
 #' m <- cor(swiss)
@@ -244,13 +246,15 @@ plotCor <- function(
   if(triangle=="full" && !diag)
     x[row(x) == col(x)] <- NA
   
+  if(minCor > 0)
+    x[abs(x) < minCor] <- NA
+  
+  # the matrix as displayed, before the column reversal that image() needs
+  res <- x
   
   .withGraphicsState({
     
     .applyParFromDots(...)
-    
-    if(minCor > 0)
-      x[abs(x) < minCor] <- NA
     
     x <- x[, ncol(x):1]
     
@@ -349,6 +353,9 @@ plotCor <- function(
       title(main)
     
   }, stamp = stamp)
+  
+  # .withGraphicsState() returns NULL, the result is handed on here
+  invisible(res)
   
 }
 

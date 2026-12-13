@@ -27,7 +27,12 @@ With \code{sigDigits}, the estimate and its bounds are rounded to the same
 decimal position, the one that gives the estimate \code{sigDigits} significant
 digits: \code{fmCI(c(15.7, 3.2, 72), sigDigits = 2)} gives \code{"16 [3, 72]"}, not
 \code{"16 [3.2, 72]"}. Without an estimate (\code{x} of length 2) the larger bound
-in absolute value sets the position. A matrix or data frame is formatted
+in absolute value sets the position. With \code{fmt = "\%"} the position is
+counted on the percentage scale (\code{"16\% [12\%, 20\%]"}); in scientific
+notation each mantissa gets the decimals that reach it
+(\code{"1.6e+08 [1.2e+08, 2.0e+08]"}). Whether a value goes scientific is
+decided for each value, as in \code{\link[=fm]{fm()}}. \code{sigDigits} and \code{fmt} may also
+come with a Style (\code{fmt = style(fmt = "\%", sigDigits = 2)}). A matrix or data frame is formatted
 row by row, each row with its own position.
 }
 \examples{

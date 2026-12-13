@@ -119,7 +119,8 @@
   if (inherits(x, "POSIXlt"))
     x <- as.POSIXct(x)
 
-  usr  <- par("usr")[if (side %% 2L) 1:2 else 3:4]
+  # ordered: a reversed axis (xlim = rev(range(d))) has usr[1] > usr[2]
+  usr  <- range(par("usr")[if (side %% 2L) 1:2 else 3:4])
   p    <- pretty(x)
   keep <- as.numeric(p) >= usr[1L] & as.numeric(p) <= usr[2L]
 

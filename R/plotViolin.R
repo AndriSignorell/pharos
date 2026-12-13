@@ -247,7 +247,7 @@ plotViolin.default <- function(
   
   .withGraphicsState({
     
-    .applyParFromDots(...,
+    .applyParFromDots(..., add = add,
           defaults = list(
               mar = c(
                 left  = 5.1,
@@ -348,7 +348,7 @@ plotViolin.default <- function(
       .drawAxis(1, xax)
     }
     
-  }, stamp = stamp)
+  }, stamp = if (add) FALSE else stamp, add = add)
   
   invisible(NULL)
 }

@@ -151,6 +151,12 @@ plotLines.default <- function(x, y,
   
   y.missing <- missing(y)
   mc        <- match.call()
+  
+  # 'add' in ... draws into an existing plot: the plot region stays, and
+  # the flag is consumed here, so that the line layer does not get it twice
+  lineDots <- list(...)
+  add      <- isTRUE(lineDots$add)
+  lineDots$add <- NULL
 
   .withGraphicsState({
     
@@ -183,15 +189,13 @@ plotLines.default <- function(x, y,
     else
       2.1
     
-    .applyParFromDots(
-      ...,
+    do.call(.applyParFromDots, c(lineDots, list(
+      add = add,
       defaults = list(
         mar = c(left = 5, top = .marTop(main), right = rmar),
         fg  = "grey30"
       )
-    )
-    
-    add <- bedrock::getDotsArg(list(...), "add", FALSE)
+    )))
     
     if (!add) {
       
@@ -218,17 +222,18 @@ plotLines.default <- function(x, y,
       .drawGrid(grid)
     }
     
-    matplot(
-      x, y,
+    do.call(matplot, c(
+      if (y.missing) list(x) else list(x, y),
+      list(
       type = "l",
       col  = col,
       lty  = lty,
       lwd  = lwd,
       xaxt = "n",
       yaxt = "n",
-      add  = TRUE,
-      ...
-    )
+      add  = TRUE),
+      lineDots
+    ))
     
     if (!isFALSE(points) && !is.null(points) && !bedrock::isNA(points)) {
       
@@ -275,7 +280,7 @@ plotLines.default <- function(x, y,
       )
     }
     
-  }, stamp = stamp)
+  }, stamp = if (add) FALSE else stamp, add = add)
   
   invisible(list(
     x      = x,

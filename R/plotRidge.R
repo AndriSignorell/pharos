@@ -219,7 +219,7 @@ plotRidge.default <- function(
   .withGraphicsState({
 
     do.call(.applyParFromDots,
-            c(parDots, list(defaults = list(mar = c(top = .marTop(main))))))
+            c(parDots, list(add = add, defaults = list(mar = c(top = .marTop(main))))))
 
     if (!add) {
       plot(NA,
@@ -269,7 +269,7 @@ plotRidge.default <- function(
          labels = names(groups),
          las = 1)
 
-  }, stamp = stamp)
+  }, stamp = if (add) FALSE else stamp, add = add)
 
   invisible(NULL)
 }

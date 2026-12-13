@@ -183,7 +183,7 @@ plotECDF.default <- function(
   
   .withGraphicsState({
     
-    .applyParFromDots(...,
+    .applyParFromDots(..., add = add,
                       defaults = list(
                         mar = c(left = 5, top = .marTop(main))
                       ))
@@ -212,11 +212,13 @@ plotECDF.default <- function(
         abline(h = c(0, 0.25, 0.5, 0.75, 1), col = "grey",
                lty = c("dashed", "dotted", "dotted", "dotted", "dashed"))
       
-      # fixed quartile ticks; labelled as .00 ... 1.00 unless the spec
-      # brings a format (yax = "%")
-      at <- seq(0, 1, 0.25)
+      # quartile ticks unless the spec sets its own (yax = list(at = ...));
+      # the fixed labels .00 ... 1.00 belong to the quartiles only, a
+      # format in the spec (yax = "%") or own positions get fm() labels
+      yspec <- .splitAxisArgs(yax)
+      at    <- yspec$axis$at %||% seq(0, 1, 0.25)
       .drawAxis(2, yax, at = at,
-                labels = if (length(.splitAxisArgs(yax)$fmt))
+                labels = if (length(yspec$fmt) || !is.null(yspec$axis$at))
                   .axisLabels(yax, at)
                 else
                   c(".00", ".25", ".50", ".75", "1.00"),
@@ -232,7 +234,7 @@ plotECDF.default <- function(
     # mark min/max
     points(x = range(x), y = c(0, 1), col = col, pch = 3, cex = 2)
     
-  }, stamp = stamp)
+  }, stamp = if (add) FALSE else stamp, add = add)
   
   invisible(NULL)
 }
