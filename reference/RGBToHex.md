@@ -13,8 +13,8 @@ rgbToHex(col)
 - col:
 
   RGB matrix with one color per column, as returned by
-  [`colToRgb()`](colToRGB.md), or a vector with the channel values of a
-  single color.
+  [`colToRgb()`](https://andrisignorell.github.io/pharos/reference/colToRGB.md),
+  or a vector with the channel values of a single color.
 
 ## Value
 
@@ -22,7 +22,7 @@ Character vector of hexadecimal colors, one per color.
 
 ## See also
 
-[color-conversion-overview](color-conversion-overview.md)
+[color-conversion-overview](https://andrisignorell.github.io/pharos/reference/color-conversion-overview.md)
 
 ## Examples
 

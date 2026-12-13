@@ -37,143 +37,160 @@ remotes::install_github("AndriSignorell/pharos")
 
 ### 🔹 Univariate and Distribution Plots
 
-- [`plotFreqDist()`](reference/plotFreqDist.md),
-  [`plotDens()`](reference/plotDens.md),
-  [`plotECDF()`](reference/plotECDF.md),
-  [`plotProbDist()`](reference/plotProbDist.md)
-- [`plotBox()`](reference/plotBox.md),
-  [`plotViolin()`](reference/plotViolin.md),
-  [`plotRidge()`](reference/plotRidge.md),
-  [`plotDensBox()`](reference/plotDensBox.md)
-- [`plotDot()`](reference/plotDot.md),
-  [`plotBar()`](reference/plotBar.md),
-  [`plotBag()`](reference/plotBag.md), [`plotQQ()`](reference/plotQQ.md)
-- [`plotLines()`](reference/plotLines.md),
-  [`plotTimeSeries()`](reference/plotTimeSeries.md),
-  [`plotFun()`](reference/plotFun.md)
+- [`plotFreqDist()`](https://andrisignorell.github.io/pharos/reference/plotFreqDist.md),
+  [`plotDens()`](https://andrisignorell.github.io/pharos/reference/plotDens.md),
+  [`plotECDF()`](https://andrisignorell.github.io/pharos/reference/plotECDF.md),
+  [`plotProbDist()`](https://andrisignorell.github.io/pharos/reference/plotProbDist.md)
+- [`plotBox()`](https://andrisignorell.github.io/pharos/reference/plotBox.md),
+  [`plotViolin()`](https://andrisignorell.github.io/pharos/reference/plotViolin.md),
+  [`plotRidge()`](https://andrisignorell.github.io/pharos/reference/plotRidge.md),
+  [`plotDensBox()`](https://andrisignorell.github.io/pharos/reference/plotDensBox.md)
+- [`plotDot()`](https://andrisignorell.github.io/pharos/reference/plotDot.md),
+  [`plotBar()`](https://andrisignorell.github.io/pharos/reference/plotBar.md),
+  [`plotBag()`](https://andrisignorell.github.io/pharos/reference/plotBag.md),
+  [`plotQQ()`](https://andrisignorell.github.io/pharos/reference/plotQQ.md)
+- [`plotLines()`](https://andrisignorell.github.io/pharos/reference/plotLines.md),
+  [`plotTimeSeries()`](https://andrisignorell.github.io/pharos/reference/plotTimeSeries.md),
+  [`plotFun()`](https://andrisignorell.github.io/pharos/reference/plotFun.md)
 
 ### 🔹 Bivariate and Multivariate Plots
 
-- [`plotXY()`](reference/plotXY.md),
-  [`plotBubble()`](reference/plotBubble.md),
-  [`plotDens2D()`](reference/plotDens2D.md),
-  [`plotHexbin()`](reference/plotHexbin.md)
-- [`plotCor()`](reference/plotCor.md),
-  [`plotAssoc()`](reference/plotAssoc.md),
-  [`plotMosaic()`](reference/plotMosaic.md),
-  [`plotHeatmap()`](reference/plotHeatmap.md)
-- [`plotTernary()`](reference/plotTernary.md),
-  [`plotPolar()`](reference/plotPolar.md),
-  [`plotCirc()`](reference/plotCirc.md),
-  [`plotSankey()`](reference/plotSankey.md),
-  [`plotWeb()`](reference/plotWeb.md),
-  [`plotTreemap()`](reference/plotTreemap.md)
+- [`plotXY()`](https://andrisignorell.github.io/pharos/reference/plotXY.md),
+  [`plotBubble()`](https://andrisignorell.github.io/pharos/reference/plotBubble.md),
+  [`plotDens2D()`](https://andrisignorell.github.io/pharos/reference/plotDens2D.md),
+  [`plotHexbin()`](https://andrisignorell.github.io/pharos/reference/plotHexbin.md)
+- [`plotCor()`](https://andrisignorell.github.io/pharos/reference/plotCor.md),
+  [`plotAssoc()`](https://andrisignorell.github.io/pharos/reference/plotAssoc.md),
+  [`plotMosaic()`](https://andrisignorell.github.io/pharos/reference/plotMosaic.md),
+  [`plotHeatmap()`](https://andrisignorell.github.io/pharos/reference/plotHeatmap.md)
+- [`plotTernary()`](https://andrisignorell.github.io/pharos/reference/plotTernary.md),
+  [`plotPolar()`](https://andrisignorell.github.io/pharos/reference/plotPolar.md),
+  [`plotCirc()`](https://andrisignorell.github.io/pharos/reference/plotCirc.md),
+  [`plotSankey()`](https://andrisignorell.github.io/pharos/reference/plotSankey.md),
+  [`plotWeb()`](https://andrisignorell.github.io/pharos/reference/plotWeb.md),
+  [`plotTreemap()`](https://andrisignorell.github.io/pharos/reference/plotTreemap.md)
 
 ### 🔹 Model and Diagnostic Displays
 
-- [`plotLift()`](reference/plotLift.md),
-  [`plotPropCI()`](reference/plotPropCI.md),
-  [`plotMiss()`](reference/plotMiss.md),
-  [`plotCatDist()`](reference/plotCatDist.md)
+- [`plotLift()`](https://andrisignorell.github.io/pharos/reference/plotLift.md),
+  [`plotPropCI()`](https://andrisignorell.github.io/pharos/reference/plotPropCI.md),
+  [`plotMiss()`](https://andrisignorell.github.io/pharos/reference/plotMiss.md),
+  [`plotCatDist()`](https://andrisignorell.github.io/pharos/reference/plotCatDist.md)
 - [`plot()`](https://rdrr.io/r/graphics/plot.default.html) methods for
   Bland-Altman and Lorenz curve objects,
-  [`plotBinaryTree()`](reference/binaryTree.md)
+  [`plotBinaryTree()`](https://andrisignorell.github.io/pharos/reference/binaryTree.md)
 - [`lines()`](https://rdrr.io/r/graphics/lines.html) methods for `lm`
   and `loess` fits
 
 ### 🔹 Layout and Faceting
 
-- [`plotFacet()`](reference/plotFacet.md) — panel layouts with a
-  user-supplied panel function
-- [`canvas()`](reference/canvas.md),
-  [`plotArea()`](reference/plotArea.md), [`mar()`](reference/mar.md),
-  [`abcCoords()`](reference/abcCoords.md),
-  [`axisBreak()`](reference/axisBreak.md),
-  [`axTicksPosixct()`](reference/axTicksPosixct.md),
-  [`axisFmt()`](reference/axisFmt.md)
-- [`spreadOut()`](reference/spreadOut.md),
-  [`lineToUser()`](reference/lineToUser.md),
-  [`isValidPlotRegion()`](reference/isValidPlotRegion.md)
+- [`plotFacet()`](https://andrisignorell.github.io/pharos/reference/plotFacet.md)
+  — panel layouts with a user-supplied panel function
+- [`canvas()`](https://andrisignorell.github.io/pharos/reference/canvas.md),
+  [`plotArea()`](https://andrisignorell.github.io/pharos/reference/plotArea.md),
+  [`mar()`](https://andrisignorell.github.io/pharos/reference/mar.md),
+  [`abcCoords()`](https://andrisignorell.github.io/pharos/reference/abcCoords.md),
+  [`axisBreak()`](https://andrisignorell.github.io/pharos/reference/axisBreak.md),
+  [`axTicksPosixct()`](https://andrisignorell.github.io/pharos/reference/axTicksPosixct.md),
+  [`axisFmt()`](https://andrisignorell.github.io/pharos/reference/axisFmt.md)
+- [`spreadOut()`](https://andrisignorell.github.io/pharos/reference/spreadOut.md),
+  [`lineToUser()`](https://andrisignorell.github.io/pharos/reference/lineToUser.md),
+  [`isValidPlotRegion()`](https://andrisignorell.github.io/pharos/reference/isValidPlotRegion.md)
 
 ### 🔹 Annotation
 
-- [`boxedText()`](reference/boxedText.md),
-  [`barText()`](reference/barText.md),
-  [`textLegend()`](reference/textLegend.md),
-  [`colLegend()`](reference/colLegend.md),
-  [`errBars()`](reference/errBars.md), [`band()`](reference/band.md),
-  [`stamp()`](reference/stamp.md),
-  [`titleRect()`](reference/titleRect.md),
-  [`lineSep()`](reference/lineSep.md)
+- [`boxedText()`](https://andrisignorell.github.io/pharos/reference/boxedText.md),
+  [`barText()`](https://andrisignorell.github.io/pharos/reference/barText.md),
+  [`textLegend()`](https://andrisignorell.github.io/pharos/reference/textLegend.md),
+  [`colLegend()`](https://andrisignorell.github.io/pharos/reference/colLegend.md),
+  [`errBars()`](https://andrisignorell.github.io/pharos/reference/errBars.md),
+  [`band()`](https://andrisignorell.github.io/pharos/reference/band.md),
+  [`stamp()`](https://andrisignorell.github.io/pharos/reference/stamp.md),
+  [`titleRect()`](https://andrisignorell.github.io/pharos/reference/titleRect.md),
+  [`lineSep()`](https://andrisignorell.github.io/pharos/reference/lineSep.md)
 
 ### 🔹 Colour
 
-- Conversions: [`colToHex()`](reference/colToHex.md),
-  [`colToRgb()`](reference/colToRGB.md),
-  [`colToHsv()`](reference/colToHSV.md),
-  [`hexToRgb()`](reference/hexToRGB.md),
-  [`rgbToCmy()`](reference/RGBToCMY.md),
-  [`cmykToRgb()`](reference/CMYKToRGB.md),
-  [`longToRgb()`](reference/longToRGB.md)
-- Manipulation: [`addOpacity()`](reference/addOpacity.md),
-  [`fade()`](reference/fade.md), [`darken()`](reference/darken.md),
-  [`lighten()`](reference/lighten.md), [`shade()`](reference/shade.md),
-  [`mixCol()`](reference/mixCol.md),
-  [`contrastCol()`](reference/contrastCol.md),
-  [`grayScale()`](reference/grayscale.md)
-- Palettes: [`pal()`](reference/pal.md),
-  [`palNames()`](reference/palNames.md), [`hcol()`](reference/hcol.md),
-  [`findCol()`](reference/findCol.md),
-  [`setBackCol()`](reference/setBackCol.md)
+- Conversions:
+  [`colToHex()`](https://andrisignorell.github.io/pharos/reference/colToHex.md),
+  [`colToRgb()`](https://andrisignorell.github.io/pharos/reference/colToRGB.md),
+  [`colToHsv()`](https://andrisignorell.github.io/pharos/reference/colToHSV.md),
+  [`hexToRgb()`](https://andrisignorell.github.io/pharos/reference/hexToRGB.md),
+  [`rgbToCmy()`](https://andrisignorell.github.io/pharos/reference/RGBToCMY.md),
+  [`cmykToRgb()`](https://andrisignorell.github.io/pharos/reference/CMYKToRGB.md),
+  [`longToRgb()`](https://andrisignorell.github.io/pharos/reference/longToRGB.md)
+- Manipulation:
+  [`addOpacity()`](https://andrisignorell.github.io/pharos/reference/addOpacity.md),
+  [`fade()`](https://andrisignorell.github.io/pharos/reference/fade.md),
+  [`darken()`](https://andrisignorell.github.io/pharos/reference/darken.md),
+  [`lighten()`](https://andrisignorell.github.io/pharos/reference/lighten.md),
+  [`shade()`](https://andrisignorell.github.io/pharos/reference/shade.md),
+  [`mixCol()`](https://andrisignorell.github.io/pharos/reference/mixCol.md),
+  [`contrastCol()`](https://andrisignorell.github.io/pharos/reference/contrastCol.md),
+  [`grayScale()`](https://andrisignorell.github.io/pharos/reference/grayscale.md)
+- Palettes:
+  [`pal()`](https://andrisignorell.github.io/pharos/reference/pal.md),
+  [`palNames()`](https://andrisignorell.github.io/pharos/reference/palNames.md),
+  [`hcol()`](https://andrisignorell.github.io/pharos/reference/hcol.md),
+  [`findCol()`](https://andrisignorell.github.io/pharos/reference/findCol.md),
+  [`setBackCol()`](https://andrisignorell.github.io/pharos/reference/setBackCol.md)
 
 ### 🔹 Geometry
 
-- [`arc()`](reference/arc.md), [`bezier()`](reference/bezier.md),
-  [`circle()`](reference/circle.md),
-  [`ellipse()`](reference/ellipse.md), [`ring()`](reference/ring.md),
-  [`polygonX()`](reference/polygonX.md),
-  [`regPolygon()`](reference/regPolygon.md),
-  [`polarGrid()`](reference/polarGrid.md)
-- [`rotate()`](reference/rotate.md),
-  [`transformXY()`](reference/transformXY.md), coordinate conversions,
-  degree/radian conversion, [`convUnit()`](reference/convUnit.md)
+- [`arc()`](https://andrisignorell.github.io/pharos/reference/arc.md),
+  [`bezier()`](https://andrisignorell.github.io/pharos/reference/bezier.md),
+  [`circle()`](https://andrisignorell.github.io/pharos/reference/circle.md),
+  [`ellipse()`](https://andrisignorell.github.io/pharos/reference/ellipse.md),
+  [`ring()`](https://andrisignorell.github.io/pharos/reference/ring.md),
+  [`polygonX()`](https://andrisignorell.github.io/pharos/reference/polygonX.md),
+  [`regPolygon()`](https://andrisignorell.github.io/pharos/reference/regPolygon.md),
+  [`polarGrid()`](https://andrisignorell.github.io/pharos/reference/polarGrid.md)
+- [`rotate()`](https://andrisignorell.github.io/pharos/reference/rotate.md),
+  [`transformXY()`](https://andrisignorell.github.io/pharos/reference/transformXY.md),
+  coordinate conversions, degree/radian conversion,
+  [`convUnit()`](https://andrisignorell.github.io/pharos/reference/convUnit.md)
 
 ### 🔹 Formatting and Strings
 
-- [`fm()`](reference/fm.md), [`fmCI()`](reference/fmCI.md),
-  [`unit()`](reference/unit.md),
+- [`fm()`](https://andrisignorell.github.io/pharos/reference/fm.md),
+  [`fmCI()`](https://andrisignorell.github.io/pharos/reference/fmCI.md),
+  [`unit()`](https://andrisignorell.github.io/pharos/reference/unit.md),
   [`ftable()`](https://rdrr.io/r/stats/ftable.html) method for lists
-- [`strAbbr()`](reference/strAbbr.md),
-  [`strAlign()`](reference/strAlign.md),
-  [`strCap()`](reference/strCap.md),
-  [`strChop()`](reference/strChop.md),
-  [`strPad()`](reference/strPad.md),
-  [`strTrunc()`](reference/strTrunc.md),
-  [`strRev()`](reference/strRev.md),
-  [`strDist()`](reference/strDist.md),
-  [`strSpell()`](reference/strSpell.md),
-  [`strExtract()`](reference/strExtract.md)
+- [`strAbbr()`](https://andrisignorell.github.io/pharos/reference/strAbbr.md),
+  [`strAlign()`](https://andrisignorell.github.io/pharos/reference/strAlign.md),
+  [`strCap()`](https://andrisignorell.github.io/pharos/reference/strCap.md),
+  [`strChop()`](https://andrisignorell.github.io/pharos/reference/strChop.md),
+  [`strPad()`](https://andrisignorell.github.io/pharos/reference/strPad.md),
+  [`strTrunc()`](https://andrisignorell.github.io/pharos/reference/strTrunc.md),
+  [`strRev()`](https://andrisignorell.github.io/pharos/reference/strRev.md),
+  [`strDist()`](https://andrisignorell.github.io/pharos/reference/strDist.md),
+  [`strSpell()`](https://andrisignorell.github.io/pharos/reference/strSpell.md),
+  [`strExtract()`](https://andrisignorell.github.io/pharos/reference/strExtract.md)
 
 ### 🔹 HTML Output
 
-- [`asHtml()`](reference/asHtml.md),
-  [`toHtmlTable()`](reference/toHtmlTable.md),
-  [`escapeHtml()`](reference/escapeHtml.md),
-  [`htmlHat()`](reference/htmlNotation.md),
-  [`htmlBar()`](reference/htmlNotation.md), `%_%`,
-  [`asImg()`](reference/asImg.md),
-  [`asFileLink()`](reference/asFileLink.md),
-  [`embedFile()`](reference/embedFile.md),
-  [`preview()`](reference/preview.md)
+- [`asHtml()`](https://andrisignorell.github.io/pharos/reference/asHtml.md),
+  [`toHtmlTable()`](https://andrisignorell.github.io/pharos/reference/toHtmlTable.md),
+  [`escapeHtml()`](https://andrisignorell.github.io/pharos/reference/escapeHtml.md),
+  [`htmlHat()`](https://andrisignorell.github.io/pharos/reference/htmlNotation.md),
+  [`htmlBar()`](https://andrisignorell.github.io/pharos/reference/htmlNotation.md),
+  `%_%`,
+  [`asImg()`](https://andrisignorell.github.io/pharos/reference/asImg.md),
+  [`asFileLink()`](https://andrisignorell.github.io/pharos/reference/asFileLink.md),
+  [`embedFile()`](https://andrisignorell.github.io/pharos/reference/embedFile.md),
+  [`preview()`](https://andrisignorell.github.io/pharos/reference/preview.md)
 
 ## 🚀 Design Principles
 
 - **Consistent** — lowerCamelCase API and uniform argument conventions
   across the whole DescToolsX suite
 - **Themed** — colours, symbols and layout resolved centrally through
-  [`getTheme()`](reference/theme.md), [`setTheme()`](reference/theme.md)
-  / [`resetTheme()`](reference/theme.md) and
-  [`style()`](reference/style.md)
+  [`getTheme()`](https://andrisignorell.github.io/pharos/reference/theme.md),
+  [`setTheme()`](https://andrisignorell.github.io/pharos/reference/theme.md)
+  /
+  [`resetTheme()`](https://andrisignorell.github.io/pharos/reference/theme.md)
+  and
+  [`style()`](https://andrisignorell.github.io/pharos/reference/style.md)
 - **Base graphics** — no grid, no extra graphics stack; plots compose
   with everything already in R
 - **Fast** — performance-critical routines implemented in Rcpp

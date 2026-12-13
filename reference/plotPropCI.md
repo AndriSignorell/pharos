@@ -38,10 +38,11 @@ plotPropCI(
 - main:
 
   main title. `NULL` (default) draws none, unless the theme sets
-  `autoTitle = TRUE` (see [theme](theme.md)); the title is then derived
-  from the expression passed as `x`. `""`, `NA` or `FALSE` always
-  suppress it and compact the top margin; any other string is used as
-  given.
+  `autoTitle = TRUE` (see
+  [theme](https://andrisignorell.github.io/pharos/reference/theme.md));
+  the title is then derived from the expression passed as `x`. `""`,
+  `NA` or `FALSE` always suppress it and compact the top margin; any
+  other string is used as given.
 
 - xlab:
 
@@ -63,16 +64,16 @@ plotPropCI(
   bar. `.useTheme` (default) resolves to `getTheme()$twin` - the active
   theme's two-color pair. Note this is purely "first label gets the
   first color"; unlike
-  [`plotCor()`](plotCor.md)/[`plotWeb()`](plotWeb.md), there is no
-  positive/ negative sign convention here, since proportions of two
-  arbitrary categories (e.g. "yes"/"no") have no inherent sign.
+  [`plotCor()`](https://andrisignorell.github.io/pharos/reference/plotCor.md)/[`plotWeb()`](https://andrisignorell.github.io/pharos/reference/plotWeb.md),
+  there is no positive/ negative sign convention here, since proportions
+  of two arbitrary categories (e.g. "yes"/"no") have no inherent sign.
 
 - ciCol:
 
   colour for the confidence interval bands. Default is a
   semi-transparent grey (`addOpacity("grey80", 0.12)`). Deliberately not
   theme-driven (like the sequential scales in
-  [`plotDens2D()`](plotDens2D.md)/[`plotHeatmap()`](plotHeatmap.md)):
+  [`plotDens2D()`](https://andrisignorell.github.io/pharos/reference/plotDens2D.md)/[`plotHeatmap()`](https://andrisignorell.github.io/pharos/reference/plotHeatmap.md)):
   this is a structural mechanism (many overlapping translucent bands
   building a gradient via overdraw), not a categorical or diverging
   color choice.
@@ -113,7 +114,8 @@ plotPropCI(
 
   controls the corner stamp. `.useTheme` (default) resolves to
   `getTheme()$stamp`. `TRUE`/`FALSE`/ `NULL`, a string, or a named list
-  for [`stamp()`](stamp.md).
+  for
+  [`stamp()`](https://andrisignorell.github.io/pharos/reference/stamp.md).
 
 - ...:
 
@@ -139,14 +141,19 @@ all bands overlap. A vertical segment marks the observed proportion.
 ## See also
 
 [`stats::prop.test()`](https://rdrr.io/r/stats/prop.test.html),
-[theme](theme.md)
+[theme](https://andrisignorell.github.io/pharos/reference/theme.md)
 
-Other plot.special: [`plotBinaryTree()`](binaryTree.md),
-[`plotCirc()`](plotCirc.md), [`plotLift()`](plotLift.md),
-[`plotMiss()`](plotMiss.md), [`plotPolar()`](plotPolar.md),
-[`plotSankey()`](plotSankey.md), [`plotTernary()`](plotTernary.md),
-[`plotTimeSeries()`](plotTimeSeries.md),
-[`plotTreemap()`](plotTreemap.md), [`plotWeb()`](plotWeb.md)
+Other plot.special:
+[`plotBinaryTree()`](https://andrisignorell.github.io/pharos/reference/binaryTree.md),
+[`plotCirc()`](https://andrisignorell.github.io/pharos/reference/plotCirc.md),
+[`plotLift()`](https://andrisignorell.github.io/pharos/reference/plotLift.md),
+[`plotMiss()`](https://andrisignorell.github.io/pharos/reference/plotMiss.md),
+[`plotPolar()`](https://andrisignorell.github.io/pharos/reference/plotPolar.md),
+[`plotSankey()`](https://andrisignorell.github.io/pharos/reference/plotSankey.md),
+[`plotTernary()`](https://andrisignorell.github.io/pharos/reference/plotTernary.md),
+[`plotTimeSeries()`](https://andrisignorell.github.io/pharos/reference/plotTimeSeries.md),
+[`plotTreemap()`](https://andrisignorell.github.io/pharos/reference/plotTreemap.md),
+[`plotWeb()`](https://andrisignorell.github.io/pharos/reference/plotWeb.md)
 
 ## Examples
 

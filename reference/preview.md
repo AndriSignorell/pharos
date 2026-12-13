@@ -40,13 +40,18 @@ safe to call even for types with no dedicated method.
 
 ## See also
 
-[`asHtml()`](asHtml.md)
+[`asHtml()`](https://andrisignorell.github.io/pharos/reference/asHtml.md)
 
-Other html: [`asFileLink()`](asFileLink.md), [`asHtml()`](asHtml.md),
-[`asImg()`](asImg.md), [`embedFile()`](embedFile.md),
-[`escapeHtml()`](escapeHtml.md), [`htmlNotation`](htmlNotation.md),
-[`htmlSubscript`](htmlSubscript.md),
-[`preview.html()`](preview.html.md), [`toHtmlTable()`](toHtmlTable.md)
+Other html:
+[`asFileLink()`](https://andrisignorell.github.io/pharos/reference/asFileLink.md),
+[`asHtml()`](https://andrisignorell.github.io/pharos/reference/asHtml.md),
+[`asImg()`](https://andrisignorell.github.io/pharos/reference/asImg.md),
+[`embedFile()`](https://andrisignorell.github.io/pharos/reference/embedFile.md),
+[`escapeHtml()`](https://andrisignorell.github.io/pharos/reference/escapeHtml.md),
+[`htmlNotation`](https://andrisignorell.github.io/pharos/reference/htmlNotation.md),
+[`htmlSubscript`](https://andrisignorell.github.io/pharos/reference/htmlSubscript.md),
+[`preview.html()`](https://andrisignorell.github.io/pharos/reference/preview.html.md),
+[`toHtmlTable()`](https://andrisignorell.github.io/pharos/reference/toHtmlTable.md)
 
 ## Examples
 

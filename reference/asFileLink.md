@@ -3,8 +3,9 @@
 Turns a file into a download link that carries the file with it: the
 contents travel base64-encoded inside the `href`, so the resulting HTML
 needs no server and no accompanying assets. The counterpart of
-[`asImg()`](asImg.md) for non-image files – a data set next to a table,
-a script next to its output.
+[`asImg()`](https://andrisignorell.github.io/pharos/reference/asImg.md)
+for non-image files – a data set next to a table, a script next to its
+output.
 
 ## Usage
 
@@ -37,11 +38,16 @@ text files rather than large binaries.
 
 ## See also
 
-Other html: [`asHtml()`](asHtml.md), [`asImg()`](asImg.md),
-[`embedFile()`](embedFile.md), [`escapeHtml()`](escapeHtml.md),
-[`htmlNotation`](htmlNotation.md), [`htmlSubscript`](htmlSubscript.md),
-[`preview()`](preview.md), [`preview.html()`](preview.html.md),
-[`toHtmlTable()`](toHtmlTable.md)
+Other html:
+[`asHtml()`](https://andrisignorell.github.io/pharos/reference/asHtml.md),
+[`asImg()`](https://andrisignorell.github.io/pharos/reference/asImg.md),
+[`embedFile()`](https://andrisignorell.github.io/pharos/reference/embedFile.md),
+[`escapeHtml()`](https://andrisignorell.github.io/pharos/reference/escapeHtml.md),
+[`htmlNotation`](https://andrisignorell.github.io/pharos/reference/htmlNotation.md),
+[`htmlSubscript`](https://andrisignorell.github.io/pharos/reference/htmlSubscript.md),
+[`preview()`](https://andrisignorell.github.io/pharos/reference/preview.md),
+[`preview.html()`](https://andrisignorell.github.io/pharos/reference/preview.html.md),
+[`toHtmlTable()`](https://andrisignorell.github.io/pharos/reference/toHtmlTable.md)
 
 ## Examples
 
@@ -49,6 +55,6 @@ Other html: [`asHtml()`](asHtml.md), [`asImg()`](asImg.md),
 fn <- tempfile(fileext = ".csv")
 write.csv(head(iris), fn, row.names = FALSE)
 asFileLink(fn, label = "iris")
-#> <a href="data:text/csv;base64,IlNlcGFsLkxlbmd0aCIsIlNlcGFsLldpZHRoIiwiUGV0YWwuTGVuZ3RoIiwiUGV0YWwuV2lkdGgiLCJTcGVjaWVzIgo1LjEsMy41LDEuNCwwLjIsInNldG9zYSIKNC45LDMsMS40LDAuMiwic2V0b3NhIgo0LjcsMy4yLDEuMywwLjIsInNldG9zYSIKNC42LDMuMSwxLjUsMC4yLCJzZXRvc2EiCjUsMy42LDEuNCwwLjIsInNldG9zYSIKNS40LDMuOSwxLjcsMC40LCJzZXRvc2EiCg==" download="file1cde3b0d3b26.csv">iris</a>
+#> <a href="data:text/csv;base64,IlNlcGFsLkxlbmd0aCIsIlNlcGFsLldpZHRoIiwiUGV0YWwuTGVuZ3RoIiwiUGV0YWwuV2lkdGgiLCJTcGVjaWVzIgo1LjEsMy41LDEuNCwwLjIsInNldG9zYSIKNC45LDMsMS40LDAuMiwic2V0b3NhIgo0LjcsMy4yLDEuMywwLjIsInNldG9zYSIKNC42LDMuMSwxLjUsMC4yLCJzZXRvc2EiCjUsMy42LDEuNCwwLjIsInNldG9zYSIKNS40LDMuOSwxLjcsMC40LCJzZXRvc2EiCg==" download="file1c623534b05d.csv">iris</a>
 unlink(fn)
 ```

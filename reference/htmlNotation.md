@@ -24,11 +24,16 @@ a character vector with the diacritic's HTML entity appended
 
 ## See also
 
-Other html: [`asFileLink()`](asFileLink.md), [`asHtml()`](asHtml.md),
-[`asImg()`](asImg.md), [`embedFile()`](embedFile.md),
-[`escapeHtml()`](escapeHtml.md), [`htmlSubscript`](htmlSubscript.md),
-[`preview()`](preview.md), [`preview.html()`](preview.html.md),
-[`toHtmlTable()`](toHtmlTable.md)
+Other html:
+[`asFileLink()`](https://andrisignorell.github.io/pharos/reference/asFileLink.md),
+[`asHtml()`](https://andrisignorell.github.io/pharos/reference/asHtml.md),
+[`asImg()`](https://andrisignorell.github.io/pharos/reference/asImg.md),
+[`embedFile()`](https://andrisignorell.github.io/pharos/reference/embedFile.md),
+[`escapeHtml()`](https://andrisignorell.github.io/pharos/reference/escapeHtml.md),
+[`htmlSubscript`](https://andrisignorell.github.io/pharos/reference/htmlSubscript.md),
+[`preview()`](https://andrisignorell.github.io/pharos/reference/preview.md),
+[`preview.html()`](https://andrisignorell.github.io/pharos/reference/preview.html.md),
+[`toHtmlTable()`](https://andrisignorell.github.io/pharos/reference/toHtmlTable.md)
 
 ## Examples
 

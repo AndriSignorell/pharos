@@ -30,7 +30,8 @@ plotProbDist(
 
   numeric vector of break points defining the boundaries between shaded
   areas. The first and last value define the plot range passed to
-  [`shade()`](shade.md); interior values are the actual boundaries.
+  [`shade()`](https://andrisignorell.github.io/pharos/reference/shade.md);
+  interior values are the actual boundaries.
 
 - FUN:
 
@@ -40,10 +41,11 @@ plotProbDist(
 - main:
 
   main title. `NULL` (default) draws none, unless the theme sets
-  `autoTitle = TRUE` (see [theme](theme.md)); the title is then derived
-  from the expression passed as `FUN`. `""`, `NA` or `FALSE` always
-  suppress it and compact the top margin; any other string is used as
-  given.
+  `autoTitle = TRUE` (see
+  [theme](https://andrisignorell.github.io/pharos/reference/theme.md));
+  the title is then derived from the expression passed as `FUN`. `""`,
+  `NA` or `FALSE` always suppress it and compact the top margin; any
+  other string is used as given.
 
 - ylab:
 
@@ -61,8 +63,9 @@ plotProbDist(
 
 - density:
 
-  density of shading lines passed to [`shade()`](shade.md). Default is
-  `7`.
+  density of shading lines passed to
+  [`shade()`](https://andrisignorell.github.io/pharos/reference/shade.md).
+  Default is `7`.
 
 - grid:
 
@@ -83,8 +86,9 @@ plotProbDist(
   controls labels placed in the centre of each shaded area. `NULL`
   (default) suppresses labels. `TRUE` uses `LETTERS` as default labels.
   A character vector sets explicit labels. A named list overrides
-  individual arguments passed to [`boxedText()`](boxedText.md) (e.g.
-  `list(cex = 3)` or `list(x = c(-2, 3), y = 0.1)` for manual
+  individual arguments passed to
+  [`boxedText()`](https://andrisignorell.github.io/pharos/reference/boxedText.md)
+  (e.g. `list(cex = 3)` or `list(x = c(-2, 3), y = 0.1)` for manual
   positioning).
 
 - breakLabels:
@@ -99,14 +103,15 @@ plotProbDist(
 
   controls the corner stamp. `.useTheme` (default) resolves to
   `getTheme()$stamp`. `TRUE`/`FALSE`/ `NULL`, a string, or a named list
-  for [`stamp()`](stamp.md).
+  for
+  [`stamp()`](https://andrisignorell.github.io/pharos/reference/stamp.md).
 
 - ...:
 
   further graphical parameters passed to
   [`curve()`](https://rdrr.io/r/graphics/curve.html) and
-  [`.applyParFromDots()`](graphics-framework.md), e.g. `las`,
-  `col.axis`.
+  [`.applyParFromDots()`](https://andrisignorell.github.io/pharos/reference/graphics-framework.md),
+  e.g. `las`, `col.axis`.
 
 ## Value
 
@@ -116,8 +121,9 @@ plotProbDist(
 
 [`curve()`](https://rdrr.io/r/graphics/curve.html)
 
-Other plot.distribution: [`plotFun()`](plotFun.md),
-[`shade()`](shade.md)
+Other plot.distribution:
+[`plotFun()`](https://andrisignorell.github.io/pharos/reference/plotFun.md),
+[`shade()`](https://andrisignorell.github.io/pharos/reference/shade.md)
 
 ## Examples
 

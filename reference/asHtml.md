@@ -1,8 +1,8 @@
 # Mark a character vector as HTML
 
 Tags a character vector with the S3 class `"html"` so that it prints via
-[`preview.html()`](preview.html.md) as readable text instead of as a raw
-character vector.
+[`preview.html()`](https://andrisignorell.github.io/pharos/reference/preview.html.md)
+as readable text instead of as a raw character vector.
 
 ## Usage
 
@@ -22,11 +22,16 @@ asHtml(x)
 
 ## See also
 
-Other html: [`asFileLink()`](asFileLink.md), [`asImg()`](asImg.md),
-[`embedFile()`](embedFile.md), [`escapeHtml()`](escapeHtml.md),
-[`htmlNotation`](htmlNotation.md), [`htmlSubscript`](htmlSubscript.md),
-[`preview()`](preview.md), [`preview.html()`](preview.html.md),
-[`toHtmlTable()`](toHtmlTable.md)
+Other html:
+[`asFileLink()`](https://andrisignorell.github.io/pharos/reference/asFileLink.md),
+[`asImg()`](https://andrisignorell.github.io/pharos/reference/asImg.md),
+[`embedFile()`](https://andrisignorell.github.io/pharos/reference/embedFile.md),
+[`escapeHtml()`](https://andrisignorell.github.io/pharos/reference/escapeHtml.md),
+[`htmlNotation`](https://andrisignorell.github.io/pharos/reference/htmlNotation.md),
+[`htmlSubscript`](https://andrisignorell.github.io/pharos/reference/htmlSubscript.md),
+[`preview()`](https://andrisignorell.github.io/pharos/reference/preview.md),
+[`preview.html()`](https://andrisignorell.github.io/pharos/reference/preview.html.md),
+[`toHtmlTable()`](https://andrisignorell.github.io/pharos/reference/toHtmlTable.md)
 
 ## Examples
 

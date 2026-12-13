@@ -7,7 +7,7 @@
   };
 </script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Grouped Density Plot — plotDens"><meta name="description" content="Draws kernel density estimates for one or more groups. Supports both
 classical density plots and conditional density plots."><meta property="og:description" content="Draws kernel density estimates for one or more groups. Supports both
-classical density plots and conditional density plots."><meta property="og:image" content="/logo.png"></head><body>
+classical density plots and conditional density plots."><meta property="og:image" content="https://andrisignorell.github.io/pharos/logo.png"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -15,7 +15,7 @@ classical density plots and conditional density plots."><meta property="og:image
 
     <a class="navbar-brand me-2" href="../index.html">pharos</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.16</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.17</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -26,8 +26,8 @@ classical density plots and conditional density plots."><meta property="og:image
       <ul class="navbar-nav me-auto"><li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true"><span class="fa fa-book"></span></button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-"><li><h6 class="dropdown-header" data-toc-skip>Documentation for version of package:</h6></li>
-    <li><a class="external-link dropdown-item" href="https://andrisignorell.github.io/pharos/">Released</a></li>
-    <li><a class="external-link dropdown-item" href="https://andrisignorell.github.io/pharos/dev/">In-development</a></li>
+    <li><a class="dropdown-item" href="https://andrisignorell.github.io/pharos/">Released</a></li>
+    <li><a class="dropdown-item" href="https://andrisignorell.github.io/pharos/dev/">In-development</a></li>
   </ul></li>
 <li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item dropdown">
@@ -195,7 +195,7 @@ or an explicit string, as for <code><a href="graphics-framework.html">.withGraph
 <dd><p>a formula of the form <code>y ~ group</code> (or <code>y ~ a:b</code> for the
 cells of several grouping variables), <code>y ~ x</code> (<code>x</code> numeric,
 conditional density), or <code>y ~ x | group</code>. <code>y ~ a + b</code> is not accepted,
-see <code><a href="https://andrisignorell.github.io/bedrock/reference/resolveFormula.html" class="external-link">bedrock::resolveFormula()</a></code>.</p></dd>
+see <code><a href="https://andrisignorell.github.io/pharos/reference/resolveFormula.html">bedrock::resolveFormula()</a></code>.</p></dd>
 
 
 <dt id="arg-data">data<a class="anchor" aria-label="anchor" href="#arg-data"></a></dt>
@@ -225,7 +225,7 @@ determined by <code>resolveFormula()</code>'s design classification).</p></dd>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>The function defers entirely to <code><a href="https://andrisignorell.github.io/bedrock/reference/resolveFormula.html" class="external-link">bedrock::resolveFormula()</a></code>'s
+    <p>The function defers entirely to <code><a href="https://andrisignorell.github.io/pharos/reference/resolveFormula.html">bedrock::resolveFormula()</a></code>'s
 design classification to pick a mode when <code>type = NULL</code>:</p><ul><li><p><code>y ~ g</code> (<code>g</code> categorical) → density, one curve per
 group.</p></li>
 <li><p><code>y ~ x</code> (<code>x</code> numeric) → conditional density
@@ -237,12 +237,12 @@ group.</p></li>
 design (e.g. to force an error rather than silently doing the wrong
 thing if a formula's shape is ambiguous).</p>
 <p>Graphical elements such as grids are controlled via the unified plot
-design system using <code><a href="https://andrisignorell.github.io/bedrock/reference/callIf.html" class="external-link">bedrock::callIf()</a></code> and <code>.theme()</code>.</p>
+design system using <code><a href="https://andrisignorell.github.io/pharos/reference/callIf.html">bedrock::callIf()</a></code> and <code>.theme()</code>.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p><code><a href="https://rdrr.io/r/stats/density.html" class="external-link">stats::density()</a></code>, <code><a href="https://rdrr.io/r/graphics/cdplot.html" class="external-link">graphics::cdplot()</a></code>,
-<code><a href="https://andrisignorell.github.io/bedrock/reference/resolveFormula.html" class="external-link">bedrock::resolveFormula()</a></code></p>
+<code><a href="https://andrisignorell.github.io/pharos/reference/resolveFormula.html">bedrock::resolveFormula()</a></code></p>
 <p>Other plot.univariate:
 <code><a href="plotArea.html">plotArea()</a></code>,
 <code><a href="plotBar.html">plotBar()</a></code>,

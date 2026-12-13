@@ -38,10 +38,13 @@ shape(s).
 
 ## See also
 
-[`polygonX()`](polygonX.md), [`regPolygon()`](regPolygon.md),
-[`ellipse()`](ellipse.md), [`arc()`](arc.md)
+[`polygonX()`](https://andrisignorell.github.io/pharos/reference/polygonX.md),
+[`regPolygon()`](https://andrisignorell.github.io/pharos/reference/regPolygon.md),
+[`ellipse()`](https://andrisignorell.github.io/pharos/reference/ellipse.md),
+[`arc()`](https://andrisignorell.github.io/pharos/reference/arc.md)
 
-Other geometry.transformation: [`transformXY()`](transformXY.md)
+Other geometry.transformation:
+[`transformXY()`](https://andrisignorell.github.io/pharos/reference/transformXY.md)
 
 ## Examples
 

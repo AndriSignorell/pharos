@@ -23,7 +23,9 @@ fmCI(x, template = NULL, ...)
 
 - ...:
 
-  the dots are passed on to the [`fm()`](fm.md) function.
+  the dots are passed on to the
+  [`fm()`](https://andrisignorell.github.io/pharos/reference/fm.md)
+  function.
 
 ## Value
 
@@ -35,16 +37,26 @@ With `sigDigits`, the estimate and its bounds are rounded to the same
 decimal position, the one that gives the estimate `sigDigits`
 significant digits: `fmCI(c(15.7, 3.2, 72), sigDigits = 2)` gives
 `"16 [3, 72]"`, not `"16 [3.2, 72]"`. Without an estimate (`x` of length
-2) the larger bound in absolute value sets the position. A matrix or
-data frame is formatted row by row, each row with its own position.
+2) the larger bound in absolute value sets the position. With
+`fmt = "%"` the position is counted on the percentage scale
+(`"16% [12%, 20%]"`); in scientific notation each mantissa gets the
+decimals that reach it (`"1.6e+08 [1.2e+08, 2.0e+08]"`). Whether a value
+goes scientific is decided for each value, as in
+[`fm()`](https://andrisignorell.github.io/pharos/reference/fm.md).
+`sigDigits` and `fmt` may also come with a Style
+(`fmt = style(fmt = "%", sigDigits = 2)`). A matrix or data frame is
+formatted row by row, each row with its own position.
 
 ## See also
 
-[`fm()`](fm.md)
+[`fm()`](https://andrisignorell.github.io/pharos/reference/fm.md)
 
-Other format: [`convUnit()`](convUnit.md), [`fm()`](fm.md),
-[`print.Unit()`](print.Unit.md), [`style()`](style.md),
-[`unit()`](unit.md)
+Other format:
+[`convUnit()`](https://andrisignorell.github.io/pharos/reference/convUnit.md),
+[`fm()`](https://andrisignorell.github.io/pharos/reference/fm.md),
+[`print.Unit()`](https://andrisignorell.github.io/pharos/reference/print.Unit.md),
+[`style()`](https://andrisignorell.github.io/pharos/reference/style.md),
+[`unit()`](https://andrisignorell.github.io/pharos/reference/unit.md)
 
 ## Examples
 

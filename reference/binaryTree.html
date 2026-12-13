@@ -7,7 +7,7 @@
   };
 </script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Binary Tree — plotBinaryTree"><meta name="description" content="Create a binary tree of a given number of nodes n. Can be used to
 organize a sorted numeric vector as a binary tree."><meta property="og:description" content="Create a binary tree of a given number of nodes n. Can be used to
-organize a sorted numeric vector as a binary tree."><meta property="og:image" content="/logo.png"></head><body>
+organize a sorted numeric vector as a binary tree."><meta property="og:image" content="https://andrisignorell.github.io/pharos/logo.png"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -15,7 +15,7 @@ organize a sorted numeric vector as a binary tree."><meta property="og:image" co
 
     <a class="navbar-brand me-2" href="../index.html">pharos</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.16</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.17</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -26,8 +26,8 @@ organize a sorted numeric vector as a binary tree."><meta property="og:image" co
       <ul class="navbar-nav me-auto"><li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true"><span class="fa fa-book"></span></button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-"><li><h6 class="dropdown-header" data-toc-skip>Documentation for version of package:</h6></li>
-    <li><a class="external-link dropdown-item" href="https://andrisignorell.github.io/pharos/">Released</a></li>
-    <li><a class="external-link dropdown-item" href="https://andrisignorell.github.io/pharos/dev/">In-development</a></li>
+    <li><a class="dropdown-item" href="https://andrisignorell.github.io/pharos/">Released</a></li>
+    <li><a class="dropdown-item" href="https://andrisignorell.github.io/pharos/dev/">In-development</a></li>
   </ul></li>
 <li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item dropdown">
@@ -140,7 +140,7 @@ and improvements by the package author.</p>
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="fu">bedrock</span><span class="fu">::</span><span class="fu"><a href="https://andrisignorell.github.io/bedrock/reference/binaryTree.html" class="external-link">binaryTree</a></span><span class="op">(</span><span class="fl">12</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">bedrock</span><span class="fu">::</span><span class="fu"><a href="https://andrisignorell.github.io/pharos/reference/binaryTree.html">binaryTree</a></span><span class="op">(</span><span class="fl">12</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  [1]  8  4  9  2 10  5 11  1 12  6  3  7</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sort.html" class="external-link">sort</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fl">100</span>, <span class="fl">24</span><span class="op">)</span><span class="op">)</span></span></span>
@@ -160,7 +160,7 @@ and improvements by the package author.</p>
 <span class="r-in"><span>           , <span class="fu"><a href="https://rdrr.io/r/base/vector.html" class="external-link">as.vector</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/aperm.html" class="external-link">aperm</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/proportions.html" class="external-link">prop.table</a></span><span class="op">(</span><span class="va">tab</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>,<span class="fl">2</span><span class="op">)</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">3</span>,<span class="fl">2</span>,<span class="fl">1</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="fu">plotBinaryTree</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="va">cprob</span><span class="op">[</span><span class="fu">bedrock</span><span class="fu">::</span><span class="fu"><a href="https://andrisignorell.github.io/bedrock/reference/binaryTree.html" class="external-link">binaryTree</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">cprob</span><span class="op">)</span><span class="op">)</span><span class="op">]</span>,<span class="fl">2</span><span class="op">)</span>, horiz<span class="op">=</span><span class="cn">TRUE</span>, cex<span class="op">=</span><span class="fl">0.8</span>,</span></span>
+<span class="r-in"><span><span class="fu">plotBinaryTree</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="va">cprob</span><span class="op">[</span><span class="fu">bedrock</span><span class="fu">::</span><span class="fu"><a href="https://andrisignorell.github.io/pharos/reference/binaryTree.html">binaryTree</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">cprob</span><span class="op">)</span><span class="op">)</span><span class="op">]</span>,<span class="fl">2</span><span class="op">)</span>, horiz<span class="op">=</span><span class="cn">TRUE</span>, cex<span class="op">=</span><span class="fl">0.8</span>,</span></span>
 <span class="r-in"><span>            main<span class="op">=</span><span class="st">"Titanic"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/text.html" class="external-link">text</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"sex"</span>,<span class="st">"age"</span>,<span class="st">"survived"</span><span class="op">)</span>, y<span class="op">=</span><span class="fl">0</span>, x<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>,<span class="fl">2</span>,<span class="fl">3</span><span class="op">)</span><span class="op">+</span><span class="fl">1</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="binaryTree-3.png" alt="" width="700" height="433"></span>

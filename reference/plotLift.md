@@ -39,10 +39,11 @@ plotLift(
 - main:
 
   main title. `NULL` (default) draws none, unless the theme sets
-  `autoTitle = TRUE` (see [theme](theme.md)); the title is then derived
-  from the expression passed as `x`. `""`, `NA` or `FALSE` always
-  suppress it and compact the top margin; any other string is used as
-  given.
+  `autoTitle = TRUE` (see
+  [theme](https://andrisignorell.github.io/pharos/reference/theme.md));
+  the title is then derived from the expression passed as `x`. `""`,
+  `NA` or `FALSE` always suppress it and compact the top margin; any
+  other string is used as given.
 
 - xlab:
 
@@ -63,7 +64,8 @@ plotLift(
   default settings, `FALSE` suppresses it. A string is taken as the
   format of the tick labels, `yax = "%"` is short for
   `yax = list(fmt = "%")`. A named list may mix arguments for
-  [`fm()`](fm.md) (`fmt`, `digits`, `bigMark`, ...) and for
+  [`fm()`](https://andrisignorell.github.io/pharos/reference/fm.md)
+  (`fmt`, `digits`, `bigMark`, ...) and for
   [`graphics::axis()`](https://rdrr.io/r/graphics/axis.html) (`las`,
   `col`, `cex`, ...), e.g. `xax = list(bigMark = "'", las = 1)`.
 
@@ -77,7 +79,7 @@ plotLift(
 
   color of the curve or the bars. `.useTheme` (default) resolves to
   `getTheme()$twin[1]` - a single accent color, consistent with
-  [`plotECDF()`](plotECDF.md).
+  [`plotECDF()`](https://andrisignorell.github.io/pharos/reference/plotECDF.md).
 
 - lwd:
 
@@ -141,7 +143,8 @@ plotLift(
 
   controls the corner stamp. `.useTheme` (default) resolves to
   `getTheme()$stamp`. `TRUE`/`FALSE`/ `NULL`, a string, or a named list
-  of arguments for [`stamp()`](stamp.md).
+  of arguments for
+  [`stamp()`](https://andrisignorell.github.io/pharos/reference/stamp.md).
 
 - ...:
 
@@ -169,7 +172,7 @@ with the reverse profile and identical AUC.
 
 Optional plot components (`grid`, `box`, `baseline`, `perfect`,
 `legend`) follow
-[`bedrock::callIf()`](https://andrisignorell.github.io/bedrock/reference/callIf.html)
+[`bedrock::callIf()`](https://andrisignorell.github.io/pharos/reference/callIf.html)
 semantics:
 
 - `TRUE`: draw with defaults
@@ -179,24 +182,31 @@ semantics:
 - named list: customize component arguments
 
 `col`, `grid`, `box`, and `stamp` default to `.useTheme`, deferring to
-the package's active theme (see [theme](theme.md)) rather than a
-hardcoded value.
+the package's active theme (see
+[theme](https://andrisignorell.github.io/pharos/reference/theme.md))
+rather than a hardcoded value.
 
 The number of groups is a property of the lift table, not of the plot -
 set it via the `nBins` argument of `alloy::lift()`.
 
 ## See also
 
-`alloy::lift()`, `alloy::roc()`, [`plotECDF()`](plotECDF.md),
-[`bedrock::callIf()`](https://andrisignorell.github.io/bedrock/reference/callIf.html),
-[theme](theme.md)
+`alloy::lift()`, `alloy::roc()`,
+[`plotECDF()`](https://andrisignorell.github.io/pharos/reference/plotECDF.md),
+[`bedrock::callIf()`](https://andrisignorell.github.io/pharos/reference/callIf.html),
+[theme](https://andrisignorell.github.io/pharos/reference/theme.md)
 
-Other plot.special: [`plotBinaryTree()`](binaryTree.md),
-[`plotCirc()`](plotCirc.md), [`plotMiss()`](plotMiss.md),
-[`plotPolar()`](plotPolar.md), [`plotPropCI()`](plotPropCI.md),
-[`plotSankey()`](plotSankey.md), [`plotTernary()`](plotTernary.md),
-[`plotTimeSeries()`](plotTimeSeries.md),
-[`plotTreemap()`](plotTreemap.md), [`plotWeb()`](plotWeb.md)
+Other plot.special:
+[`plotBinaryTree()`](https://andrisignorell.github.io/pharos/reference/binaryTree.md),
+[`plotCirc()`](https://andrisignorell.github.io/pharos/reference/plotCirc.md),
+[`plotMiss()`](https://andrisignorell.github.io/pharos/reference/plotMiss.md),
+[`plotPolar()`](https://andrisignorell.github.io/pharos/reference/plotPolar.md),
+[`plotPropCI()`](https://andrisignorell.github.io/pharos/reference/plotPropCI.md),
+[`plotSankey()`](https://andrisignorell.github.io/pharos/reference/plotSankey.md),
+[`plotTernary()`](https://andrisignorell.github.io/pharos/reference/plotTernary.md),
+[`plotTimeSeries()`](https://andrisignorell.github.io/pharos/reference/plotTimeSeries.md),
+[`plotTreemap()`](https://andrisignorell.github.io/pharos/reference/plotTreemap.md),
+[`plotWeb()`](https://andrisignorell.github.io/pharos/reference/plotWeb.md)
 
 ## Examples
 

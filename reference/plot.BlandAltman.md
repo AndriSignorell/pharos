@@ -60,7 +60,8 @@ plot(
   default settings, `FALSE` suppresses it. A string is taken as the
   format of the tick labels, `yax = "%"` is short for
   `yax = list(fmt = "%")`. A named list may mix arguments for
-  [`fm()`](fm.md) (`fmt`, `digits`, `bigMark`, ...) and for
+  [`fm()`](https://andrisignorell.github.io/pharos/reference/fm.md)
+  (`fmt`, `digits`, `bigMark`, ...) and for
   [`graphics::axis()`](https://rdrr.io/r/graphics/axis.html) (`las`,
   `col`, `cex`, ...), e.g. `xax = list(bigMark = "'", las = 1)`.
 
@@ -119,8 +120,10 @@ vector of length 2).
 
 ## See also
 
-Other plot.s3: [`plot.Desc.qn()`](plot.Desc.qn.md),
-[`plot.Desc.table()`](plot.Desc.table.md), [`plot.Lc()`](plot.lc.md)
+Other plot.s3:
+[`plot.Desc.qn()`](https://andrisignorell.github.io/pharos/reference/plot.Desc.qn.md),
+[`plot.Desc.table()`](https://andrisignorell.github.io/pharos/reference/plot.Desc.table.md),
+[`plot.Lc()`](https://andrisignorell.github.io/pharos/reference/plot.lc.md)
 
 ## Examples
 

@@ -85,10 +85,11 @@ plotBag(
 - main:
 
   main title. `NULL` (default) draws none, unless the theme sets
-  `autoTitle = TRUE` (see [theme](theme.md)); the title is then derived
-  from the input: the formula, or the name of `x`. `""`, `NA` or `FALSE`
-  always suppress it and compact the top margin; any other string is
-  used as given.
+  `autoTitle = TRUE` (see
+  [theme](https://andrisignorell.github.io/pharos/reference/theme.md));
+  the title is then derived from the input: the formula, or the name of
+  `x`. `""`, `NA` or `FALSE` always suppress it and compact the top
+  margin; any other string is used as given.
 
 - xlab, ylab:
 
@@ -106,7 +107,8 @@ plotBag(
   default settings, `FALSE` suppresses it. A string is taken as the
   format of the tick labels, `yax = "%"` is short for
   `yax = list(fmt = "%")`. A named list may mix arguments for
-  [`fm()`](fm.md) (`fmt`, `digits`, `bigMark`, ...) and for
+  [`fm()`](https://andrisignorell.github.io/pharos/reference/fm.md)
+  (`fmt`, `digits`, `bigMark`, ...) and for
   [`graphics::axis()`](https://rdrr.io/r/graphics/axis.html) (`las`,
   `col`, `cex`, ...), e.g. `xax = list(bigMark = "'", las = 1)`.
 
@@ -133,7 +135,8 @@ plotBag(
 
   controls the corner stamp. `.useTheme` (default) resolves to
   `getTheme()$stamp`. `TRUE`/`FALSE`/`NULL`, a string, or a named list
-  for [`stamp()`](stamp.md).
+  for
+  [`stamp()`](https://andrisignorell.github.io/pharos/reference/stamp.md).
 
 ## Value
 
@@ -158,7 +161,7 @@ Invisibly returns a list of class `"bagplot"` with components:
 All graphical elements are controlled via an object-oriented interface:
 each element can be specified as `TRUE`, `FALSE`, or a `list(...)` of
 graphical parameters. Internally, this is handled via
-[`bedrock::callIf()`](https://andrisignorell.github.io/bedrock/reference/callIf.html).
+[`bedrock::callIf()`](https://andrisignorell.github.io/pharos/reference/callIf.html).
 
 The construction follows Rousseeuw, Ruts and Tukey (1999):
 
@@ -242,11 +245,16 @@ location depth. *Journal of the Royal Statistical Society, Series C
 
 ## See also
 
-Other plot.bivariate: [`plotAssoc()`](plotAssoc.md),
-[`plotBubble()`](plotBubble.md), [`plotCor()`](plotCor.md),
-[`plotDens2D()`](plotDens2D.md), [`plotHeatmap()`](plotHeatmap.md),
-[`plotHexbin()`](plotHexbin.md), [`plotMosaic()`](plotMosaic.md),
-[`plotPyramid()`](plotPyramid.md), [`plotXY()`](plotXY.md)
+Other plot.bivariate:
+[`plotAssoc()`](https://andrisignorell.github.io/pharos/reference/plotAssoc.md),
+[`plotBubble()`](https://andrisignorell.github.io/pharos/reference/plotBubble.md),
+[`plotCor()`](https://andrisignorell.github.io/pharos/reference/plotCor.md),
+[`plotDens2D()`](https://andrisignorell.github.io/pharos/reference/plotDens2D.md),
+[`plotHeatmap()`](https://andrisignorell.github.io/pharos/reference/plotHeatmap.md),
+[`plotHexbin()`](https://andrisignorell.github.io/pharos/reference/plotHexbin.md),
+[`plotMosaic()`](https://andrisignorell.github.io/pharos/reference/plotMosaic.md),
+[`plotPyramid()`](https://andrisignorell.github.io/pharos/reference/plotPyramid.md),
+[`plotXY()`](https://andrisignorell.github.io/pharos/reference/plotXY.md)
 
 ## Examples
 

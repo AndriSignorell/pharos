@@ -39,10 +39,10 @@ pattern.
 ## See also
 
 [`stringi::stri_extract_first_regex()`](https://rdrr.io/pkg/stringi/man/stri_extract.html),
-[`strExtractBetween()`](strExtractBetween.md)
+[`strExtractBetween()`](https://andrisignorell.github.io/pharos/reference/strExtractBetween.md)
 
-[string-overview](string-overview.md) for an overview of all string
-utilities in pharos.
+[string-overview](https://andrisignorell.github.io/pharos/reference/string-overview.md)
+for an overview of all string utilities in pharos.
 
 ## Examples
 

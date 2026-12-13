@@ -60,7 +60,8 @@ returns the better option.
 
 ## See also
 
-Other color.lookup: [`findCol()`](findCol.md)
+Other color.lookup:
+[`findCol()`](https://andrisignorell.github.io/pharos/reference/findCol.md)
 
 ## Examples
 

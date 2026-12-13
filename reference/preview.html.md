@@ -35,11 +35,16 @@ as plain text (handled automatically by cli).
 
 ## See also
 
-Other html: [`asFileLink()`](asFileLink.md), [`asHtml()`](asHtml.md),
-[`asImg()`](asImg.md), [`embedFile()`](embedFile.md),
-[`escapeHtml()`](escapeHtml.md), [`htmlNotation`](htmlNotation.md),
-[`htmlSubscript`](htmlSubscript.md), [`preview()`](preview.md),
-[`toHtmlTable()`](toHtmlTable.md)
+Other html:
+[`asFileLink()`](https://andrisignorell.github.io/pharos/reference/asFileLink.md),
+[`asHtml()`](https://andrisignorell.github.io/pharos/reference/asHtml.md),
+[`asImg()`](https://andrisignorell.github.io/pharos/reference/asImg.md),
+[`embedFile()`](https://andrisignorell.github.io/pharos/reference/embedFile.md),
+[`escapeHtml()`](https://andrisignorell.github.io/pharos/reference/escapeHtml.md),
+[`htmlNotation`](https://andrisignorell.github.io/pharos/reference/htmlNotation.md),
+[`htmlSubscript`](https://andrisignorell.github.io/pharos/reference/htmlSubscript.md),
+[`preview()`](https://andrisignorell.github.io/pharos/reference/preview.md),
+[`toHtmlTable()`](https://andrisignorell.github.io/pharos/reference/toHtmlTable.md)
 
 ## Examples
 

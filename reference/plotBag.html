@@ -11,7 +11,7 @@ hull of all non-outlying points, and points outside the fence (the bag
 inflated by factor, not drawn) are flagged as outliers."><meta property="og:description" content="Draws a bagplot (bivariate boxplot) based on halfspace (Tukey) depth.
 The bag contains the innermost 50\
 hull of all non-outlying points, and points outside the fence (the bag
-inflated by factor, not drawn) are flagged as outliers."><meta property="og:image" content="/logo.png"></head><body>
+inflated by factor, not drawn) are flagged as outliers."><meta property="og:image" content="https://andrisignorell.github.io/pharos/logo.png"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -19,7 +19,7 @@ inflated by factor, not drawn) are flagged as outliers."><meta property="og:imag
 
     <a class="navbar-brand me-2" href="../index.html">pharos</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.16</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.17</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -30,8 +30,8 @@ inflated by factor, not drawn) are flagged as outliers."><meta property="og:imag
       <ul class="navbar-nav me-auto"><li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true"><span class="fa fa-book"></span></button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-"><li><h6 class="dropdown-header" data-toc-skip>Documentation for version of package:</h6></li>
-    <li><a class="external-link dropdown-item" href="https://andrisignorell.github.io/pharos/">Released</a></li>
-    <li><a class="external-link dropdown-item" href="https://andrisignorell.github.io/pharos/dev/">In-development</a></li>
+    <li><a class="dropdown-item" href="https://andrisignorell.github.io/pharos/">Released</a></li>
+    <li><a class="dropdown-item" href="https://andrisignorell.github.io/pharos/dev/">In-development</a></li>
   </ul></li>
 <li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item dropdown">
@@ -208,7 +208,7 @@ components:</p><ul><li><p><code>center</code>   - Tukey median.</p></li>
     <p>All graphical elements are controlled via an object-oriented interface:
 each element can be specified as <code>TRUE</code>, <code>FALSE</code>, or a
 <code>list(...)</code> of graphical parameters. Internally, this is handled
-via <code><a href="https://andrisignorell.github.io/bedrock/reference/callIf.html" class="external-link">bedrock::callIf()</a></code>.</p>
+via <code><a href="https://andrisignorell.github.io/pharos/reference/callIf.html">bedrock::callIf()</a></code>.</p>
 <p>The construction follows Rousseeuw, Ruts and Tukey (1999):</p><ol><li><p>The halfspace (Tukey) depth of every observation is computed
 using a direct port of the original Fortran routine <code>TUKDEPTH</code>
 (Rousseeuw &amp; Ruts, 1996).</p></li>

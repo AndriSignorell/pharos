@@ -3,8 +3,9 @@
 Converts a matrix (or vector) to a `<table>` HTML fragment, with
 optional row/column headers, caption, per-column alignment and widths.
 The result has class `c("html", "character")` (see
-[`asHtml()`](asHtml.md)) and prints as a formatted text table via
-[`preview.html()`](preview.html.md).
+[`asHtml()`](https://andrisignorell.github.io/pharos/reference/asHtml.md))
+and prints as a formatted text table via
+[`preview.html()`](https://andrisignorell.github.io/pharos/reference/preview.html.md).
 
 ## Usage
 
@@ -95,13 +96,18 @@ an object of class `c("html", "character")`
 
 ## See also
 
-[bedrock::appendEnum](https://andrisignorell.github.io/bedrock/reference/appendEnum.html)
+[bedrock::appendEnum](https://andrisignorell.github.io/pharos/reference/appendEnum.html)
 
-Other html: [`asFileLink()`](asFileLink.md), [`asHtml()`](asHtml.md),
-[`asImg()`](asImg.md), [`embedFile()`](embedFile.md),
-[`escapeHtml()`](escapeHtml.md), [`htmlNotation`](htmlNotation.md),
-[`htmlSubscript`](htmlSubscript.md), [`preview()`](preview.md),
-[`preview.html()`](preview.html.md)
+Other html:
+[`asFileLink()`](https://andrisignorell.github.io/pharos/reference/asFileLink.md),
+[`asHtml()`](https://andrisignorell.github.io/pharos/reference/asHtml.md),
+[`asImg()`](https://andrisignorell.github.io/pharos/reference/asImg.md),
+[`embedFile()`](https://andrisignorell.github.io/pharos/reference/embedFile.md),
+[`escapeHtml()`](https://andrisignorell.github.io/pharos/reference/escapeHtml.md),
+[`htmlNotation`](https://andrisignorell.github.io/pharos/reference/htmlNotation.md),
+[`htmlSubscript`](https://andrisignorell.github.io/pharos/reference/htmlSubscript.md),
+[`preview()`](https://andrisignorell.github.io/pharos/reference/preview.md),
+[`preview.html()`](https://andrisignorell.github.io/pharos/reference/preview.html.md)
 
 ## Examples
 

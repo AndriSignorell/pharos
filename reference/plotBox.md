@@ -82,10 +82,11 @@ plotBox(
 - main:
 
   main title. `NULL` (default) draws none, unless the theme sets
-  `autoTitle = TRUE` (see [theme](theme.md)); the title is then derived
-  from the input: the formula, or `x ~ g` for the default method. `""`,
-  `NA` or `FALSE` always suppress it and compact the top margin; any
-  other string is used as given.
+  `autoTitle = TRUE` (see
+  [theme](https://andrisignorell.github.io/pharos/reference/theme.md));
+  the title is then derived from the input: the formula, or `x ~ g` for
+  the default method. `""`, `NA` or `FALSE` always suppress it and
+  compact the top margin; any other string is used as given.
 
 - xlab:
 
@@ -110,7 +111,8 @@ plotBox(
   default settings, `FALSE` suppresses it. A string is taken as the
   format of the tick labels, `yax = "%"` is short for
   `yax = list(fmt = "%")`. A named list may mix arguments for
-  [`fm()`](fm.md) (`fmt`, `digits`, `bigMark`, ...) and for
+  [`fm()`](https://andrisignorell.github.io/pharos/reference/fm.md)
+  (`fmt`, `digits`, `bigMark`, ...) and for
   [`graphics::axis()`](https://rdrr.io/r/graphics/axis.html) (`las`,
   `col`, `cex`, ...).
 
@@ -149,13 +151,15 @@ plotBox(
 
   controls the corner stamp. `.useTheme` (default) resolves to
   `getTheme()$stamp`. `TRUE`/`FALSE`/`NULL`, or an explicit string, as
-  for [`.withGraphicsState()`](graphics-framework.md) (internal).
+  for
+  [`.withGraphicsState()`](https://andrisignorell.github.io/pharos/reference/graphics-framework.md)
+  (internal).
 
 - formula:
 
   a formula of the form `y ~ group`, or `y ~ a:b` for the cells of
   several grouping variables. `y ~ a + b` is not accepted, see
-  [`bedrock::resolveFormula()`](https://andrisignorell.github.io/bedrock/reference/resolveFormula.html).
+  [`bedrock::resolveFormula()`](https://andrisignorell.github.io/pharos/reference/resolveFormula.html).
 
 - data:
 
@@ -179,7 +183,7 @@ Invisibly returns `NULL`.
 ## Details
 
 Optional plot components are controlled using
-[`bedrock::callIf()`](https://andrisignorell.github.io/bedrock/reference/callIf.html)
+[`bedrock::callIf()`](https://andrisignorell.github.io/pharos/reference/callIf.html)
 semantics:
 
 - `TRUE`: draw with defaults
@@ -191,15 +195,21 @@ semantics:
 ## See also
 
 [`graphics::boxplot()`](https://rdrr.io/r/graphics/boxplot.html),
-[`bedrock::callIf()`](https://andrisignorell.github.io/bedrock/reference/callIf.html)
+[`bedrock::callIf()`](https://andrisignorell.github.io/pharos/reference/callIf.html)
 
-Other plot.univariate: [`plotArea()`](plotArea.md),
-[`plotBar()`](plotBar.md), [`plotCatDist()`](plotCatDist.md),
-[`plotDens()`](plotDens.md), [`plotDensBox()`](plotDensBox.md),
-[`plotDot()`](plotDot.md), [`plotECDF()`](plotECDF.md),
-[`plotFreqDist()`](plotFreqDist.md), [`plotLines()`](plotLines.md),
-[`plotQQ()`](plotQQ.md), [`plotRidge()`](plotRidge.md),
-[`plotViolin()`](plotViolin.md)
+Other plot.univariate:
+[`plotArea()`](https://andrisignorell.github.io/pharos/reference/plotArea.md),
+[`plotBar()`](https://andrisignorell.github.io/pharos/reference/plotBar.md),
+[`plotCatDist()`](https://andrisignorell.github.io/pharos/reference/plotCatDist.md),
+[`plotDens()`](https://andrisignorell.github.io/pharos/reference/plotDens.md),
+[`plotDensBox()`](https://andrisignorell.github.io/pharos/reference/plotDensBox.md),
+[`plotDot()`](https://andrisignorell.github.io/pharos/reference/plotDot.md),
+[`plotECDF()`](https://andrisignorell.github.io/pharos/reference/plotECDF.md),
+[`plotFreqDist()`](https://andrisignorell.github.io/pharos/reference/plotFreqDist.md),
+[`plotLines()`](https://andrisignorell.github.io/pharos/reference/plotLines.md),
+[`plotQQ()`](https://andrisignorell.github.io/pharos/reference/plotQQ.md),
+[`plotRidge()`](https://andrisignorell.github.io/pharos/reference/plotRidge.md),
+[`plotViolin()`](https://andrisignorell.github.io/pharos/reference/plotViolin.md)
 
 ## Examples
 

@@ -1,8 +1,10 @@
 # Format Styles
 
 Interface for format templates, defined as a list consisting of any
-accepted format features in [`fm()`](fm.md). This enables to define
-templates globally and easily change or modify them later.
+accepted format features in
+[`fm()`](https://andrisignorell.github.io/pharos/reference/fm.md). This
+enables to define templates globally and easily change or modify them
+later.
 
 ## Usage
 
@@ -93,7 +95,8 @@ print(x, ...)
 - fmt:
 
   a format code or date-time template, or a formatting function. See the
-  Details of [`fm()`](fm.md).
+  Details of
+  [`fm()`](https://andrisignorell.github.io/pharos/reference/fm.md).
 
 - pThreshold:
 
@@ -113,7 +116,8 @@ print(x, ...)
   r or c respectively. The default is `NULL` which would just leave the
   strings as they are.  
   This argument is send directly to the function
-  [`strAlign()`](strAlign.md) as argument `sep`.
+  [`strAlign()`](https://andrisignorell.github.io/pharos/reference/strAlign.md)
+  as argument `sep`.
 
 - lang:
 
@@ -141,8 +145,9 @@ print(x, ...)
 - ...:
 
   for `style()`, further components of the style: only arguments of
-  [`fm()`](fm.md) and the metadata `name` are accepted, anything else is
-  an error. Not used by the print method.
+  [`fm()`](https://andrisignorell.github.io/pharos/reference/fm.md) and
+  the metadata `name` are accepted, anything else is an error. Not used
+  by the print method.
 
 ## Value
 
@@ -151,12 +156,16 @@ print(x, ...)
 
 ## Details
 
-`style()` takes any of the arguments of [`fm()`](fm.md) and combines
-them to an object of class `"Style"`, which then can be handed over to
-[`fm()`](fm.md) as argument `fmt`.  
+`style()` takes any of the arguments of
+[`fm()`](https://andrisignorell.github.io/pharos/reference/fm.md) and
+combines them to an object of class `"Style"`, which then can be handed
+over to
+[`fm()`](https://andrisignorell.github.io/pharos/reference/fm.md) as
+argument `fmt`.  
 Following will define a new format template named "`num.sty`". Passed to
-[`fm()`](fm.md) this will result in a number displayed with 2 fixed
-digits and a comma as big mark:
+[`fm()`](https://andrisignorell.github.io/pharos/reference/fm.md) this
+will result in a number displayed with 2 fixed digits and a comma as big
+mark:
 
     num.sty <- style(digits=2, bigMark=",")
     fm(12222.89345, fmt=num.sty) = 12,222.89
@@ -179,26 +188,32 @@ The styles can be stored as options for convenience. To store a new
 format we use the default
 [`options()`](https://rdrr.io/r/base/options.html) approach:
 `options(num.sty = style(digits=1, bigMark=" "))` Defined styles in the
-options can be passed on to [`fm()`](fm.md) simply by their name. If a
-style of the same name exists in the global environment, that one is
-used.
+options can be passed on to
+[`fm()`](https://andrisignorell.github.io/pharos/reference/fm.md) simply
+by their name. If a style of the same name exists in the global
+environment, that one is used.
 
 Four default styles are registered as options when **pharos** is loaded,
 unless options of these names already exist: `"abs.sty"` for counts,
 `"num.sty"` for numeric values, `"per.sty"` for percentages and
 `"pval.sty"` for p-values. They are used by several plot functions of
-this package (e.g. [`plotHeatmap()`](plotHeatmap.md)) and by the report
-functions in **DescToolsX** (e.g. `DescToolsX::tOne()`). Redefining them
-with [`options()`](https://rdrr.io/r/base/options.html) changes these
-formats globally.
+this package (e.g.
+[`plotHeatmap()`](https://andrisignorell.github.io/pharos/reference/plotHeatmap.md))
+and by the report functions in **DescToolsX** (e.g.
+`DescToolsX::tOne()`). Redefining them with
+[`options()`](https://rdrr.io/r/base/options.html) changes these formats
+globally.
 
 ## See also
 
-[theme](theme.md)
+[theme](https://andrisignorell.github.io/pharos/reference/theme.md)
 
-Other format: [`convUnit()`](convUnit.md), [`fm()`](fm.md),
-[`fmCI()`](fmCI.md), [`print.Unit()`](print.Unit.md),
-[`unit()`](unit.md)
+Other format:
+[`convUnit()`](https://andrisignorell.github.io/pharos/reference/convUnit.md),
+[`fm()`](https://andrisignorell.github.io/pharos/reference/fm.md),
+[`fmCI()`](https://andrisignorell.github.io/pharos/reference/fmCI.md),
+[`print.Unit()`](https://andrisignorell.github.io/pharos/reference/print.Unit.md),
+[`unit()`](https://andrisignorell.github.io/pharos/reference/unit.md)
 
 ## Examples
 
@@ -293,7 +308,7 @@ fm(314.1563, fmt=num.sty)
 #> [1] 314.16
 
 fm(Sys.Date(), fmt=dat.sty)
-#> [1] 12, 11 2026
+#> [1] 12, 13 2026
 
 # remove the option again
 options(nob.sty=NULL)

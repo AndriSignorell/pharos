@@ -49,10 +49,10 @@ which returns the first captured group.
 ## See also
 
 [`stringi::stri_match_first_regex()`](https://rdrr.io/pkg/stringi/man/stri_match.html),
-[`strExtract()`](strExtract.md)
+[`strExtract()`](https://andrisignorell.github.io/pharos/reference/strExtract.md)
 
-[string-overview](string-overview.md) for an overview of all string
-utilities in pharos.
+[string-overview](https://andrisignorell.github.io/pharos/reference/string-overview.md)
+for an overview of all string utilities in pharos.
 
 ## Examples
 

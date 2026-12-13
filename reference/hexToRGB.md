@@ -20,7 +20,7 @@ Integer matrix with RGB rows.
 
 ## See also
 
-[color-conversion-overview](color-conversion-overview.md)
+[color-conversion-overview](https://andrisignorell.github.io/pharos/reference/color-conversion-overview.md)
 
 ## Examples
 

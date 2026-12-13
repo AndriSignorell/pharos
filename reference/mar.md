@@ -43,11 +43,14 @@ For restoring graphical parameters, the recommended base R approach is:
 
 ## See also
 
-Other graphics.layout: [`abcCoords()`](abcCoords.md),
-[`axTicksPosixct()`](axTicksPosixct.md), [`axisBreak()`](axisBreak.md),
-[`isValidPlotRegion()`](isValidPlotRegion.md),
-[`lineToUser()`](lineToUser.md), [`plotFacet()`](plotFacet.md),
-[`spreadOut()`](spreadOut.md)
+Other graphics.layout:
+[`abcCoords()`](https://andrisignorell.github.io/pharos/reference/abcCoords.md),
+[`axTicksPosixct()`](https://andrisignorell.github.io/pharos/reference/axTicksPosixct.md),
+[`axisBreak()`](https://andrisignorell.github.io/pharos/reference/axisBreak.md),
+[`isValidPlotRegion()`](https://andrisignorell.github.io/pharos/reference/isValidPlotRegion.md),
+[`lineToUser()`](https://andrisignorell.github.io/pharos/reference/lineToUser.md),
+[`plotFacet()`](https://andrisignorell.github.io/pharos/reference/plotFacet.md),
+[`spreadOut()`](https://andrisignorell.github.io/pharos/reference/spreadOut.md)
 
 ## Examples
 

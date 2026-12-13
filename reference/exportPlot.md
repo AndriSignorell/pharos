@@ -140,9 +140,10 @@ remain written.
 
 ## See also
 
-[`stamp()`](stamp.md) for the corner stamp, which plot functions in
-pharos draw by default and which is usually suppressed (`stamp = FALSE`)
-in figures for publication.
+[`stamp()`](https://andrisignorell.github.io/pharos/reference/stamp.md)
+for the corner stamp, which plot functions in pharos draw by default and
+which is usually suppressed (`stamp = FALSE`) in figures for
+publication.
 
 ## Examples
 
@@ -158,7 +159,7 @@ f <- plot(1:10, main = "Demo") |>
   exportPlot(file.path(tempdir(), "demo"), type = c("png", "pdf"),
              width = 4, create = TRUE, screen = FALSE)
 f
-#> [1] "/tmp/RtmpGF5fy8/demo.png" "/tmp/RtmpGF5fy8/demo.pdf"
+#> [1] "/tmp/RtmpyBexqm/demo.png" "/tmp/RtmpyBexqm/demo.pdf"
 file.exists(f)
 #> [1] TRUE TRUE
 unlink(f)

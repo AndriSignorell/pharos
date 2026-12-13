@@ -2,8 +2,10 @@
 
 Evaluates a plotting expression in a temporary PNG device and returns
 the resulting image as a self-contained, base64-encoded `<img>` tag
-(class `"html"`, see [`asHtml()`](asHtml.md)), suitable for embedding
-directly in HTML text – a report, a question, an e-mail.
+(class `"html"`, see
+[`asHtml()`](https://andrisignorell.github.io/pharos/reference/asHtml.md)),
+suitable for embedding directly in HTML text – a report, a question, an
+e-mail.
 
 ## Usage
 
@@ -46,11 +48,16 @@ Several statements are given in braces, as in the examples below.
 
 ## See also
 
-Other html: [`asFileLink()`](asFileLink.md), [`asHtml()`](asHtml.md),
-[`embedFile()`](embedFile.md), [`escapeHtml()`](escapeHtml.md),
-[`htmlNotation`](htmlNotation.md), [`htmlSubscript`](htmlSubscript.md),
-[`preview()`](preview.md), [`preview.html()`](preview.html.md),
-[`toHtmlTable()`](toHtmlTable.md)
+Other html:
+[`asFileLink()`](https://andrisignorell.github.io/pharos/reference/asFileLink.md),
+[`asHtml()`](https://andrisignorell.github.io/pharos/reference/asHtml.md),
+[`embedFile()`](https://andrisignorell.github.io/pharos/reference/embedFile.md),
+[`escapeHtml()`](https://andrisignorell.github.io/pharos/reference/escapeHtml.md),
+[`htmlNotation`](https://andrisignorell.github.io/pharos/reference/htmlNotation.md),
+[`htmlSubscript`](https://andrisignorell.github.io/pharos/reference/htmlSubscript.md),
+[`preview()`](https://andrisignorell.github.io/pharos/reference/preview.md),
+[`preview.html()`](https://andrisignorell.github.io/pharos/reference/preview.html.md),
+[`toHtmlTable()`](https://andrisignorell.github.io/pharos/reference/toHtmlTable.md)
 
 ## Examples
 

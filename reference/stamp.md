@@ -39,9 +39,10 @@ if the stamp is suppressed.
 
 ## Details
 
-The default text is taken from the active theme (see [theme](theme.md)).
-If user and date should be included by default, an unevaluated
-expression, which is evaluated when the stamp is drawn, will help:
+The default text is taken from the active theme (see
+[theme](https://andrisignorell.github.io/pharos/reference/theme.md)). If
+user and date should be included by default, an unevaluated expression,
+which is evaluated when the stamp is drawn, will help:
 
     setTheme(list(stamp = expression(gettextf("%s / %s",
       Sys.getenv("USERNAME"), fm(Sys.Date(), fmt = "yyyy-MM-dd")))))
@@ -52,10 +53,13 @@ For R results may not be satisfactory if `par(mfrow=)` is in effect.
 
 [`text()`](https://rdrr.io/r/graphics/text.html)
 
-Other graphics.annotation: [`barText()`](barText.md),
-[`boxedText()`](boxedText.md), [`colLegend()`](colLegend.md),
-[`errBars()`](errBars.md), [`textLegend()`](textLegend.md),
-[`titleRect()`](titleRect.md)
+Other graphics.annotation:
+[`barText()`](https://andrisignorell.github.io/pharos/reference/barText.md),
+[`boxedText()`](https://andrisignorell.github.io/pharos/reference/boxedText.md),
+[`colLegend()`](https://andrisignorell.github.io/pharos/reference/colLegend.md),
+[`errBars()`](https://andrisignorell.github.io/pharos/reference/errBars.md),
+[`textLegend()`](https://andrisignorell.github.io/pharos/reference/textLegend.md),
+[`titleRect()`](https://andrisignorell.github.io/pharos/reference/titleRect.md)
 
 ## Examples
 

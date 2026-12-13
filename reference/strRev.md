@@ -28,8 +28,8 @@ which correctly handles Unicode characters and multi-byte encodings.
 
 [`stringi::stri_reverse()`](https://rdrr.io/pkg/stringi/man/stri_reverse.html)
 
-[string-overview](string-overview.md) for an overview of all string
-utilities in pharos.
+[string-overview](https://andrisignorell.github.io/pharos/reference/string-overview.md)
+for an overview of all string utilities in pharos.
 
 ## Examples
 

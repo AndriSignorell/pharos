@@ -64,7 +64,8 @@ plotCatDist(
 
   controls the corner stamp. `.useTheme` (default) resolves to
   `getTheme()$stamp`. `TRUE`/`FALSE`/ `NULL`, a string, or a named list
-  for [`stamp()`](stamp.md).
+  for
+  [`stamp()`](https://andrisignorell.github.io/pharos/reference/stamp.md).
 
 - ...:
 
@@ -94,13 +95,19 @@ remain based on the total frequency before truncation.
 
 ## See also
 
-Other plot.univariate: [`plotArea()`](plotArea.md),
-[`plotBar()`](plotBar.md), [`plotBox()`](plotBox.md),
-[`plotDens()`](plotDens.md), [`plotDensBox()`](plotDensBox.md),
-[`plotDot()`](plotDot.md), [`plotECDF()`](plotECDF.md),
-[`plotFreqDist()`](plotFreqDist.md), [`plotLines()`](plotLines.md),
-[`plotQQ()`](plotQQ.md), [`plotRidge()`](plotRidge.md),
-[`plotViolin()`](plotViolin.md)
+Other plot.univariate:
+[`plotArea()`](https://andrisignorell.github.io/pharos/reference/plotArea.md),
+[`plotBar()`](https://andrisignorell.github.io/pharos/reference/plotBar.md),
+[`plotBox()`](https://andrisignorell.github.io/pharos/reference/plotBox.md),
+[`plotDens()`](https://andrisignorell.github.io/pharos/reference/plotDens.md),
+[`plotDensBox()`](https://andrisignorell.github.io/pharos/reference/plotDensBox.md),
+[`plotDot()`](https://andrisignorell.github.io/pharos/reference/plotDot.md),
+[`plotECDF()`](https://andrisignorell.github.io/pharos/reference/plotECDF.md),
+[`plotFreqDist()`](https://andrisignorell.github.io/pharos/reference/plotFreqDist.md),
+[`plotLines()`](https://andrisignorell.github.io/pharos/reference/plotLines.md),
+[`plotQQ()`](https://andrisignorell.github.io/pharos/reference/plotQQ.md),
+[`plotRidge()`](https://andrisignorell.github.io/pharos/reference/plotRidge.md),
+[`plotViolin()`](https://andrisignorell.github.io/pharos/reference/plotViolin.md)
 
 ## Examples
 

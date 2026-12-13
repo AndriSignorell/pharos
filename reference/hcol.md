@@ -21,9 +21,11 @@ hcol(..., fade = NULL)
 
   `NULL` (default) returns the colors unchanged. A number in \\\[0,
   1\]\\ returns the opaque tint the color has at this opacity on a white
-  background, see [`fade()`](fade.md): `1` is the color itself, smaller
-  values are lighter. Recycled over the colors, so
-  `hcol("blue", fade = c(1, 0.6, 0.3))` gives three tints of one color.
+  background, see
+  [`fade()`](https://andrisignorell.github.io/pharos/reference/fade.md):
+  `1` is the color itself, smaller values are lighter. Recycled over the
+  colors, so `hcol("blue", fade = c(1, 0.6, 0.3))` gives three tints of
+  one color.
 
 ## Value
 
@@ -31,7 +33,9 @@ A named character vector of hex color codes.
 
 ## See also
 
-Other color.palettes: [`pal()`](pal.md), [`palNames()`](palNames.md)
+Other color.palettes:
+[`pal()`](https://andrisignorell.github.io/pharos/reference/pal.md),
+[`palNames()`](https://andrisignorell.github.io/pharos/reference/palNames.md)
 
 ## Examples
 

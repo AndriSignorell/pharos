@@ -1,9 +1,12 @@
 # Base64-encode a file
 
-The building block behind [`asImg()`](asImg.md) and
-[`asFileLink()`](asFileLink.md): reads a file and returns its contents
-base64-encoded, ready to be placed in a data URI or in any container
-format that carries binary payloads as text.
+The building block behind
+[`asImg()`](https://andrisignorell.github.io/pharos/reference/asImg.md)
+and
+[`asFileLink()`](https://andrisignorell.github.io/pharos/reference/asFileLink.md):
+reads a file and returns its contents base64-encoded, ready to be placed
+in a data URI or in any container format that carries binary payloads as
+text.
 
 ## Usage
 
@@ -23,11 +26,16 @@ a single character string
 
 ## See also
 
-Other html: [`asFileLink()`](asFileLink.md), [`asHtml()`](asHtml.md),
-[`asImg()`](asImg.md), [`escapeHtml()`](escapeHtml.md),
-[`htmlNotation`](htmlNotation.md), [`htmlSubscript`](htmlSubscript.md),
-[`preview()`](preview.md), [`preview.html()`](preview.html.md),
-[`toHtmlTable()`](toHtmlTable.md)
+Other html:
+[`asFileLink()`](https://andrisignorell.github.io/pharos/reference/asFileLink.md),
+[`asHtml()`](https://andrisignorell.github.io/pharos/reference/asHtml.md),
+[`asImg()`](https://andrisignorell.github.io/pharos/reference/asImg.md),
+[`escapeHtml()`](https://andrisignorell.github.io/pharos/reference/escapeHtml.md),
+[`htmlNotation`](https://andrisignorell.github.io/pharos/reference/htmlNotation.md),
+[`htmlSubscript`](https://andrisignorell.github.io/pharos/reference/htmlSubscript.md),
+[`preview()`](https://andrisignorell.github.io/pharos/reference/preview.md),
+[`preview.html()`](https://andrisignorell.github.io/pharos/reference/preview.html.md),
+[`toHtmlTable()`](https://andrisignorell.github.io/pharos/reference/toHtmlTable.md)
 
 ## Examples
 

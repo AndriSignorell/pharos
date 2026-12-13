@@ -33,10 +33,11 @@ plotAssoc(
 - main:
 
   main title. `NULL` (default) draws none, unless the theme sets
-  `autoTitle = TRUE` (see [theme](theme.md)); the title is then derived
-  from the expression passed as `x` (e.g. `"tab"`). `""`, `NA` or
-  `FALSE` always suppress it and compact the top margin; any other
-  string is used as given.
+  `autoTitle = TRUE` (see
+  [theme](https://andrisignorell.github.io/pharos/reference/theme.md));
+  the title is then derived from the expression passed as `x` (e.g.
+  `"tab"`). `""`, `NA` or `FALSE` always suppress it and compact the top
+  margin; any other string is used as given.
 
 - xlab:
 
@@ -79,7 +80,9 @@ plotAssoc(
 
   controls the corner stamp. `.useTheme` (default) resolves to
   `getTheme()$stamp`. `TRUE`/`FALSE`/ `NULL`, or an explicit string, as
-  for [`.withGraphicsState()`](graphics-framework.md) (internal).
+  for
+  [`.withGraphicsState()`](https://andrisignorell.github.io/pharos/reference/graphics-framework.md)
+  (internal).
 
 - ...:
 
@@ -126,11 +129,16 @@ Group International Conference Proceedings*, 17, 190–200.
 [graphics::mosaicplot](https://rdrr.io/r/graphics/mosaicplot.html),
 `DescToolsX::confusion`
 
-Other plot.bivariate: [`plotBag()`](plotBag.md),
-[`plotBubble()`](plotBubble.md), [`plotCor()`](plotCor.md),
-[`plotDens2D()`](plotDens2D.md), [`plotHeatmap()`](plotHeatmap.md),
-[`plotHexbin()`](plotHexbin.md), [`plotMosaic()`](plotMosaic.md),
-[`plotPyramid()`](plotPyramid.md), [`plotXY()`](plotXY.md)
+Other plot.bivariate:
+[`plotBag()`](https://andrisignorell.github.io/pharos/reference/plotBag.md),
+[`plotBubble()`](https://andrisignorell.github.io/pharos/reference/plotBubble.md),
+[`plotCor()`](https://andrisignorell.github.io/pharos/reference/plotCor.md),
+[`plotDens2D()`](https://andrisignorell.github.io/pharos/reference/plotDens2D.md),
+[`plotHeatmap()`](https://andrisignorell.github.io/pharos/reference/plotHeatmap.md),
+[`plotHexbin()`](https://andrisignorell.github.io/pharos/reference/plotHexbin.md),
+[`plotMosaic()`](https://andrisignorell.github.io/pharos/reference/plotMosaic.md),
+[`plotPyramid()`](https://andrisignorell.github.io/pharos/reference/plotPyramid.md),
+[`plotXY()`](https://andrisignorell.github.io/pharos/reference/plotXY.md)
 
 ## Examples
 

@@ -65,7 +65,8 @@ get the color of the bigger one.
 
 [`findInterval()`](https://rdrr.io/r/base/findInterval.html)
 
-Other color.lookup: [`contrastCol()`](contrastCol.md)
+Other color.lookup:
+[`contrastCol()`](https://andrisignorell.github.io/pharos/reference/contrastCol.md)
 
 ## Examples
 

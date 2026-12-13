@@ -70,9 +70,12 @@ plotPyramid(
 
   `list(...)`
 
-  :   format arguments for [`fm()`](fm.md) and axis parameters for
+  :   format arguments for
+      [`fm()`](https://andrisignorell.github.io/pharos/reference/fm.md)
+      and axis parameters for
       [`graphics::axis()`](https://rdrr.io/r/graphics/axis.html), as for
-      `yax` in [`plotBar()`](plotBar.md)
+      `yax` in
+      [`plotBar()`](https://andrisignorell.github.io/pharos/reference/plotBar.md)
 
 - xlim:
 
@@ -120,16 +123,19 @@ plotPyramid(
 
 - text:
 
-  optional list of arguments passed to [`barText()`](barText.md) to draw
-  value labels on the bars, `TRUE` for the defaults (the values, outside
-  the bar ends). `labels` can be a list of two vectors, for the left and
-  the right half.
+  optional list of arguments passed to
+  [`barText()`](https://andrisignorell.github.io/pharos/reference/barText.md)
+  to draw value labels on the bars, `TRUE` for the defaults (the values,
+  outside the bar ends). `labels` can be a list of two vectors, for the
+  left and the right half.
 
 - stamp:
 
   controls the corner stamp. `.useTheme` (default) resolves to
   `getTheme()$stamp`. `TRUE`/`FALSE`/`NULL`, or an explicit string, as
-  for [`.withGraphicsState()`](graphics-framework.md) (internal).
+  for
+  [`.withGraphicsState()`](https://andrisignorell.github.io/pharos/reference/graphics-framework.md)
+  (internal).
 
 - ...:
 
@@ -159,13 +165,20 @@ the first category is drawn at the bottom.
 
 ## See also
 
-[plotBar](plotBar.md), [barText](barText.md), [theme](theme.md)
+[plotBar](https://andrisignorell.github.io/pharos/reference/plotBar.md),
+[barText](https://andrisignorell.github.io/pharos/reference/barText.md),
+[theme](https://andrisignorell.github.io/pharos/reference/theme.md)
 
-Other plot.bivariate: [`plotAssoc()`](plotAssoc.md),
-[`plotBag()`](plotBag.md), [`plotBubble()`](plotBubble.md),
-[`plotCor()`](plotCor.md), [`plotDens2D()`](plotDens2D.md),
-[`plotHeatmap()`](plotHeatmap.md), [`plotHexbin()`](plotHexbin.md),
-[`plotMosaic()`](plotMosaic.md), [`plotXY()`](plotXY.md)
+Other plot.bivariate:
+[`plotAssoc()`](https://andrisignorell.github.io/pharos/reference/plotAssoc.md),
+[`plotBag()`](https://andrisignorell.github.io/pharos/reference/plotBag.md),
+[`plotBubble()`](https://andrisignorell.github.io/pharos/reference/plotBubble.md),
+[`plotCor()`](https://andrisignorell.github.io/pharos/reference/plotCor.md),
+[`plotDens2D()`](https://andrisignorell.github.io/pharos/reference/plotDens2D.md),
+[`plotHeatmap()`](https://andrisignorell.github.io/pharos/reference/plotHeatmap.md),
+[`plotHexbin()`](https://andrisignorell.github.io/pharos/reference/plotHexbin.md),
+[`plotMosaic()`](https://andrisignorell.github.io/pharos/reference/plotMosaic.md),
+[`plotXY()`](https://andrisignorell.github.io/pharos/reference/plotXY.md)
 
 ## Examples
 

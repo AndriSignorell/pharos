@@ -50,7 +50,8 @@ plotBar(
   default settings, `FALSE` suppresses it. A string is taken as the
   format of the tick labels, `yax = "%"` is short for
   `yax = list(fmt = "%")`. A named list may mix arguments for
-  [`fm()`](fm.md) (`fmt`, `digits`, `bigMark`, ...) and for
+  [`fm()`](https://andrisignorell.github.io/pharos/reference/fm.md)
+  (`fmt`, `digits`, `bigMark`, ...) and for
   [`graphics::axis()`](https://rdrr.io/r/graphics/axis.html) (`las`,
   `col`, `cex`, ...).
 
@@ -99,8 +100,9 @@ plotBar(
 
 - text:
 
-  optional list of arguments passed to [`barText()`](barText.md) to draw
-  value labels on bars.
+  optional list of arguments passed to
+  [`barText()`](https://andrisignorell.github.io/pharos/reference/barText.md)
+  to draw value labels on bars.
 
 - legend:
 
@@ -123,7 +125,9 @@ plotBar(
 
   controls the corner stamp. `.useTheme` (default) resolves to
   `getTheme()$stamp`. `TRUE`/`FALSE`/`NULL`, or an explicit string, as
-  for [`.withGraphicsState()`](graphics-framework.md) (internal).
+  for
+  [`.withGraphicsState()`](https://andrisignorell.github.io/pharos/reference/graphics-framework.md)
+  (internal).
 
 - ...:
 
@@ -156,7 +160,8 @@ The function internally performs the following steps:
 
 5.  Optionally adds connecting lines for stacked bars.
 
-6.  Optionally adds value labels via [`barText()`](barText.md).
+6.  Optionally adds value labels via
+    [`barText()`](https://andrisignorell.github.io/pharos/reference/barText.md).
 
 7.  Optionally draws a box around the plot region.
 
@@ -172,15 +177,23 @@ The precedence of theme-aware settings (`col`, `border`, `grid`, `box`,
 ## See also
 
 [graphics::barplot](https://rdrr.io/r/graphics/barplot.html),
-[plotPyramid](plotPyramid.md), [barText](barText.md), [theme](theme.md)
+[plotPyramid](https://andrisignorell.github.io/pharos/reference/plotPyramid.md),
+[barText](https://andrisignorell.github.io/pharos/reference/barText.md),
+[theme](https://andrisignorell.github.io/pharos/reference/theme.md)
 
-Other plot.univariate: [`plotArea()`](plotArea.md),
-[`plotBox()`](plotBox.md), [`plotCatDist()`](plotCatDist.md),
-[`plotDens()`](plotDens.md), [`plotDensBox()`](plotDensBox.md),
-[`plotDot()`](plotDot.md), [`plotECDF()`](plotECDF.md),
-[`plotFreqDist()`](plotFreqDist.md), [`plotLines()`](plotLines.md),
-[`plotQQ()`](plotQQ.md), [`plotRidge()`](plotRidge.md),
-[`plotViolin()`](plotViolin.md)
+Other plot.univariate:
+[`plotArea()`](https://andrisignorell.github.io/pharos/reference/plotArea.md),
+[`plotBox()`](https://andrisignorell.github.io/pharos/reference/plotBox.md),
+[`plotCatDist()`](https://andrisignorell.github.io/pharos/reference/plotCatDist.md),
+[`plotDens()`](https://andrisignorell.github.io/pharos/reference/plotDens.md),
+[`plotDensBox()`](https://andrisignorell.github.io/pharos/reference/plotDensBox.md),
+[`plotDot()`](https://andrisignorell.github.io/pharos/reference/plotDot.md),
+[`plotECDF()`](https://andrisignorell.github.io/pharos/reference/plotECDF.md),
+[`plotFreqDist()`](https://andrisignorell.github.io/pharos/reference/plotFreqDist.md),
+[`plotLines()`](https://andrisignorell.github.io/pharos/reference/plotLines.md),
+[`plotQQ()`](https://andrisignorell.github.io/pharos/reference/plotQQ.md),
+[`plotRidge()`](https://andrisignorell.github.io/pharos/reference/plotRidge.md),
+[`plotViolin()`](https://andrisignorell.github.io/pharos/reference/plotViolin.md)
 
 ## Examples
 

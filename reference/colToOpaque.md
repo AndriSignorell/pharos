@@ -39,9 +39,12 @@ color.
 
 ## See also
 
-Other color.manipulation: [`addOpacity()`](addOpacity.md),
-[`darken()`](darken.md), [`fade()`](fade.md), [`lighten()`](lighten.md),
-[`mixCol()`](mixCol.md)
+Other color.manipulation:
+[`addOpacity()`](https://andrisignorell.github.io/pharos/reference/addOpacity.md),
+[`darken()`](https://andrisignorell.github.io/pharos/reference/darken.md),
+[`fade()`](https://andrisignorell.github.io/pharos/reference/fade.md),
+[`lighten()`](https://andrisignorell.github.io/pharos/reference/lighten.md),
+[`mixCol()`](https://andrisignorell.github.io/pharos/reference/mixCol.md)
 
 ## Examples
 

@@ -3,7 +3,8 @@
 Visualises a (two-dimensional) cross-tabulation, as computed by
 `DescToolsX::desc()` for a categorical/categorical pair. Four panel
 types are available, selectable (and combinable) via `which`.
-One-dimensional tables are drawn by [`plotCatDist()`](plotCatDist.md).
+One-dimensional tables are drawn by
+[`plotCatDist()`](https://andrisignorell.github.io/pharos/reference/plotCatDist.md).
 Higher-dimensional tables (more than two margins) are not supported; a
 message is issued and the call returns invisibly.
 
@@ -71,7 +72,8 @@ plot(
 
   `2`
 
-  :   Mosaic plot (via [`plotMosaic()`](plotMosaic.md)).
+  :   Mosaic plot (via
+      [`plotMosaic()`](https://andrisignorell.github.io/pharos/reference/plotMosaic.md)).
 
   `3`
 
@@ -80,12 +82,13 @@ plot(
   `4`
 
   :   Association plot (Cohen-Friendly plot) via
-      [`plotAssoc()`](plotAssoc.md).
+      [`plotAssoc()`](https://andrisignorell.github.io/pharos/reference/plotAssoc.md).
 
   `5`
 
   :   Heatmap of cell proportions (via
-      [`plotHeatmap()`](plotHeatmap.md), `scale = "prop"`).
+      [`plotHeatmap()`](https://andrisignorell.github.io/pharos/reference/plotHeatmap.md),
+      `scale = "prop"`).
 
   Selecting multiple panels does not change the plotting layout (no
   implicit `mfrow`) - as with other `plot.Desc.*` methods, arranging
@@ -111,28 +114,33 @@ plot(
 
   :   a grey ramp from `"grey30"` to `"grey90"`, sized to the number of
       columns of `tab` (the fill dimension of the untransposed mosaic),
-      passed to [`plotMosaic()`](plotMosaic.md).
+      passed to
+      [`plotMosaic()`](https://andrisignorell.github.io/pharos/reference/plotMosaic.md).
 
   panel 3
 
   :   a grey ramp from `"grey30"` to `"grey90"`, sized to the number of
       rows of `tab` - with `swap = TRUE` the fill dimension is the row
-      dimension, passed to [`plotMosaic()`](plotMosaic.md).
+      dimension, passed to
+      [`plotMosaic()`](https://andrisignorell.github.io/pharos/reference/plotMosaic.md).
 
   panel 4
 
-  :   left at [`plotAssoc()`](plotAssoc.md)'s own default
-      (`pal("red-white-blue-3", n = 100)`), a diverging palette - cell
-      colors there encode the sign and strength of Pearson residuals, so
-      a categorical or grey-ramp default would not be meaningful.
-      Supplying `col` overrides this with the diverging palette of the
-      user's choice.
+  :   left at
+      [`plotAssoc()`](https://andrisignorell.github.io/pharos/reference/plotAssoc.md)'s
+      own default (`pal("red-white-blue-3", n = 100)`), a diverging
+      palette - cell colors there encode the sign and strength of
+      Pearson residuals, so a categorical or grey-ramp default would not
+      be meaningful. Supplying `col` overrides this with the diverging
+      palette of the user's choice.
 
   panel 5
 
-  :   left at [`plotHeatmap()`](plotHeatmap.md)'s own default
-      (`pal("Blues", n = 100)`), a sequential ramp - cell colors there
-      encode magnitude only. Supplying `col` overrides this.
+  :   left at
+      [`plotHeatmap()`](https://andrisignorell.github.io/pharos/reference/plotHeatmap.md)'s
+      own default (`pal("Blues", n = 100)`), a sequential ramp - cell
+      colors there encode magnitude only. Supplying `col` overrides
+      this.
 
   Supplying `col` explicitly overrides the default uniformly for every
   selected panel.
@@ -152,19 +160,20 @@ plot(
 
   panels 2/3
 
-  :   [`plotMosaic()`](plotMosaic.md) always draws its own frame; this
-      argument has no effect.
+  :   [`plotMosaic()`](https://andrisignorell.github.io/pharos/reference/plotMosaic.md)
+      always draws its own frame; this argument has no effect.
 
   panel 4
 
-  :   [`plotAssoc()`](plotAssoc.md) has no frame/box concept of its own
-      (it draws dashed reference lines instead); this argument has no
-      effect.
+  :   [`plotAssoc()`](https://andrisignorell.github.io/pharos/reference/plotAssoc.md)
+      has no frame/box concept of its own (it draws dashed reference
+      lines instead); this argument has no effect.
 
   panel 5
 
-  :   forwarded as-is to [`plotHeatmap()`](plotHeatmap.md)'s own `box`
-      argument, which draws the outer frame via
+  :   forwarded as-is to
+      [`plotHeatmap()`](https://andrisignorell.github.io/pharos/reference/plotHeatmap.md)'s
+      own `box` argument, which draws the outer frame via
       [`rect()`](https://rdrr.io/r/graphics/rect.html) at the exact tile
       boundaries rather than
       [`graphics::box()`](https://rdrr.io/r/graphics/box.html).
@@ -173,11 +182,12 @@ plot(
 
   controls the corner stamp. `.useTheme` (default) resolves to
   `getTheme()$stamp`, drawn once after all selected panels. Panels 2-5
-  delegate to [`plotMosaic()`](plotMosaic.md)/
-  [`plotAssoc()`](plotAssoc.md)/[`plotHeatmap()`](plotHeatmap.md), whose
-  own `stamp` argument is set to `NA` internally to avoid a duplicate.
-  `TRUE`/`FALSE`/`NULL`, a string, or a named list for
-  [`stamp()`](stamp.md).
+  delegate to
+  [`plotMosaic()`](https://andrisignorell.github.io/pharos/reference/plotMosaic.md)/
+  [`plotAssoc()`](https://andrisignorell.github.io/pharos/reference/plotAssoc.md)/[`plotHeatmap()`](https://andrisignorell.github.io/pharos/reference/plotHeatmap.md),
+  whose own `stamp` argument is set to `NA` internally to avoid a
+  duplicate. `TRUE`/`FALSE`/`NULL`, a string, or a named list for
+  [`stamp()`](https://andrisignorell.github.io/pharos/reference/stamp.md).
 
 - ...:
 
@@ -185,8 +195,11 @@ plot(
   [`par()`](https://rdrr.io/r/graphics/par.html) via the internal
   framework and to the underlying panel-drawing functions
   ([`spineplot()`](https://rdrr.io/r/graphics/spineplot.html),
-  [`plotMosaic()`](plotMosaic.md), [`plotAssoc()`](plotAssoc.md), or
-  [`plotHeatmap()`](plotHeatmap.md), depending on the selected panel).
+  [`plotMosaic()`](https://andrisignorell.github.io/pharos/reference/plotMosaic.md),
+  [`plotAssoc()`](https://andrisignorell.github.io/pharos/reference/plotAssoc.md),
+  or
+  [`plotHeatmap()`](https://andrisignorell.github.io/pharos/reference/plotHeatmap.md),
+  depending on the selected panel).
 
 ## Value
 
@@ -199,20 +212,25 @@ label, and - for panels 1/2 - the row names of `tab` drawn as axis tick
 labels, so neither is ever clipped regardless of `which`.
 
 A one-dimensional table has no cross-tabulation to show. It is drawn by
-[`plotCatDist()`](plotCatDist.md), as `desc()` of a factor is; `xlab`,
-`ylab`, `which` and `box` have no effect then. If `x` carries a table
-with more than two margins, a message is issued and the function returns
-invisibly without drawing anything.
+[`plotCatDist()`](https://andrisignorell.github.io/pharos/reference/plotCatDist.md),
+as `desc()` of a factor is; `xlab`, `ylab`, `which` and `box` have no
+effect then. If `x` carries a table with more than two margins, a
+message is issued and the function returns invisibly without drawing
+anything.
 
 ## See also
 
-`DescToolsX::desc`, [`plotAssoc()`](plotAssoc.md),
-[`plotCatDist()`](plotCatDist.md), [`plotHeatmap()`](plotHeatmap.md),
-[`plotMosaic()`](plotMosaic.md),
+`DescToolsX::desc`,
+[`plotAssoc()`](https://andrisignorell.github.io/pharos/reference/plotAssoc.md),
+[`plotCatDist()`](https://andrisignorell.github.io/pharos/reference/plotCatDist.md),
+[`plotHeatmap()`](https://andrisignorell.github.io/pharos/reference/plotHeatmap.md),
+[`plotMosaic()`](https://andrisignorell.github.io/pharos/reference/plotMosaic.md),
 [`graphics::spineplot()`](https://rdrr.io/r/graphics/spineplot.html)
 
-Other plot.s3: [`plot.BlandAltman()`](plot.BlandAltman.md),
-[`plot.Desc.qn()`](plot.Desc.qn.md), [`plot.Lc()`](plot.lc.md)
+Other plot.s3:
+[`plot.BlandAltman()`](https://andrisignorell.github.io/pharos/reference/plot.BlandAltman.md),
+[`plot.Desc.qn()`](https://andrisignorell.github.io/pharos/reference/plot.Desc.qn.md),
+[`plot.Lc()`](https://andrisignorell.github.io/pharos/reference/plot.lc.md)
 
 ## Examples
 

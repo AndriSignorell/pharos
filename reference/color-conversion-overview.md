@@ -12,27 +12,28 @@ two tables below.
 |  |  |  |  |  |
 |----|----|----|----|----|
 | From \\ To | Col | Hex | HSV | RGB |
-| **Col** | \- | [`colToHex()`](colToHex.md) | [`colToHsv()`](colToHSV.md) | [`colToRgb()`](colToRGB.md) |
-| **Hex** | [`hexToCol()`](hexToCol.md) | \- | . | [`hexToRgb()`](hexToRGB.md) |
+| **Col** | \- | [`colToHex()`](https://andrisignorell.github.io/pharos/reference/colToHex.md) | [`colToHsv()`](https://andrisignorell.github.io/pharos/reference/colToHSV.md) | [`colToRgb()`](https://andrisignorell.github.io/pharos/reference/colToRGB.md) |
+| **Hex** | [`hexToCol()`](https://andrisignorell.github.io/pharos/reference/hexToCol.md) | \- | . | [`hexToRgb()`](https://andrisignorell.github.io/pharos/reference/hexToRGB.md) |
 | **HSV** | . | . | \- | . |
-| **RGB** | [`rgbToCol()`](RGBToCol.md) | [`rgbToHex()`](RGBToHex.md) | . | \- |
+| **RGB** | [`rgbToCol()`](https://andrisignorell.github.io/pharos/reference/RGBToCol.md) | [`rgbToHex()`](https://andrisignorell.github.io/pharos/reference/RGBToHex.md) | . | \- |
 
 *"Col" is any valid R color specification (name, hex string, or palette
 index) as accepted by*
 [`grDevices::col2rgb()`](https://rdrr.io/r/grDevices/col2rgb.html). No
 function starts from HSV: it is only ever a conversion target (via
-[`colToHsv()`](colToHSV.md)), not a source – see the note below the
-second table for the reason this gap is left open.
+[`colToHsv()`](https://andrisignorell.github.io/pharos/reference/colToHSV.md)),
+not a source – see the note below the second table for the reason this
+gap is left open.
 
 ## RGB, CMY, CMYK, and long integer
 
 |  |  |  |  |  |
 |----|----|----|----|----|
 | From \\ To | CMY | CMYK | Long | RGB |
-| **CMY** | \- | [`cmyToCmyk()`](CMYToCMYK.md) | . | . |
-| **CMYK** | [`cmykToCmy()`](CMYKToCMY.md) | \- | . | [`cmykToRgb()`](CMYKToRGB.md) |
-| **Long** | . | . | \- | [`longToRgb()`](longToRGB.md) |
-| **RGB** | [`rgbToCmy()`](RGBToCMY.md) | . | [`rgbToLong()`](RGBToLong.md) | \- |
+| **CMY** | \- | [`cmyToCmyk()`](https://andrisignorell.github.io/pharos/reference/CMYToCMYK.md) | . | . |
+| **CMYK** | [`cmykToCmy()`](https://andrisignorell.github.io/pharos/reference/CMYKToCMY.md) | \- | . | [`cmykToRgb()`](https://andrisignorell.github.io/pharos/reference/CMYKToRGB.md) |
+| **Long** | . | . | \- | [`longToRgb()`](https://andrisignorell.github.io/pharos/reference/longToRGB.md) |
+| **RGB** | [`rgbToCmy()`](https://andrisignorell.github.io/pharos/reference/RGBToCMY.md) | . | [`rgbToLong()`](https://andrisignorell.github.io/pharos/reference/RGBToLong.md) | \- |
 
 ## Not part of either conversion matrix
 
@@ -42,8 +43,8 @@ representation, so they don't fit a row/column slot above:
 |  |  |
 |----|----|
 | Function | Purpose |
-| [`colToOpaque()`](colToOpaque.md) | Computes the equivalent opaque color for a transparent color against a background – Hex stays Hex |
-| [`grayScale()`](grayscale.md) | Converts colors to grayscale using luminance weighting – Col stays Col |
+| [`colToOpaque()`](https://andrisignorell.github.io/pharos/reference/colToOpaque.md) | Computes the equivalent opaque color for a transparent color against a background – Hex stays Hex |
+| [`grayScale()`](https://andrisignorell.github.io/pharos/reference/grayscale.md) | Converts colors to grayscale using luminance weighting – Col stays Col |
 
 ## Why HSV has no source functions
 
@@ -53,8 +54,10 @@ a hex color string directly from h/s/v values – the same role
 [`rgb()`](https://rdrr.io/r/grDevices/rgb.html) plays for RGB triplets.
 pharos deliberately doesn't duplicate it; chain
 [`hsv()`](https://rdrr.io/r/grDevices/hsv.html) into
-[`colToRgb()`](colToRGB.md) or [`colToHex()`](colToHex.md) instead (see
-examples).
+[`colToRgb()`](https://andrisignorell.github.io/pharos/reference/colToRGB.md)
+or
+[`colToHex()`](https://andrisignorell.github.io/pharos/reference/colToHex.md)
+instead (see examples).
 
 ## See also
 

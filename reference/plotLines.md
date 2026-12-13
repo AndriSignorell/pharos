@@ -48,8 +48,8 @@ plotLines(formula, data = parent.frame(), subset, na.action, main = NULL, ...)
 
   additional graphical parameters passed to
   [`graphics::par()`](https://rdrr.io/r/graphics/par.html) via
-  [`.applyParFromDots()`](graphics-framework.md) and to the plotting
-  functions.
+  [`.applyParFromDots()`](https://andrisignorell.github.io/pharos/reference/graphics-framework.md)
+  and to the plotting functions.
 
 - y:
 
@@ -59,9 +59,11 @@ plotLines(formula, data = parent.frame(), subset, na.action, main = NULL, ...)
 - main:
 
   main title. `NULL` (default) draws none, unless the theme sets
-  `autoTitle = TRUE` (see [theme](theme.md)); the title is then derived
-  from the input. `""`, `NA` or `FALSE` always suppress it and compact
-  the top margin; any other string is used as given.
+  `autoTitle = TRUE` (see
+  [theme](https://andrisignorell.github.io/pharos/reference/theme.md));
+  the title is then derived from the input. `""`, `NA` or `FALSE` always
+  suppress it and compact the top margin; any other string is used as
+  given.
 
 - xlab, ylab:
 
@@ -77,7 +79,8 @@ plotLines(formula, data = parent.frame(), subset, na.action, main = NULL, ...)
   default settings, `FALSE` suppresses it. A string is taken as the
   format of the tick labels, `yax = "%"` is short for
   `yax = list(fmt = "%")`. A named list may mix arguments for
-  [`fm()`](fm.md) (`fmt`, `digits`, `bigMark`, ...) and for
+  [`fm()`](https://andrisignorell.github.io/pharos/reference/fm.md)
+  (`fmt`, `digits`, `bigMark`, ...) and for
   [`graphics::axis()`](https://rdrr.io/r/graphics/axis.html) (`las`,
   `col`, `cex`, ...), e.g. `yax = list(fmt = "%", digits = 0)`. See
   Details for a date axis and for row names.
@@ -118,7 +121,8 @@ plotLines(formula, data = parent.frame(), subset, na.action, main = NULL, ...)
 
   controls the corner stamp. `.useTheme` (default) resolves to
   `getTheme()$stamp`. `TRUE`/`FALSE`/`NULL`, a string, or a named list
-  for [`stamp()`](stamp.md).
+  for
+  [`stamp()`](https://andrisignorell.github.io/pharos/reference/stamp.md).
 
 - formula:
 
@@ -161,18 +165,24 @@ arguments do. The legend labels default to the column names of the data.
 
 If `x` is a `Date` or `POSIXct` vector, the x-axis ticks fall on
 calendar boundaries (years, months, days, ...) and the date patterns of
-[`fm()`](fm.md) can be used to label them, e.g. `xax = "yyyy"` or
-`xax = list(fmt = "MMM yy")`.
+[`fm()`](https://andrisignorell.github.io/pharos/reference/fm.md) can be
+used to label them, e.g. `xax = "yyyy"` or `xax = list(fmt = "MMM yy")`.
 
 ## See also
 
-Other plot.univariate: [`plotArea()`](plotArea.md),
-[`plotBar()`](plotBar.md), [`plotBox()`](plotBox.md),
-[`plotCatDist()`](plotCatDist.md), [`plotDens()`](plotDens.md),
-[`plotDensBox()`](plotDensBox.md), [`plotDot()`](plotDot.md),
-[`plotECDF()`](plotECDF.md), [`plotFreqDist()`](plotFreqDist.md),
-[`plotQQ()`](plotQQ.md), [`plotRidge()`](plotRidge.md),
-[`plotViolin()`](plotViolin.md)
+Other plot.univariate:
+[`plotArea()`](https://andrisignorell.github.io/pharos/reference/plotArea.md),
+[`plotBar()`](https://andrisignorell.github.io/pharos/reference/plotBar.md),
+[`plotBox()`](https://andrisignorell.github.io/pharos/reference/plotBox.md),
+[`plotCatDist()`](https://andrisignorell.github.io/pharos/reference/plotCatDist.md),
+[`plotDens()`](https://andrisignorell.github.io/pharos/reference/plotDens.md),
+[`plotDensBox()`](https://andrisignorell.github.io/pharos/reference/plotDensBox.md),
+[`plotDot()`](https://andrisignorell.github.io/pharos/reference/plotDot.md),
+[`plotECDF()`](https://andrisignorell.github.io/pharos/reference/plotECDF.md),
+[`plotFreqDist()`](https://andrisignorell.github.io/pharos/reference/plotFreqDist.md),
+[`plotQQ()`](https://andrisignorell.github.io/pharos/reference/plotQQ.md),
+[`plotRidge()`](https://andrisignorell.github.io/pharos/reference/plotRidge.md),
+[`plotViolin()`](https://andrisignorell.github.io/pharos/reference/plotViolin.md)
 
 ## Examples
 

@@ -50,8 +50,8 @@ providing consistent and Unicode-aware behavior.
 [`stringi::stri_split_regex()`](https://rdrr.io/pkg/stringi/man/stri_split.html),
 [`base::strsplit()`](https://rdrr.io/r/base/strsplit.html)
 
-[string-overview](string-overview.md) for an overview of all string
-utilities in pharos.
+[string-overview](https://andrisignorell.github.io/pharos/reference/string-overview.md)
+for an overview of all string utilities in pharos.
 
 ## Examples
 

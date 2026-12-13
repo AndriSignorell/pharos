@@ -59,10 +59,11 @@ plotDensBox(
 - main:
 
   main title. `NULL` (default) draws none, unless the theme sets
-  `autoTitle = TRUE` (see [theme](theme.md)); the title is then derived
-  from the input: the formula, or `x` resp. `x ~ g` for the default
-  method. `""`, `NA` or `FALSE` always suppress it and remove its outer
-  margin; any other string is used as given.
+  `autoTitle = TRUE` (see
+  [theme](https://andrisignorell.github.io/pharos/reference/theme.md));
+  the title is then derived from the input: the formula, or `x` resp.
+  `x ~ g` for the default method. `""`, `NA` or `FALSE` always suppress
+  it and remove its outer margin; any other string is used as given.
 
 - xlab:
 
@@ -83,8 +84,9 @@ plotDensBox(
   controls the x-axis. `NULL` (default) or `TRUE` draws it with default
   settings, `FALSE` suppresses it. A string is taken as the format of
   the tick labels, `xax = "%"` is short for `xax = list(fmt = "%")`. A
-  named list may mix arguments for [`fm()`](fm.md) (`fmt`, `digits`,
-  `bigMark`, ...) and for
+  named list may mix arguments for
+  [`fm()`](https://andrisignorell.github.io/pharos/reference/fm.md)
+  (`fmt`, `digits`, `bigMark`, ...) and for
   [`graphics::axis()`](https://rdrr.io/r/graphics/axis.html) (`las`,
   `col`, `cex`, ...).
 
@@ -123,8 +125,9 @@ plotDensBox(
 
   The extra element `bounds` gives the support of `x` as
   `c(lower, upper)`, default `c(-Inf, Inf)`. A finite bound is handled
-  by reflection, as in [`plotFreqDist()`](plotFreqDist.md): the curve
-  neither leaks past the bound nor drops towards it, e.g.
+  by reflection, as in
+  [`plotFreqDist()`](https://andrisignorell.github.io/pharos/reference/plotFreqDist.md):
+  the curve neither leaks past the bound nor drops towards it, e.g.
   `list(bounds = c(0, Inf))` for non-negative data.
 
 - box:
@@ -144,13 +147,14 @@ plotDensBox(
 
   controls the corner stamp. `.useTheme` (default) resolves to
   `getTheme()$stamp`. `TRUE`/`FALSE`/`NULL`, a string, or a named list
-  for [`stamp()`](stamp.md).
+  for
+  [`stamp()`](https://andrisignorell.github.io/pharos/reference/stamp.md).
 
 - formula:
 
   a formula of the form `y ~ group`, or `y ~ a:b` for the cells of
   several grouping variables. `y ~ a + b` is not accepted, see
-  [`bedrock::resolveFormula()`](https://andrisignorell.github.io/bedrock/reference/resolveFormula.html).
+  [`bedrock::resolveFormula()`](https://andrisignorell.github.io/pharos/reference/resolveFormula.html).
 
 - data:
 
@@ -179,7 +183,7 @@ top and a horizontal boxplot below. When a grouping variable is
 provided, densities and boxplots are drawn for each group.
 
 Optional plot components are controlled using
-[`bedrock::callIf()`](https://andrisignorell.github.io/bedrock/reference/callIf.html)
+[`bedrock::callIf()`](https://andrisignorell.github.io/pharos/reference/callIf.html)
 semantics:
 
 - `TRUE`: draw with defaults
@@ -192,15 +196,21 @@ semantics:
 
 [`stats::density()`](https://rdrr.io/r/stats/density.html),
 [`graphics::boxplot()`](https://rdrr.io/r/graphics/boxplot.html),
-[`bedrock::callIf()`](https://andrisignorell.github.io/bedrock/reference/callIf.html)
+[`bedrock::callIf()`](https://andrisignorell.github.io/pharos/reference/callIf.html)
 
-Other plot.univariate: [`plotArea()`](plotArea.md),
-[`plotBar()`](plotBar.md), [`plotBox()`](plotBox.md),
-[`plotCatDist()`](plotCatDist.md), [`plotDens()`](plotDens.md),
-[`plotDot()`](plotDot.md), [`plotECDF()`](plotECDF.md),
-[`plotFreqDist()`](plotFreqDist.md), [`plotLines()`](plotLines.md),
-[`plotQQ()`](plotQQ.md), [`plotRidge()`](plotRidge.md),
-[`plotViolin()`](plotViolin.md)
+Other plot.univariate:
+[`plotArea()`](https://andrisignorell.github.io/pharos/reference/plotArea.md),
+[`plotBar()`](https://andrisignorell.github.io/pharos/reference/plotBar.md),
+[`plotBox()`](https://andrisignorell.github.io/pharos/reference/plotBox.md),
+[`plotCatDist()`](https://andrisignorell.github.io/pharos/reference/plotCatDist.md),
+[`plotDens()`](https://andrisignorell.github.io/pharos/reference/plotDens.md),
+[`plotDot()`](https://andrisignorell.github.io/pharos/reference/plotDot.md),
+[`plotECDF()`](https://andrisignorell.github.io/pharos/reference/plotECDF.md),
+[`plotFreqDist()`](https://andrisignorell.github.io/pharos/reference/plotFreqDist.md),
+[`plotLines()`](https://andrisignorell.github.io/pharos/reference/plotLines.md),
+[`plotQQ()`](https://andrisignorell.github.io/pharos/reference/plotQQ.md),
+[`plotRidge()`](https://andrisignorell.github.io/pharos/reference/plotRidge.md),
+[`plotViolin()`](https://andrisignorell.github.io/pharos/reference/plotViolin.md)
 
 ## Examples
 

@@ -32,7 +32,8 @@ plotDot(
 
   numeric estimates or confidence interval data. Supported formats are a
   numeric vector, a numeric matrix, a three-dimensional numeric array,
-  or a `"CI"` object created with [`as.CI()`](as.CI.md)
+  or a `"CI"` object created with
+  [`as.CI()`](https://andrisignorell.github.io/pharos/reference/as.CI.md)
 
 - main:
 
@@ -49,8 +50,9 @@ plotDot(
   controls the x-axis. `NULL` (default) or `TRUE` draws it with default
   settings, `FALSE` suppresses it. A string is taken as the format of
   the tick labels, `xax = "%"` is short for `xax = list(fmt = "%")`. A
-  named list may mix arguments for [`fm()`](fm.md) (`fmt`, `digits`,
-  `bigMark`, ...) and for
+  named list may mix arguments for
+  [`fm()`](https://andrisignorell.github.io/pharos/reference/fm.md)
+  (`fmt`, `digits`, `bigMark`, ...) and for
   [`graphics::axis()`](https://rdrr.io/r/graphics/axis.html) (`las`,
   `col`, `cex`, ...).
 
@@ -123,7 +125,8 @@ plotDot(
 
   controls the corner stamp. `.useTheme` (default) resolves to
   `getTheme()$stamp`. `TRUE`/`FALSE`/ `NULL`, a string, or a named list
-  for [`stamp()`](stamp.md).
+  for
+  [`stamp()`](https://andrisignorell.github.io/pharos/reference/stamp.md).
 
 - ...:
 
@@ -161,8 +164,9 @@ columns define the groups. Consequently, a matrix with three columns is
 interpreted as three groups and not automatically as estimates with
 lower and upper confidence limits.
 
-Use [`as.CI()`](as.CI.md) to declare explicitly that a matrix, data
-frame, list, or result from
+Use
+[`as.CI()`](https://andrisignorell.github.io/pharos/reference/as.CI.md)
+to declare explicitly that a matrix, data frame, list, or result from
 [`tapply()`](https://rdrr.io/r/base/tapply.html) contains confidence
 interval data:
 
@@ -191,16 +195,23 @@ colour of their point.
 
 ## See also
 
-[`as.CI()`](as.CI.md), [`isCI()`](as.CI.md),
+[`as.CI()`](https://andrisignorell.github.io/pharos/reference/as.CI.md),
+[`isCI()`](https://andrisignorell.github.io/pharos/reference/as.CI.md),
 [`graphics::dotchart()`](https://rdrr.io/r/graphics/dotchart.html)
 
-Other plot.univariate: [`plotArea()`](plotArea.md),
-[`plotBar()`](plotBar.md), [`plotBox()`](plotBox.md),
-[`plotCatDist()`](plotCatDist.md), [`plotDens()`](plotDens.md),
-[`plotDensBox()`](plotDensBox.md), [`plotECDF()`](plotECDF.md),
-[`plotFreqDist()`](plotFreqDist.md), [`plotLines()`](plotLines.md),
-[`plotQQ()`](plotQQ.md), [`plotRidge()`](plotRidge.md),
-[`plotViolin()`](plotViolin.md)
+Other plot.univariate:
+[`plotArea()`](https://andrisignorell.github.io/pharos/reference/plotArea.md),
+[`plotBar()`](https://andrisignorell.github.io/pharos/reference/plotBar.md),
+[`plotBox()`](https://andrisignorell.github.io/pharos/reference/plotBox.md),
+[`plotCatDist()`](https://andrisignorell.github.io/pharos/reference/plotCatDist.md),
+[`plotDens()`](https://andrisignorell.github.io/pharos/reference/plotDens.md),
+[`plotDensBox()`](https://andrisignorell.github.io/pharos/reference/plotDensBox.md),
+[`plotECDF()`](https://andrisignorell.github.io/pharos/reference/plotECDF.md),
+[`plotFreqDist()`](https://andrisignorell.github.io/pharos/reference/plotFreqDist.md),
+[`plotLines()`](https://andrisignorell.github.io/pharos/reference/plotLines.md),
+[`plotQQ()`](https://andrisignorell.github.io/pharos/reference/plotQQ.md),
+[`plotRidge()`](https://andrisignorell.github.io/pharos/reference/plotRidge.md),
+[`plotViolin()`](https://andrisignorell.github.io/pharos/reference/plotViolin.md)
 
 ## Examples
 

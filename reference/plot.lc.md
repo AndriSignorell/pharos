@@ -75,7 +75,8 @@ plot(x, col = NULL, general = FALSE, ylim = NULL, ...)
   default settings, `FALSE` suppresses it. A string is taken as the
   format of the tick labels, `yax = "%"` is short for
   `yax = list(fmt = "%")`. A named list may mix arguments for
-  [`fm()`](fm.md) (`fmt`, `digits`, `bigMark`, ...) and for
+  [`fm()`](https://andrisignorell.github.io/pharos/reference/fm.md)
+  (`fmt`, `digits`, `bigMark`, ...) and for
   [`graphics::axis()`](https://rdrr.io/r/graphics/axis.html) (`las`,
   `col`, `cex`, ...), e.g. `xax = list(bigMark = "'", las = 1)`.
 
@@ -124,8 +125,9 @@ plot(x, col = NULL, general = FALSE, ylim = NULL, ...)
 
   callIf-style specs for the grid and the box around the plot region,
   used by `plot.Lc()` only. `.useTheme` (default) lets
-  [`getTheme()`](theme.md) decide, `TRUE`/`FALSE` force
-  drawing/suppression, and a named list is forwarded to
+  [`getTheme()`](https://andrisignorell.github.io/pharos/reference/theme.md)
+  decide, `TRUE`/`FALSE` force drawing/suppression, and a named list is
+  forwarded to
   [`graphics::grid()`](https://rdrr.io/r/graphics/grid.html) resp.
   [`graphics::box()`](https://rdrr.io/r/graphics/box.html).
 
@@ -139,15 +141,16 @@ plot(x, col = NULL, general = FALSE, ylim = NULL, ...)
 
   controls the corner stamp. `.useTheme` (default) resolves to
   `getTheme()$stamp`. `TRUE`/`FALSE`/ `NULL`, a string, or a named list
-  for [`stamp()`](stamp.md).
+  for
+  [`stamp()`](https://andrisignorell.github.io/pharos/reference/stamp.md).
 
 - ...:
 
   further arguments. For `plot.Lc()`, graphical parameters passed to
   [`graphics::par()`](https://rdrr.io/r/graphics/par.html) via
-  [`.applyParFromDots()`](graphics-framework.md) (e.g. `mar`,
-  `cex.axis`, `las`). For `lines.Lc()` and `points.Lc()`, further
-  arguments passed on to
+  [`.applyParFromDots()`](https://andrisignorell.github.io/pharos/reference/graphics-framework.md)
+  (e.g. `mar`, `cex.axis`, `las`). For `lines.Lc()` and `points.Lc()`,
+  further arguments passed on to
   [`graphics::lines()`](https://rdrr.io/r/graphics/lines.html) and
   [`graphics::points()`](https://rdrr.io/r/graphics/points.html),
   respectively. For `plot.LcList()`, arguments are passed to `plot.Lc()`
@@ -201,9 +204,10 @@ to accommodate *all* groups, not just the first.
 `DescToolsX::predict.Lc()` for bootstrap confidence intervals,
 `DescToolsX::gini()` for the Gini coefficient.
 
-Other plot.s3: [`plot.BlandAltman()`](plot.BlandAltman.md),
-[`plot.Desc.qn()`](plot.Desc.qn.md),
-[`plot.Desc.table()`](plot.Desc.table.md)
+Other plot.s3:
+[`plot.BlandAltman()`](https://andrisignorell.github.io/pharos/reference/plot.BlandAltman.md),
+[`plot.Desc.qn()`](https://andrisignorell.github.io/pharos/reference/plot.Desc.qn.md),
+[`plot.Desc.table()`](https://andrisignorell.github.io/pharos/reference/plot.Desc.table.md)
 
 ## Examples
 

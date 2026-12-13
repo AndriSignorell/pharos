@@ -64,10 +64,11 @@ plotViolin(
 - main:
 
   main title. `NULL` (default) draws none, unless the theme sets
-  `autoTitle = TRUE` (see [theme](theme.md)); the title is then derived
-  from the input: the names of the data arguments, or the formula. `""`,
-  `NA` or `FALSE` always suppress it and compact the top margin; any
-  other string is used as given.
+  `autoTitle = TRUE` (see
+  [theme](https://andrisignorell.github.io/pharos/reference/theme.md));
+  the title is then derived from the input: the names of the data
+  arguments, or the formula. `""`, `NA` or `FALSE` always suppress it
+  and compact the top margin; any other string is used as given.
 
 - xlab, ylab:
 
@@ -85,7 +86,8 @@ plotViolin(
   default settings, `FALSE` suppresses it. A string is taken as the
   format of the tick labels, `yax = "%"` is short for
   `yax = list(fmt = "%")`. A named list may mix arguments for
-  [`fm()`](fm.md) (`fmt`, `digits`, `bigMark`, ...) and for
+  [`fm()`](https://andrisignorell.github.io/pharos/reference/fm.md)
+  (`fmt`, `digits`, `bigMark`, ...) and for
   [`graphics::axis()`](https://rdrr.io/r/graphics/axis.html) (`las`,
   `col`, `cex`, ...), e.g. `xax = list(bigMark = "'", las = 1)`.
 
@@ -150,14 +152,15 @@ plotViolin(
 
   controls the corner stamp. `.useTheme` (default) resolves to
   `getTheme()$stamp`. `TRUE`/`FALSE`/`NULL`, a string, or a named list
-  for [`stamp()`](stamp.md).
+  for
+  [`stamp()`](https://andrisignorell.github.io/pharos/reference/stamp.md).
 
 - formula:
 
   a formula of the form `y ~ group`, or `y ~ a:b` for the cells of
   several grouping variables. `y ~ a + b` is not accepted (unlike
   [`boxplot()`](https://rdrr.io/r/graphics/boxplot.html)), see
-  [`bedrock::resolveFormula()`](https://andrisignorell.github.io/bedrock/reference/resolveFormula.html).
+  [`bedrock::resolveFormula()`](https://andrisignorell.github.io/pharos/reference/resolveFormula.html).
 
 - data:
 
@@ -187,7 +190,7 @@ quantile lines can be added.
 Graphical elements such as the boxplot overlay and grid are controlled
 via a flexible interface using `TRUE`, `FALSE`, `NA`, or `list(...)` and
 are evaluated using
-[`bedrock::callIf()`](https://andrisignorell.github.io/bedrock/reference/callIf.html).
+[`bedrock::callIf()`](https://andrisignorell.github.io/pharos/reference/callIf.html).
 
 ## Data Handling
 
@@ -207,13 +210,19 @@ Groups are handled similarly to
 [`boxplot()`](https://rdrr.io/r/graphics/boxplot.html),
 [`density()`](https://rdrr.io/r/stats/density.html)
 
-Other plot.univariate: [`plotArea()`](plotArea.md),
-[`plotBar()`](plotBar.md), [`plotBox()`](plotBox.md),
-[`plotCatDist()`](plotCatDist.md), [`plotDens()`](plotDens.md),
-[`plotDensBox()`](plotDensBox.md), [`plotDot()`](plotDot.md),
-[`plotECDF()`](plotECDF.md), [`plotFreqDist()`](plotFreqDist.md),
-[`plotLines()`](plotLines.md), [`plotQQ()`](plotQQ.md),
-[`plotRidge()`](plotRidge.md)
+Other plot.univariate:
+[`plotArea()`](https://andrisignorell.github.io/pharos/reference/plotArea.md),
+[`plotBar()`](https://andrisignorell.github.io/pharos/reference/plotBar.md),
+[`plotBox()`](https://andrisignorell.github.io/pharos/reference/plotBox.md),
+[`plotCatDist()`](https://andrisignorell.github.io/pharos/reference/plotCatDist.md),
+[`plotDens()`](https://andrisignorell.github.io/pharos/reference/plotDens.md),
+[`plotDensBox()`](https://andrisignorell.github.io/pharos/reference/plotDensBox.md),
+[`plotDot()`](https://andrisignorell.github.io/pharos/reference/plotDot.md),
+[`plotECDF()`](https://andrisignorell.github.io/pharos/reference/plotECDF.md),
+[`plotFreqDist()`](https://andrisignorell.github.io/pharos/reference/plotFreqDist.md),
+[`plotLines()`](https://andrisignorell.github.io/pharos/reference/plotLines.md),
+[`plotQQ()`](https://andrisignorell.github.io/pharos/reference/plotQQ.md),
+[`plotRidge()`](https://andrisignorell.github.io/pharos/reference/plotRidge.md)
 
 ## Examples
 

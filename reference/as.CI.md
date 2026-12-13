@@ -59,7 +59,8 @@ returns a single logical value
 
 A `"CI"` object is a data frame containing the columns `est`, `lci`, and
 `uci`. Additional columns are retained and can be used as grouping
-variables by functions such as [`plotDot()`](plotDot.md).
+variables by functions such as
+[`plotDot()`](https://andrisignorell.github.io/pharos/reference/plotDot.md).
 
 The primary purpose of `as.CI()` is to declare explicitly that an object
 contains estimates and confidence limits. For example, a numeric matrix
@@ -87,14 +88,17 @@ Supported inputs are:
 - an existing `"CI"` object, which is returned unchanged
 
 The standardized object can be passed directly to
-[`plotDot()`](plotDot.md) to display the estimates and their confidence
-intervals. This is particularly useful for matrices, because a bare
-matrix supplied to [`plotDot()`](plotDot.md) is interpreted as grouped
-estimates rather than as confidence interval data.
+[`plotDot()`](https://andrisignorell.github.io/pharos/reference/plotDot.md)
+to display the estimates and their confidence intervals. This is
+particularly useful for matrices, because a bare matrix supplied to
+[`plotDot()`](https://andrisignorell.github.io/pharos/reference/plotDot.md)
+is interpreted as grouped estimates rather than as confidence interval
+data.
 
 ## See also
 
-[`plotDot()`](plotDot.md), [`fmCI()`](fmCI.md)
+[`plotDot()`](https://andrisignorell.github.io/pharos/reference/plotDot.md),
+[`fmCI()`](https://andrisignorell.github.io/pharos/reference/fmCI.md)
 
 ## Examples
 

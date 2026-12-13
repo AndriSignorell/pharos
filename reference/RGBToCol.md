@@ -14,8 +14,9 @@ rgbToCol(col, method = c("ciede2000", "cie76"))
 - col:
 
   colors: an RGB matrix with one color per column and channels on a
-  scale from 0 to 255, as returned by [`colToRgb()`](colToRGB.md), or a
-  vector of R colors (hexadecimal or named). An alpha channel is
+  scale from 0 to 255, as returned by
+  [`colToRgb()`](https://andrisignorell.github.io/pharos/reference/colToRGB.md),
+  or a vector of R colors (hexadecimal or named). An alpha channel is
   ignored.
 
 - method:
@@ -56,7 +57,7 @@ and mathematical observations. *Color Research & Application*, 30(1),
 
 ## See also
 
-[color-conversion-overview](color-conversion-overview.md)
+[color-conversion-overview](https://andrisignorell.github.io/pharos/reference/color-conversion-overview.md)
 
 ## Examples
 

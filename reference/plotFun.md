@@ -40,9 +40,11 @@ plotFun(
 - main:
 
   main title. `NULL` (default) draws none, unless the theme sets
-  `autoTitle = TRUE` (see [theme](theme.md)); the title is then derived
-  from `expr`. `""`, `NA` or `FALSE` always suppress it and compact the
-  top margin; any other string is used as given.
+  `autoTitle = TRUE` (see
+  [theme](https://andrisignorell.github.io/pharos/reference/theme.md));
+  the title is then derived from `expr`. `""`, `NA` or `FALSE` always
+  suppress it and compact the top margin; any other string is used as
+  given.
 
 - xlab, ylab:
 
@@ -51,10 +53,11 @@ plotFun(
 - xlim, ylim:
 
   numeric vectors of length 2 defining axis limits. For Cartesian
-  functions, `xlim` defaults to `c(from, to)`. For polar and parametric
-  plots, limits are derived from the data. If only `xlim` is supplied
-  for polar/parametric plots, `ylim` mirrors it (ensures `asp=1` renders
-  correctly).
+  functions, `xlim` defaults to `c(from, to)` and `ylim` to the range of
+  the finite function values. For polar and parametric plots, limits are
+  derived from the data and drawn with `asp = 1`. If only `xlim` is
+  supplied for polar/parametric plots, `ylim` mirrors it (ensures
+  `asp=1` renders correctly).
 
 - xax, yax:
 
@@ -62,7 +65,8 @@ plotFun(
   default settings, `FALSE` suppresses it. A string is taken as the
   format of the tick labels, `yax = "%"` is short for
   `yax = list(fmt = "%")`. A named list may mix arguments for
-  [`fm()`](fm.md) (`fmt`, `digits`, `bigMark`, ...) and for
+  [`fm()`](https://andrisignorell.github.io/pharos/reference/fm.md)
+  (`fmt`, `digits`, `bigMark`, ...) and for
   [`graphics::axis()`](https://rdrr.io/r/graphics/axis.html) (`las`,
   `col`, `cex`, ...), e.g. `xax = list(bigMark = "'", las = 1)`.
 
@@ -89,7 +93,9 @@ plotFun(
 
   color of the line. `.useTheme` (default) resolves to
   `getTheme()$twin[1]` - the primary accent color, consistent with
-  [`lines.loess()`](lines.loess.md) and [`plotQQ()`](plotQQ.md).
+  [`lines.loess()`](https://andrisignorell.github.io/pharos/reference/lines.loess.md)
+  and
+  [`plotQQ()`](https://andrisignorell.github.io/pharos/reference/plotQQ.md).
 
 - lwd:
 
@@ -110,7 +116,8 @@ plotFun(
 
   controls the corner stamp. `.useTheme` (default) resolves to
   `getTheme()$stamp`. `TRUE`/`FALSE`/ `NULL`, a string, or a named list
-  for [`stamp()`](stamp.md).
+  for
+  [`stamp()`](https://andrisignorell.github.io/pharos/reference/stamp.md).
 
 - ...:
 
@@ -120,8 +127,8 @@ plotFun(
 
 ## Value
 
-Invisibly returns a list with components `x` and `y` (the plotted
-coordinates after finite filtering).
+Invisibly returns a list with components `x` and `y`, the plotted
+coordinates on the grid, with `NA` where the function is not finite.
 
 ## Details
 
@@ -133,12 +140,21 @@ The function automatically detects the type of input:
 
 - **Parametric:** `list(x ~ f(t), y ~ g(t))`
 
+The running variable is `x`, `phi`/`theta` or `t` (alias `z`)
+respectively; other names in the expression are parameters, taken from
+`args` or the environment of the formula (`pi`, a loop variable). If the
+expression has no `x`, its single unbound variable runs instead. A
+constant (`y ~ 1`) spans the whole grid. Points where the function is
+not finite interrupt the curve; a pole between two grid points is not
+detected.
+
 Additional parameters fixed for the expression can be passed via `args`.
 
 ## See also
 
-Other plot.distribution: [`plotProbDist()`](plotProbDist.md),
-[`shade()`](shade.md)
+Other plot.distribution:
+[`plotProbDist()`](https://andrisignorell.github.io/pharos/reference/plotProbDist.md),
+[`shade()`](https://andrisignorell.github.io/pharos/reference/shade.md)
 
 ## Examples
 

@@ -99,7 +99,7 @@ Like .neededMargin(), but takes the label orientation (las) into
 account: with perpendicular labels (las 2/3) the label width
 governs the required space regardless of the axis side. Adds a 15%
 safety factor to absorb rounding and font metric differences across
-devices."><meta property="og:image" content="/logo.png"></head><body>
+devices."><meta property="og:image" content="https://andrisignorell.github.io/pharos/logo.png"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -107,7 +107,7 @@ devices."><meta property="og:image" content="/logo.png"></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">pharos</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.16</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.17</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -118,8 +118,8 @@ devices."><meta property="og:image" content="/logo.png"></head><body>
       <ul class="navbar-nav me-auto"><li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true"><span class="fa fa-book"></span></button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-"><li><h6 class="dropdown-header" data-toc-skip>Documentation for version of package:</h6></li>
-    <li><a class="external-link dropdown-item" href="https://andrisignorell.github.io/pharos/">Released</a></li>
-    <li><a class="external-link dropdown-item" href="https://andrisignorell.github.io/pharos/dev/">In-development</a></li>
+    <li><a class="dropdown-item" href="https://andrisignorell.github.io/pharos/">Released</a></li>
+    <li><a class="dropdown-item" href="https://andrisignorell.github.io/pharos/dev/">In-development</a></li>
   </ul></li>
 <li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item dropdown">
@@ -189,7 +189,7 @@ devices.</p>
 <span></span>
 <span><span class="fu">.withGraphicsState</span><span class="op">(</span><span class="va">expr</span>, stamp <span class="op">=</span> <span class="va">.useTheme</span>, resetLayout <span class="op">=</span> <span class="cn">FALSE</span>, add <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu">.applyParFromDots</span><span class="op">(</span><span class="va">...</span>, exclude <span class="op">=</span> <span class="st">"cex"</span>, defaults <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu">.applyParFromDots</span><span class="op">(</span><span class="va">...</span>, exclude <span class="op">=</span> <span class="st">"cex"</span>, defaults <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="op">)</span>, add <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu">.marTop</span><span class="op">(</span><span class="va">main</span><span class="op">)</span></span>
 <span></span>
@@ -243,7 +243,7 @@ for <code><a href="stamp.html">stamp()</a></code> (e.g. <code>list(text = "...",
 
 <dt id="arg-resetlayout">resetLayout<a class="anchor" aria-label="anchor" href="#arg-resetlayout"></a></dt>
 <dd><p>logical; if <code>TRUE</code>, the layout is reset to a single
-panel (<code>layout(matrix(1))</code>) after successful completion. Use this in
+panel (<code>layout(matrix(1))</code>) on exit, also after an error. Use this in
 plot functions that set up multi-panel layouts internally.</p></dd>
 
 
@@ -252,7 +252,9 @@ plot functions that set up multi-panel layouts internally.</p></dd>
 (e.g. <code>plotPyramid(..., add = TRUE)</code>). The margins of that plot are
 then neither restored on entry, which would move its plot region
 before the additions are drawn, nor recorded on exit: the pending
-restore is left for the next new plot.</p></dd>
+restore is left for the next new plot. In <code>.applyParFromDots()</code>,
+parameters that change the plot region (margins, figure and outer
+region) are then not applied from any tier.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
@@ -354,9 +356,12 @@ leave both the margins and the pending restore untouched.</p>
 <p>Warnings inside <code>expr</code> are raised immediately (<code>warn = 1</code>) so they
 appear in the context of the failing plot call rather than being
 deferred to the end of the top-level call.</p>
-<p>The success flag <code>ok</code> ensures that neither the stamp nor the layout
-reset fires when <code>expr</code> throws: a half-drawn plot is not stamped, and
-the (possibly user-owned) layout is left untouched for inspection.</p>
+<p>The success flag <code>ok</code> ensures that the stamp does not fire when <code>expr</code>
+throws: a half-drawn plot is not stamped. The graphical parameters and,
+with <code>resetLayout = TRUE</code>, the layout and outer margins are restored
+after an error as well.</p>
+<p>The pending restore of the margins is kept per graphics device, so a
+plot on one device never restores margins recorded on another.</p>
 <ol><li><p><strong>Theme <code>par</code></strong> (<code>getTheme()$par</code>) – global styling, lowest tier.</p></li>
 <li><p><strong>Function defaults</strong> (<code>defaults</code>), each individually overridable
 via the corresponding <code>DescToolsX.plot.&lt;name&gt;</code> option (see

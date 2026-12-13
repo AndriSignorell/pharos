@@ -31,9 +31,11 @@ plotCirc(
 - main:
 
   main title. `NULL` (default) draws none, unless the theme sets
-  `autoTitle = TRUE` (see [theme](theme.md)); the title is then the name
-  of `x`. `""`, `NA` or `FALSE` always suppress it and compact the top
-  margin; any other string is used as given.
+  `autoTitle = TRUE` (see
+  [theme](https://andrisignorell.github.io/pharos/reference/theme.md));
+  the title is then the name of `x`. `""`, `NA` or `FALSE` always
+  suppress it and compact the top margin; any other string is used as
+  given.
 
 - gap:
 
@@ -48,7 +50,8 @@ plotCirc(
   sector styling. Can be:
 
   - `TRUE` (default): the qualitative palette of the active theme (see
-    [theme](theme.md)), without border,
+    [theme](https://andrisignorell.github.io/pharos/reference/theme.md)),
+    without border,
 
   - `FALSE` or `NULL`: no sectors,
 
@@ -91,7 +94,8 @@ plotCirc(
 
   controls the corner stamp. `.useTheme` (default) resolves to
   `getTheme()$stamp`. `TRUE`/`FALSE`/ `NULL`, a string, or a named list
-  for [`stamp()`](stamp.md).
+  for
+  [`stamp()`](https://andrisignorell.github.io/pharos/reference/stamp.md).
 
 - ...:
 
@@ -117,12 +121,17 @@ long category names are not cut off.
 
 ## See also
 
-Other plot.special: [`plotBinaryTree()`](binaryTree.md),
-[`plotLift()`](plotLift.md), [`plotMiss()`](plotMiss.md),
-[`plotPolar()`](plotPolar.md), [`plotPropCI()`](plotPropCI.md),
-[`plotSankey()`](plotSankey.md), [`plotTernary()`](plotTernary.md),
-[`plotTimeSeries()`](plotTimeSeries.md),
-[`plotTreemap()`](plotTreemap.md), [`plotWeb()`](plotWeb.md)
+Other plot.special:
+[`plotBinaryTree()`](https://andrisignorell.github.io/pharos/reference/binaryTree.md),
+[`plotLift()`](https://andrisignorell.github.io/pharos/reference/plotLift.md),
+[`plotMiss()`](https://andrisignorell.github.io/pharos/reference/plotMiss.md),
+[`plotPolar()`](https://andrisignorell.github.io/pharos/reference/plotPolar.md),
+[`plotPropCI()`](https://andrisignorell.github.io/pharos/reference/plotPropCI.md),
+[`plotSankey()`](https://andrisignorell.github.io/pharos/reference/plotSankey.md),
+[`plotTernary()`](https://andrisignorell.github.io/pharos/reference/plotTernary.md),
+[`plotTimeSeries()`](https://andrisignorell.github.io/pharos/reference/plotTimeSeries.md),
+[`plotTreemap()`](https://andrisignorell.github.io/pharos/reference/plotTreemap.md),
+[`plotWeb()`](https://andrisignorell.github.io/pharos/reference/plotWeb.md)
 
 ## Examples
 

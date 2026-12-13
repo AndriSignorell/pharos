@@ -60,10 +60,11 @@ plotECDF(
 - main:
 
   main title. `NULL` (default) draws none, unless the theme sets
-  `autoTitle = TRUE` (see [theme](theme.md)); the title is then derived
-  from the expression passed as `x`. `""`, `NA` or `FALSE` always
-  suppress it and compact the top margin; any other string is used as
-  given.
+  `autoTitle = TRUE` (see
+  [theme](https://andrisignorell.github.io/pharos/reference/theme.md));
+  the title is then derived from the expression passed as `x`. `""`,
+  `NA` or `FALSE` always suppress it and compact the top margin; any
+  other string is used as given.
 
 - xlab:
 
@@ -87,7 +88,8 @@ plotECDF(
   default settings, `FALSE` suppresses it. A string is taken as the
   format of the tick labels, `yax = "%"` is short for
   `yax = list(fmt = "%")`. A named list may mix arguments for
-  [`fm()`](fm.md) (`fmt`, `digits`, `bigMark`, ...) and for
+  [`fm()`](https://andrisignorell.github.io/pharos/reference/fm.md)
+  (`fmt`, `digits`, `bigMark`, ...) and for
   [`graphics::axis()`](https://rdrr.io/r/graphics/axis.html) (`las`,
   `col`, `cex`, ...), e.g. `xax = list(bigMark = "'", las = 1)`.
 
@@ -109,8 +111,11 @@ plotECDF(
 
   color of the step line and the min/max marker points. `.useTheme`
   (default) resolves to `getTheme()$twin[1]` - a single accent color,
-  consistent with [`lines.loess()`](lines.loess.md) and
-  [`plotQQ()`](plotQQ.md)'s confidence band.
+  consistent with
+  [`lines.loess()`](https://andrisignorell.github.io/pharos/reference/lines.loess.md)
+  and
+  [`plotQQ()`](https://andrisignorell.github.io/pharos/reference/plotQQ.md)'s
+  confidence band.
 
 - lwd:
 
@@ -138,14 +143,15 @@ plotECDF(
 
   controls the corner stamp. `.useTheme` (default) resolves to
   `getTheme()$stamp`. `TRUE`/`FALSE`/`NULL`, a string, or a named list
-  of arguments for [`stamp()`](stamp.md).
+  of arguments for
+  [`stamp()`](https://andrisignorell.github.io/pharos/reference/stamp.md).
 
 - formula:
 
   a formula of the form `y ~ group`, one ECDF per group, or `y ~ a:b`
   for the cells of several grouping variables. `y ~ a + b` is not
   accepted, see
-  [`bedrock::resolveFormula()`](https://andrisignorell.github.io/bedrock/reference/resolveFormula.html).
+  [`bedrock::resolveFormula()`](https://andrisignorell.github.io/pharos/reference/resolveFormula.html).
 
 - data:
 
@@ -196,15 +202,22 @@ the tails).
 ## See also
 
 [`plot.ecdf()`](https://rdrr.io/r/stats/ecdf.html),
-[`plotFreqDist()`](plotFreqDist.md), [theme](theme.md)
+[`plotFreqDist()`](https://andrisignorell.github.io/pharos/reference/plotFreqDist.md),
+[theme](https://andrisignorell.github.io/pharos/reference/theme.md)
 
-Other plot.univariate: [`plotArea()`](plotArea.md),
-[`plotBar()`](plotBar.md), [`plotBox()`](plotBox.md),
-[`plotCatDist()`](plotCatDist.md), [`plotDens()`](plotDens.md),
-[`plotDensBox()`](plotDensBox.md), [`plotDot()`](plotDot.md),
-[`plotFreqDist()`](plotFreqDist.md), [`plotLines()`](plotLines.md),
-[`plotQQ()`](plotQQ.md), [`plotRidge()`](plotRidge.md),
-[`plotViolin()`](plotViolin.md)
+Other plot.univariate:
+[`plotArea()`](https://andrisignorell.github.io/pharos/reference/plotArea.md),
+[`plotBar()`](https://andrisignorell.github.io/pharos/reference/plotBar.md),
+[`plotBox()`](https://andrisignorell.github.io/pharos/reference/plotBox.md),
+[`plotCatDist()`](https://andrisignorell.github.io/pharos/reference/plotCatDist.md),
+[`plotDens()`](https://andrisignorell.github.io/pharos/reference/plotDens.md),
+[`plotDensBox()`](https://andrisignorell.github.io/pharos/reference/plotDensBox.md),
+[`plotDot()`](https://andrisignorell.github.io/pharos/reference/plotDot.md),
+[`plotFreqDist()`](https://andrisignorell.github.io/pharos/reference/plotFreqDist.md),
+[`plotLines()`](https://andrisignorell.github.io/pharos/reference/plotLines.md),
+[`plotQQ()`](https://andrisignorell.github.io/pharos/reference/plotQQ.md),
+[`plotRidge()`](https://andrisignorell.github.io/pharos/reference/plotRidge.md),
+[`plotViolin()`](https://andrisignorell.github.io/pharos/reference/plotViolin.md)
 
 ## Examples
 

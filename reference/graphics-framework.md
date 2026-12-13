@@ -54,7 +54,8 @@ Normalizes the user-facing `main` argument: `FALSE`, `""` and `NA` mean
 asked for": the function's derived `default` is used only when the theme
 sets `autoTitle = TRUE`, or when `always = TRUE` because the title
 carries information that is shown nowhere else (the palette name in
-[`plot.Palette()`](pal.md), the panel type in `plot.Desc.*()`).
+[`plot.Palette()`](https://andrisignorell.github.io/pharos/reference/pal.md),
+the panel type in `plot.Desc.*()`).
 
 Like `.neededMargin()`, but takes the label orientation (`las`) into
 account: with perpendicular labels (`las` 2/3) the label *width* governs
@@ -72,7 +73,7 @@ to absorb rounding and font metric differences across devices.
 
 .withGraphicsState(expr, stamp = .useTheme, resetLayout = FALSE, add = FALSE)
 
-.applyParFromDots(..., exclude = "cex", defaults = list())
+.applyParFromDots(..., exclude = "cex", defaults = list(), add = FALSE)
 
 .marTop(main)
 
@@ -121,12 +122,13 @@ to absorb rounding and font metric differences across devices.
   sentinel `.useTheme` (default; let the theme decide),
   `TRUE`/`FALSE`/`NULL`/`NA` as an on/off toggle, a bare string or an
   expression (used as the stamp text itself), or a list of arguments for
-  [`stamp()`](stamp.md) (e.g. `list(text = "...", las = 2)`).
+  [`stamp()`](https://andrisignorell.github.io/pharos/reference/stamp.md)
+  (e.g. `list(text = "...", las = 2)`).
 
 - resetLayout:
 
   logical; if `TRUE`, the layout is reset to a single panel
-  (`layout(matrix(1))`) after successful completion. Use this in plot
+  (`layout(matrix(1))`) on exit, also after an error. Use this in plot
   functions that set up multi-panel layouts internally.
 
 - add:
@@ -135,7 +137,9 @@ to absorb rounding and font metric differences across devices.
   `plotPyramid(..., add = TRUE)`). The margins of that plot are then
   neither restored on entry, which would move its plot region before the
   additions are drawn, nor recorded on exit: the pending restore is left
-  for the next new plot.
+  for the next new plot. In `.applyParFromDots()`, parameters that
+  change the plot region (margins, figure and outer region) are then not
+  applied from any tier.
 
 - ...:
 
@@ -250,9 +254,13 @@ Warnings inside `expr` are raised immediately (`warn = 1`) so they
 appear in the context of the failing plot call rather than being
 deferred to the end of the top-level call.
 
-The success flag `ok` ensures that neither the stamp nor the layout
-reset fires when `expr` throws: a half-drawn plot is not stamped, and
-the (possibly user-owned) layout is left untouched for inspection.
+The success flag `ok` ensures that the stamp does not fire when `expr`
+throws: a half-drawn plot is not stamped. The graphical parameters and,
+with `resetLayout = TRUE`, the layout and outer margins are restored
+after an error as well.
+
+The pending restore of the margins is kept per graphics device, so a
+plot on one device never restores margins recorded on another.
 
 1.  **Theme `par`** (`getTheme()$par`) – global styling, lowest tier.
 

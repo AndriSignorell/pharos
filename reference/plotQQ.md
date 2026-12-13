@@ -43,10 +43,11 @@ plotQQ(
 - main:
 
   main title. `NULL` (default) draws none, unless the theme sets
-  `autoTitle = TRUE` (see [theme](theme.md)); the title is then derived
-  from the distribution, e.g. `"Q-Q-Plot (qnorm)"`. `""`, `NA` or
-  `FALSE` always suppress it and compact the top margin; any other
-  string is used as given.
+  `autoTitle = TRUE` (see
+  [theme](https://andrisignorell.github.io/pharos/reference/theme.md));
+  the title is then derived from the distribution, e.g.
+  `"Q-Q-Plot (qnorm)"`. `""`, `NA` or `FALSE` always suppress it and
+  compact the top margin; any other string is used as given.
 
 - xlab:
 
@@ -62,7 +63,8 @@ plotQQ(
   default settings, `FALSE` suppresses it. A string is taken as the
   format of the tick labels, `yax = "%"` is short for
   `yax = list(fmt = "%")`. A named list may mix arguments for
-  [`fm()`](fm.md) (`fmt`, `digits`, `bigMark`, ...) and for
+  [`fm()`](https://andrisignorell.github.io/pharos/reference/fm.md)
+  (`fmt`, `digits`, `bigMark`, ...) and for
   [`graphics::axis()`](https://rdrr.io/r/graphics/axis.html) (`las`,
   `col`, `cex`, ...), e.g. `xax = list(bigMark = "'", las = 1)`.
 
@@ -119,8 +121,9 @@ plotQQ(
 
   controls the corner stamp. `.useTheme` (default) resolves to
   `getTheme()$stamp`. `TRUE`/`FALSE`/`NULL`, a string, or a named list
-  of arguments for [`stamp()`](stamp.md) (e.g.
-  `list(text = "...", las = 2)`).
+  of arguments for
+  [`stamp()`](https://andrisignorell.github.io/pharos/reference/stamp.md)
+  (e.g. `list(text = "...", las = 2)`).
 
 - ...:
 
@@ -154,16 +157,23 @@ Teetor, P. (2011) *R Cookbook*. O'Reilly, pp. 254-255.
 
 [stats::qqnorm](https://rdrr.io/r/stats/qqnorm.html),
 [stats::qqline](https://rdrr.io/r/stats/qqnorm.html),
-[stats::qqplot](https://rdrr.io/r/stats/qqnorm.html), [theme](theme.md),
-[lines.loess](lines.loess.md)
+[stats::qqplot](https://rdrr.io/r/stats/qqnorm.html),
+[theme](https://andrisignorell.github.io/pharos/reference/theme.md),
+[lines.loess](https://andrisignorell.github.io/pharos/reference/lines.loess.md)
 
-Other plot.univariate: [`plotArea()`](plotArea.md),
-[`plotBar()`](plotBar.md), [`plotBox()`](plotBox.md),
-[`plotCatDist()`](plotCatDist.md), [`plotDens()`](plotDens.md),
-[`plotDensBox()`](plotDensBox.md), [`plotDot()`](plotDot.md),
-[`plotECDF()`](plotECDF.md), [`plotFreqDist()`](plotFreqDist.md),
-[`plotLines()`](plotLines.md), [`plotRidge()`](plotRidge.md),
-[`plotViolin()`](plotViolin.md)
+Other plot.univariate:
+[`plotArea()`](https://andrisignorell.github.io/pharos/reference/plotArea.md),
+[`plotBar()`](https://andrisignorell.github.io/pharos/reference/plotBar.md),
+[`plotBox()`](https://andrisignorell.github.io/pharos/reference/plotBox.md),
+[`plotCatDist()`](https://andrisignorell.github.io/pharos/reference/plotCatDist.md),
+[`plotDens()`](https://andrisignorell.github.io/pharos/reference/plotDens.md),
+[`plotDensBox()`](https://andrisignorell.github.io/pharos/reference/plotDensBox.md),
+[`plotDot()`](https://andrisignorell.github.io/pharos/reference/plotDot.md),
+[`plotECDF()`](https://andrisignorell.github.io/pharos/reference/plotECDF.md),
+[`plotFreqDist()`](https://andrisignorell.github.io/pharos/reference/plotFreqDist.md),
+[`plotLines()`](https://andrisignorell.github.io/pharos/reference/plotLines.md),
+[`plotRidge()`](https://andrisignorell.github.io/pharos/reference/plotRidge.md),
+[`plotViolin()`](https://andrisignorell.github.io/pharos/reference/plotViolin.md)
 
 ## Examples
 

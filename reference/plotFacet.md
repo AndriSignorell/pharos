@@ -76,7 +76,8 @@ plotFacet(
   default settings, `FALSE` suppresses it. A string is taken as the
   format of the tick labels, `yax = "%"` is short for
   `yax = list(fmt = "%")`. A named list may mix arguments for
-  [`fm()`](fm.md) (`fmt`, `digits`, `bigMark`, ...) and for
+  [`fm()`](https://andrisignorell.github.io/pharos/reference/fm.md)
+  (`fmt`, `digits`, `bigMark`, ...) and for
   [`graphics::axis()`](https://rdrr.io/r/graphics/axis.html) (`las`,
   `col`, `cex`, ...), e.g. `xax = list(bigMark = "'", las = 1)`.
 
@@ -105,15 +106,18 @@ plotFacet(
   a named list sets the details. Its element `labels` holds the strip
   labels (default: `names(samples)` where the samples are named,
   otherwise the sequence along `samples`); all other elements are passed
-  as arguments to [`titleRect()`](titleRect.md), e.g.
+  as arguments to
+  [`titleRect()`](https://andrisignorell.github.io/pharos/reference/titleRect.md),
+  e.g.
   `list(labels = vars, bg = "steelblue", col = "white", line = 1.5)`.
-  The `label` argument of [`titleRect()`](titleRect.md) is set per panel
-  and cannot be overridden.
+  The `label` argument of
+  [`titleRect()`](https://andrisignorell.github.io/pharos/reference/titleRect.md)
+  is set per panel and cannot be overridden.
 
 - grid:
 
   controls the grid lines, evaluated by
-  [bedrock::callIf](https://andrisignorell.github.io/bedrock/reference/callIf.html):
+  [bedrock::callIf](https://andrisignorell.github.io/pharos/reference/callIf.html):
   `TRUE` (default) draws grid lines at the positions of
   [`graphics::axTicks()`](https://rdrr.io/r/graphics/axTicks.html) with
   default settings (`col = "grey85", lwd = 0.8`), `FALSE`/`NULL`/`NA`
@@ -126,7 +130,8 @@ plotFacet(
 
   controls the corner stamp. `.useTheme` (default) resolves to
   `getTheme()$stamp`. `TRUE`/`FALSE`/ `NULL`, a string, or a named list
-  for [`stamp()`](stamp.md).
+  for
+  [`stamp()`](https://andrisignorell.github.io/pharos/reference/stamp.md).
 
 - ...:
 
@@ -181,10 +186,11 @@ position, only by shape. The natural case is a set of diagnostics of one
 model against different predictors - the residual scale is shared and
 worth comparing, the predictor scales are not commensurable at all.
 
-The strip is drawn with [`titleRect()`](titleRect.md) above each panel.
-Its height (`line` argument of `titleRect`) is reserved in the top
-margin of every panel, so the strip never eats into the gap between the
-rows.
+The strip is drawn with
+[`titleRect()`](https://andrisignorell.github.io/pharos/reference/titleRect.md)
+above each panel. Its height (`line` argument of `titleRect`) is
+reserved in the top margin of every panel, so the strip never eats into
+the gap between the rows.
 
 Note that [`plot.new()`](https://rdrr.io/r/graphics/frame.html) silently
 reduces `cex` (and with it `csi`, the physical size of a margin line) in
@@ -197,14 +203,17 @@ are exactly equal in size.
 ## See also
 
 [graphics::layout](https://rdrr.io/r/graphics/layout.html),
-[titleRect](titleRect.md),
-[bedrock::callIf](https://andrisignorell.github.io/bedrock/reference/callIf.html)
+[titleRect](https://andrisignorell.github.io/pharos/reference/titleRect.md),
+[bedrock::callIf](https://andrisignorell.github.io/pharos/reference/callIf.html)
 
-Other graphics.layout: [`abcCoords()`](abcCoords.md),
-[`axTicksPosixct()`](axTicksPosixct.md), [`axisBreak()`](axisBreak.md),
-[`isValidPlotRegion()`](isValidPlotRegion.md),
-[`lineToUser()`](lineToUser.md), [`mar()`](mar.md),
-[`spreadOut()`](spreadOut.md)
+Other graphics.layout:
+[`abcCoords()`](https://andrisignorell.github.io/pharos/reference/abcCoords.md),
+[`axTicksPosixct()`](https://andrisignorell.github.io/pharos/reference/axTicksPosixct.md),
+[`axisBreak()`](https://andrisignorell.github.io/pharos/reference/axisBreak.md),
+[`isValidPlotRegion()`](https://andrisignorell.github.io/pharos/reference/isValidPlotRegion.md),
+[`lineToUser()`](https://andrisignorell.github.io/pharos/reference/lineToUser.md),
+[`mar()`](https://andrisignorell.github.io/pharos/reference/mar.md),
+[`spreadOut()`](https://andrisignorell.github.io/pharos/reference/spreadOut.md)
 
 ## Examples
 

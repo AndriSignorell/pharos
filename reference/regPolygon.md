@@ -32,10 +32,14 @@ An object inheriting from class `"regPolygonGeometry"`.
 
 ## See also
 
-Other geometry.structures: [`arc()`](arc.md), [`band()`](band.md),
-[`bezier()`](bezier.md), [`circle()`](circle.md),
-[`ellipse()`](ellipse.md), [`polygonX()`](polygonX.md),
-[`ring()`](ring.md)
+Other geometry.structures:
+[`arc()`](https://andrisignorell.github.io/pharos/reference/arc.md),
+[`band()`](https://andrisignorell.github.io/pharos/reference/band.md),
+[`bezier()`](https://andrisignorell.github.io/pharos/reference/bezier.md),
+[`circle()`](https://andrisignorell.github.io/pharos/reference/circle.md),
+[`ellipse()`](https://andrisignorell.github.io/pharos/reference/ellipse.md),
+[`polygonX()`](https://andrisignorell.github.io/pharos/reference/polygonX.md),
+[`ring()`](https://andrisignorell.github.io/pharos/reference/ring.md)
 
 ## Examples
 

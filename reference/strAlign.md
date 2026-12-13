@@ -53,8 +53,8 @@ package.
 [`stringi::stri_sub()`](https://rdrr.io/pkg/stringi/man/stri_sub.html),
 [`stringi::stri_trim_right()`](https://rdrr.io/pkg/stringi/man/stri_trim.html)
 
-[string-overview](string-overview.md) for an overview of all string
-utilities in pharos.
+[string-overview](https://andrisignorell.github.io/pharos/reference/string-overview.md)
+for an overview of all string utilities in pharos.
 
 ## Examples
 

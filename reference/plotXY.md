@@ -64,10 +64,11 @@ plotXY(
 - main:
 
   main title. `NULL` (default) draws none, unless the theme sets
-  `autoTitle = TRUE` (see [theme](theme.md)); the title is then derived
-  from the input: `y ~ x` for the default method, or the formula. `""`,
-  `NA` or `FALSE` always suppress it and compact the top margin; any
-  other string is used as given.
+  `autoTitle = TRUE` (see
+  [theme](https://andrisignorell.github.io/pharos/reference/theme.md));
+  the title is then derived from the input: `y ~ x` for the default
+  method, or the formula. `""`, `NA` or `FALSE` always suppress it and
+  compact the top margin; any other string is used as given.
 
 - xlab:
 
@@ -93,7 +94,8 @@ plotXY(
   default settings, `FALSE` suppresses it. A string is taken as the
   format of the tick labels, `yax = "%"` is short for
   `yax = list(fmt = "%")`. A named list may mix arguments for
-  [`fm()`](fm.md) (`fmt`, `digits`, `bigMark`, ...) and for
+  [`fm()`](https://andrisignorell.github.io/pharos/reference/fm.md)
+  (`fmt`, `digits`, `bigMark`, ...) and for
   [`graphics::axis()`](https://rdrr.io/r/graphics/axis.html) (`las`,
   `col`, `cex`, ...), e.g. `xax = list(bigMark = "'", las = 1)`.
 
@@ -189,7 +191,8 @@ plotXY(
 
   controls the corner stamp. `.useTheme` (default) resolves to
   `getTheme()$stamp`. `TRUE`/`FALSE`/ `NULL`, a string, or a named list
-  for [`stamp()`](stamp.md).
+  for
+  [`stamp()`](https://andrisignorell.github.io/pharos/reference/stamp.md).
 
 - formula:
 
@@ -217,7 +220,7 @@ Invisibly returns `NULL`.
 ## Details
 
 Optional plot components (`grid`, `box`, `lm`, `loess`, `legend`) follow
-[`bedrock::callIf()`](https://andrisignorell.github.io/bedrock/reference/callIf.html)
+[`bedrock::callIf()`](https://andrisignorell.github.io/pharos/reference/callIf.html)
 semantics:
 
 - `TRUE`: draw with defaults
@@ -227,8 +230,9 @@ semantics:
 - named list: customize component arguments
 
 `col`, `bg`, `pch`, `cex`, `grid`, and `box` default to `.useTheme`,
-deferring to the package's active theme (see [theme](theme.md)) rather
-than a hardcoded value. This means
+deferring to the package's active theme (see
+[theme](https://andrisignorell.github.io/pharos/reference/theme.md))
+rather than a hardcoded value. This means
 `setTheme(list(points = list(col = "black")))` changes the point color
 for every call to `plotXY()` (and any other function using the same
 theme section) that doesn't override `col` explicitly.
@@ -238,13 +242,18 @@ theme section) that doesn't override `col` explicitly.
 [`graphics::plot()`](https://rdrr.io/r/graphics/plot.default.html),
 [`stats::lm()`](https://rdrr.io/r/stats/lm.html),
 [`stats::loess()`](https://rdrr.io/r/stats/loess.html),
-[`bedrock::callIf()`](https://andrisignorell.github.io/bedrock/reference/callIf.html)
+[`bedrock::callIf()`](https://andrisignorell.github.io/pharos/reference/callIf.html)
 
-Other plot.bivariate: [`plotAssoc()`](plotAssoc.md),
-[`plotBag()`](plotBag.md), [`plotBubble()`](plotBubble.md),
-[`plotCor()`](plotCor.md), [`plotDens2D()`](plotDens2D.md),
-[`plotHeatmap()`](plotHeatmap.md), [`plotHexbin()`](plotHexbin.md),
-[`plotMosaic()`](plotMosaic.md), [`plotPyramid()`](plotPyramid.md)
+Other plot.bivariate:
+[`plotAssoc()`](https://andrisignorell.github.io/pharos/reference/plotAssoc.md),
+[`plotBag()`](https://andrisignorell.github.io/pharos/reference/plotBag.md),
+[`plotBubble()`](https://andrisignorell.github.io/pharos/reference/plotBubble.md),
+[`plotCor()`](https://andrisignorell.github.io/pharos/reference/plotCor.md),
+[`plotDens2D()`](https://andrisignorell.github.io/pharos/reference/plotDens2D.md),
+[`plotHeatmap()`](https://andrisignorell.github.io/pharos/reference/plotHeatmap.md),
+[`plotHexbin()`](https://andrisignorell.github.io/pharos/reference/plotHexbin.md),
+[`plotMosaic()`](https://andrisignorell.github.io/pharos/reference/plotMosaic.md),
+[`plotPyramid()`](https://andrisignorell.github.io/pharos/reference/plotPyramid.md)
 
 ## Examples
 

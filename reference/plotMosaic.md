@@ -36,10 +36,11 @@ plotMosaic(
 - main:
 
   main title. `NULL` (default) draws none, unless the theme sets
-  `autoTitle = TRUE` (see [theme](theme.md)); the title is then derived
-  from the expression passed as `x`. `""`, `NA` or `FALSE` always
-  suppress it and compact the top margin; any other string is used as
-  given.
+  `autoTitle = TRUE` (see
+  [theme](https://andrisignorell.github.io/pharos/reference/theme.md));
+  the title is then derived from the expression passed as `x`. `""`,
+  `NA` or `FALSE` always suppress it and compact the top margin; any
+  other string is used as given.
 
 - xlab, ylab:
 
@@ -69,11 +70,12 @@ plotMosaic(
   vector of colors for the fill/legend variable (the second table
   dimension, or first if `swap = TRUE`). `.useTheme` (default) resolves
   to `pal(getTheme()$palette, n = <number of levels>)` - the active
-  theme's qualitative palette (see [theme](theme.md)), sampled or
-  interpolated to match the number of category levels. A diverging or
-  sequential color ramp is deliberately not used here: the fill variable
-  is an unordered categorical variable, and a ramp would visually
-  suggest an ordering between levels that doesn't exist.
+  theme's qualitative palette (see
+  [theme](https://andrisignorell.github.io/pharos/reference/theme.md)),
+  sampled or interpolated to match the number of category levels. A
+  diverging or sequential color ramp is deliberately not used here: the
+  fill variable is an unordered categorical variable, and a ramp would
+  visually suggest an ordering between levels that doesn't exist.
 
 - border:
 
@@ -98,14 +100,16 @@ plotMosaic(
 
   controls the corner stamp. `.useTheme` (default) resolves to
   `getTheme()$stamp`. `TRUE`/`FALSE`/ `NULL`, or an explicit string, as
-  for [`.withGraphicsState()`](graphics-framework.md) (internal).
+  for
+  [`.withGraphicsState()`](https://andrisignorell.github.io/pharos/reference/graphics-framework.md)
+  (internal).
 
 - ...:
 
   further graphical parameters passed to
   [`par()`](https://rdrr.io/r/graphics/par.html) via
-  [`.applyParFromDots()`](graphics-framework.md), e.g. `mar`,
-  `cex.axis`, `las`.
+  [`.applyParFromDots()`](https://andrisignorell.github.io/pharos/reference/graphics-framework.md),
+  e.g. `mar`, `cex.axis`, `las`.
 
 ## Value
 
@@ -133,14 +137,20 @@ the legend order.
 
 ## See also
 
-[`plotCatDist()`](plotCatDist.md), [`plotBar()`](plotBar.md),
-[`getTheme()`](theme.md)
+[`plotCatDist()`](https://andrisignorell.github.io/pharos/reference/plotCatDist.md),
+[`plotBar()`](https://andrisignorell.github.io/pharos/reference/plotBar.md),
+[`getTheme()`](https://andrisignorell.github.io/pharos/reference/theme.md)
 
-Other plot.bivariate: [`plotAssoc()`](plotAssoc.md),
-[`plotBag()`](plotBag.md), [`plotBubble()`](plotBubble.md),
-[`plotCor()`](plotCor.md), [`plotDens2D()`](plotDens2D.md),
-[`plotHeatmap()`](plotHeatmap.md), [`plotHexbin()`](plotHexbin.md),
-[`plotPyramid()`](plotPyramid.md), [`plotXY()`](plotXY.md)
+Other plot.bivariate:
+[`plotAssoc()`](https://andrisignorell.github.io/pharos/reference/plotAssoc.md),
+[`plotBag()`](https://andrisignorell.github.io/pharos/reference/plotBag.md),
+[`plotBubble()`](https://andrisignorell.github.io/pharos/reference/plotBubble.md),
+[`plotCor()`](https://andrisignorell.github.io/pharos/reference/plotCor.md),
+[`plotDens2D()`](https://andrisignorell.github.io/pharos/reference/plotDens2D.md),
+[`plotHeatmap()`](https://andrisignorell.github.io/pharos/reference/plotHeatmap.md),
+[`plotHexbin()`](https://andrisignorell.github.io/pharos/reference/plotHexbin.md),
+[`plotPyramid()`](https://andrisignorell.github.io/pharos/reference/plotPyramid.md),
+[`plotXY()`](https://andrisignorell.github.io/pharos/reference/plotXY.md)
 
 ## Examples
 

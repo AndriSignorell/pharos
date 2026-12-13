@@ -30,9 +30,12 @@ amount \cdot (255 - x) \$\$
 
 ## See also
 
-Other color.manipulation: [`addOpacity()`](addOpacity.md),
-[`colToOpaque()`](colToOpaque.md), [`darken()`](darken.md),
-[`fade()`](fade.md), [`mixCol()`](mixCol.md)
+Other color.manipulation:
+[`addOpacity()`](https://andrisignorell.github.io/pharos/reference/addOpacity.md),
+[`colToOpaque()`](https://andrisignorell.github.io/pharos/reference/colToOpaque.md),
+[`darken()`](https://andrisignorell.github.io/pharos/reference/darken.md),
+[`fade()`](https://andrisignorell.github.io/pharos/reference/fade.md),
+[`mixCol()`](https://andrisignorell.github.io/pharos/reference/mixCol.md)
 
 ## Examples
 

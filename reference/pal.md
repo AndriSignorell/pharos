@@ -25,9 +25,11 @@ plot(x, main = NULL, cex = 0.85, border = "grey70", stamp = .useTheme, ...)
 
   character or integer. Palette name (full match via
   [`base::match.arg()`](https://rdrr.io/r/base/match.arg.html)) or index
-  into [`palNames()`](palNames.md). If missing, returns the palette
-  named in the active theme (`getTheme()$palette`, see
-  [theme](theme.md)).
+  into
+  [`palNames()`](https://andrisignorell.github.io/pharos/reference/palNames.md).
+  If missing, returns the palette named in the active theme
+  (`getTheme()$palette`, see
+  [theme](https://andrisignorell.github.io/pharos/reference/theme.md)).
 
 - n:
 
@@ -63,7 +65,8 @@ plot(x, main = NULL, cex = 0.85, border = "grey70", stamp = .useTheme, ...)
 
   controls the corner stamp. `.useTheme` (default) resolves to
   `getTheme()$stamp`. `TRUE`/`FALSE`/`NULL`, a string, or a named list
-  for [`stamp()`](stamp.md).
+  for
+  [`stamp()`](https://andrisignorell.github.io/pharos/reference/stamp.md).
 
 - ...:
 
@@ -78,11 +81,13 @@ a character vector of `n` hex color codes of class
 
 ## See also
 
-[`palNames()`](palNames.md),
+[`palNames()`](https://andrisignorell.github.io/pharos/reference/palNames.md),
 [`grDevices::colorRampPalette()`](https://rdrr.io/r/grDevices/colorRamp.html),
 [`grDevices::adjustcolor()`](https://rdrr.io/r/grDevices/adjustcolor.html)
 
-Other color.palettes: [`hcol()`](hcol.md), [`palNames()`](palNames.md)
+Other color.palettes:
+[`hcol()`](https://andrisignorell.github.io/pharos/reference/hcol.md),
+[`palNames()`](https://andrisignorell.github.io/pharos/reference/palNames.md)
 
 ## Examples
 

@@ -36,10 +36,11 @@ plotHeatmap(
 - main:
 
   main title. `NULL` (default) draws none, unless the theme sets
-  `autoTitle = TRUE` (see [theme](theme.md)); the title is then derived
-  from the expression passed as `x` (e.g. `"tab"`). `""`, `NA` or
-  `FALSE` always suppress it and compact the top margin; any other
-  string is used as given.
+  `autoTitle = TRUE` (see
+  [theme](https://andrisignorell.github.io/pharos/reference/theme.md));
+  the title is then derived from the expression passed as `x` (e.g.
+  `"tab"`). `""`, `NA` or `FALSE` always suppress it and compact the top
+  margin; any other string is used as given.
 
 - xlab:
 
@@ -110,13 +111,16 @@ plotHeatmap(
 - text:
 
   logical; if `TRUE`, cell values are printed on top of the tiles using
-  [`fm()`](fm.md) formatting.
+  [`fm()`](https://andrisignorell.github.io/pharos/reference/fm.md)
+  formatting.
 
 - stamp:
 
   controls the corner stamp. `.useTheme` (default) resolves to
   `getTheme()$stamp`. `TRUE`/`FALSE`/ `NULL`, or an explicit string, as
-  for [`.withGraphicsState()`](graphics-framework.md) (internal).
+  for
+  [`.withGraphicsState()`](https://andrisignorell.github.io/pharos/reference/graphics-framework.md)
+  (internal).
 
 - ...:
 
@@ -140,15 +144,20 @@ or statistical inference.
 
 ## See also
 
-[`plotAssoc()`](plotAssoc.md),
+[`plotAssoc()`](https://andrisignorell.github.io/pharos/reference/plotAssoc.md),
 [`graphics::image()`](https://rdrr.io/r/graphics/image.html),
-[theme](theme.md)
+[theme](https://andrisignorell.github.io/pharos/reference/theme.md)
 
-Other plot.bivariate: [`plotAssoc()`](plotAssoc.md),
-[`plotBag()`](plotBag.md), [`plotBubble()`](plotBubble.md),
-[`plotCor()`](plotCor.md), [`plotDens2D()`](plotDens2D.md),
-[`plotHexbin()`](plotHexbin.md), [`plotMosaic()`](plotMosaic.md),
-[`plotPyramid()`](plotPyramid.md), [`plotXY()`](plotXY.md)
+Other plot.bivariate:
+[`plotAssoc()`](https://andrisignorell.github.io/pharos/reference/plotAssoc.md),
+[`plotBag()`](https://andrisignorell.github.io/pharos/reference/plotBag.md),
+[`plotBubble()`](https://andrisignorell.github.io/pharos/reference/plotBubble.md),
+[`plotCor()`](https://andrisignorell.github.io/pharos/reference/plotCor.md),
+[`plotDens2D()`](https://andrisignorell.github.io/pharos/reference/plotDens2D.md),
+[`plotHexbin()`](https://andrisignorell.github.io/pharos/reference/plotHexbin.md),
+[`plotMosaic()`](https://andrisignorell.github.io/pharos/reference/plotMosaic.md),
+[`plotPyramid()`](https://andrisignorell.github.io/pharos/reference/plotPyramid.md),
+[`plotXY()`](https://andrisignorell.github.io/pharos/reference/plotXY.md)
 
 ## Examples
 

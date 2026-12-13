@@ -65,8 +65,9 @@ significance tests.
 [`graphics::polygon()`](https://rdrr.io/r/graphics/polygon.html),
 [`curve()`](https://rdrr.io/r/graphics/curve.html)
 
-Other plot.distribution: [`plotFun()`](plotFun.md),
-[`plotProbDist()`](plotProbDist.md)
+Other plot.distribution:
+[`plotFun()`](https://andrisignorell.github.io/pharos/reference/plotFun.md),
+[`plotProbDist()`](https://andrisignorell.github.io/pharos/reference/plotProbDist.md)
 
 ## Examples
 

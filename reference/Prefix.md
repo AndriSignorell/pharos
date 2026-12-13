@@ -2,8 +2,10 @@
 
 SI metric prefixes from yotta (\\10^{24}\\) down to yocto
 (\\10^{-24}\\), with their name, symbol and multiplier. Used as default
-lookup table by [`convUnit`](convUnit.md) and for SI-prefix formatting
-in [`fm`](fm.md).
+lookup table by
+[`convUnit`](https://andrisignorell.github.io/pharos/reference/convUnit.md)
+and for SI-prefix formatting in
+[`fm`](https://andrisignorell.github.io/pharos/reference/fm.md).
 
 ## Usage
 

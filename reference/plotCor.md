@@ -130,7 +130,8 @@ plotCor(
 
   controls the corner stamp. `.useTheme` (default) resolves to
   `getTheme()$stamp`. `TRUE`/`FALSE`/ `NULL`, a string, or a named list
-  for [`stamp()`](stamp.md).
+  for
+  [`stamp()`](https://andrisignorell.github.io/pharos/reference/stamp.md).
 
 - ...:
 
@@ -140,7 +141,9 @@ plotCor(
 
 ## Value
 
-Invisibly returns the (possibly reordered) matrix used for plotting.
+Invisibly returns the matrix as displayed: reordered if
+`cluster = TRUE`, with the entries masked by `triangle`, `diag` and
+`minCor` set to `NA`.
 
 ## Details
 
@@ -180,13 +183,19 @@ padding.
 ## See also
 
 [`graphics::image()`](https://rdrr.io/r/graphics/image.html),
-[`stats::cor()`](https://rdrr.io/r/stats/cor.html), [theme](theme.md)
+[`stats::cor()`](https://rdrr.io/r/stats/cor.html),
+[theme](https://andrisignorell.github.io/pharos/reference/theme.md)
 
-Other plot.bivariate: [`plotAssoc()`](plotAssoc.md),
-[`plotBag()`](plotBag.md), [`plotBubble()`](plotBubble.md),
-[`plotDens2D()`](plotDens2D.md), [`plotHeatmap()`](plotHeatmap.md),
-[`plotHexbin()`](plotHexbin.md), [`plotMosaic()`](plotMosaic.md),
-[`plotPyramid()`](plotPyramid.md), [`plotXY()`](plotXY.md)
+Other plot.bivariate:
+[`plotAssoc()`](https://andrisignorell.github.io/pharos/reference/plotAssoc.md),
+[`plotBag()`](https://andrisignorell.github.io/pharos/reference/plotBag.md),
+[`plotBubble()`](https://andrisignorell.github.io/pharos/reference/plotBubble.md),
+[`plotDens2D()`](https://andrisignorell.github.io/pharos/reference/plotDens2D.md),
+[`plotHeatmap()`](https://andrisignorell.github.io/pharos/reference/plotHeatmap.md),
+[`plotHexbin()`](https://andrisignorell.github.io/pharos/reference/plotHexbin.md),
+[`plotMosaic()`](https://andrisignorell.github.io/pharos/reference/plotMosaic.md),
+[`plotPyramid()`](https://andrisignorell.github.io/pharos/reference/plotPyramid.md),
+[`plotXY()`](https://andrisignorell.github.io/pharos/reference/plotXY.md)
 
 ## Examples
 

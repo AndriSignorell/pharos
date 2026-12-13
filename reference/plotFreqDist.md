@@ -37,10 +37,11 @@ plotFreqDist(
 - main:
 
   main title. `NULL` (default) draws none, unless the theme sets
-  `autoTitle = TRUE` (see [theme](theme.md)); the title is then derived
-  from the expression passed as `x`. `""`, `NA` or `FALSE` always
-  suppress it and compact the top margin; any other string is used as
-  given.
+  `autoTitle = TRUE` (see
+  [theme](https://andrisignorell.github.io/pharos/reference/theme.md));
+  the title is then derived from the expression passed as `x`. `""`,
+  `NA` or `FALSE` always suppress it and compact the top margin; any
+  other string is used as given.
 
 - xlab:
 
@@ -71,7 +72,10 @@ plotFreqDist(
   `"mass"` (vertical bars per unique value, for discrete/low-cardinality
   data). The element `panel.last` adds to the histogram after it is
   drawn: a function without arguments or a quoted call, e.g.
-  `list(panel.last = quote(abline(v = 0, lty = 2)))`.
+  `list(panel.last = quote(abline(v = 0, lty = 2)))`. With `freq = TRUE`
+  the bars show counts; density and fitted curve are scaled by `n` times
+  the class width to match. They are left out, with a warning, if the
+  classes are of unequal width.
 
 - dens:
 
@@ -115,7 +119,8 @@ plotFreqDist(
 - ecdf:
 
   controls the ECDF panel. `TRUE` (default) calls
-  [`plotECDF()`](plotECDF.md); a list overrides specific arguments.
+  [`plotECDF()`](https://andrisignorell.github.io/pharos/reference/plotECDF.md);
+  a list overrides specific arguments.
 
 - curveEcdf:
 
@@ -126,7 +131,8 @@ plotFreqDist(
 
   controls the corner stamp. `.useTheme` (default) resolves to
   `getTheme()$stamp`. `TRUE`/`FALSE`/ `NULL`, a string, or a named list
-  for [`stamp()`](stamp.md).
+  for
+  [`stamp()`](https://andrisignorell.github.io/pharos/reference/stamp.md).
 
 - ...:
 
@@ -144,7 +150,7 @@ drawing the plot.
 ## Details
 
 Each plot component is controlled via a single argument accepting
-[`bedrock::callIf()`](https://andrisignorell.github.io/bedrock/reference/callIf.html)
+[`bedrock::callIf()`](https://andrisignorell.github.io/pharos/reference/callIf.html)
 semantics:
 
 - `TRUE`: draw with package defaults
@@ -162,18 +168,25 @@ For exploratory work on very large data, consider sampling first:
 
 [`hist()`](https://rdrr.io/r/graphics/hist.html),
 [`boxplot()`](https://rdrr.io/r/graphics/boxplot.html),
-[`plotECDF()`](plotECDF.md),
+[`plotECDF()`](https://andrisignorell.github.io/pharos/reference/plotECDF.md),
 [`density()`](https://rdrr.io/r/stats/density.html),
 [`rug()`](https://rdrr.io/r/graphics/rug.html),
-[`layout()`](https://rdrr.io/r/graphics/layout.html), [theme](theme.md)
+[`layout()`](https://rdrr.io/r/graphics/layout.html),
+[theme](https://andrisignorell.github.io/pharos/reference/theme.md)
 
-Other plot.univariate: [`plotArea()`](plotArea.md),
-[`plotBar()`](plotBar.md), [`plotBox()`](plotBox.md),
-[`plotCatDist()`](plotCatDist.md), [`plotDens()`](plotDens.md),
-[`plotDensBox()`](plotDensBox.md), [`plotDot()`](plotDot.md),
-[`plotECDF()`](plotECDF.md), [`plotLines()`](plotLines.md),
-[`plotQQ()`](plotQQ.md), [`plotRidge()`](plotRidge.md),
-[`plotViolin()`](plotViolin.md)
+Other plot.univariate:
+[`plotArea()`](https://andrisignorell.github.io/pharos/reference/plotArea.md),
+[`plotBar()`](https://andrisignorell.github.io/pharos/reference/plotBar.md),
+[`plotBox()`](https://andrisignorell.github.io/pharos/reference/plotBox.md),
+[`plotCatDist()`](https://andrisignorell.github.io/pharos/reference/plotCatDist.md),
+[`plotDens()`](https://andrisignorell.github.io/pharos/reference/plotDens.md),
+[`plotDensBox()`](https://andrisignorell.github.io/pharos/reference/plotDensBox.md),
+[`plotDot()`](https://andrisignorell.github.io/pharos/reference/plotDot.md),
+[`plotECDF()`](https://andrisignorell.github.io/pharos/reference/plotECDF.md),
+[`plotLines()`](https://andrisignorell.github.io/pharos/reference/plotLines.md),
+[`plotQQ()`](https://andrisignorell.github.io/pharos/reference/plotQQ.md),
+[`plotRidge()`](https://andrisignorell.github.io/pharos/reference/plotRidge.md),
+[`plotViolin()`](https://andrisignorell.github.io/pharos/reference/plotViolin.md)
 
 ## Examples
 

@@ -30,9 +30,12 @@ Colors are mixed linearly with black in RGB space: \$\$ x\_{new} = x
 
 ## See also
 
-Other color.manipulation: [`addOpacity()`](addOpacity.md),
-[`colToOpaque()`](colToOpaque.md), [`fade()`](fade.md),
-[`lighten()`](lighten.md), [`mixCol()`](mixCol.md)
+Other color.manipulation:
+[`addOpacity()`](https://andrisignorell.github.io/pharos/reference/addOpacity.md),
+[`colToOpaque()`](https://andrisignorell.github.io/pharos/reference/colToOpaque.md),
+[`fade()`](https://andrisignorell.github.io/pharos/reference/fade.md),
+[`lighten()`](https://andrisignorell.github.io/pharos/reference/lighten.md),
+[`mixCol()`](https://andrisignorell.github.io/pharos/reference/mixCol.md)
 
 ## Examples
 

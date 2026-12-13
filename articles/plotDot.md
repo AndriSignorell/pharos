@@ -1,9 +1,10 @@
 # Dot plots with plotDot()
 
-[`plotDot()`](../reference/plotDot.md) shows estimates as points on a
-horizontal scale, optionally with confidence intervals, arranged in
-items (rows) and groups (blocks). All examples use `VADeaths`: death
-rates per 1000 in Virginia (1940), 5 age classes × 4 population groups.
+[`plotDot()`](https://andrisignorell.github.io/pharos/reference/plotDot.md)
+shows estimates as points on a horizontal scale, optionally with
+confidence intervals, arranged in items (rows) and groups (blocks). All
+examples use `VADeaths`: death rates per 1000 in Virginia (1940), 5 age
+classes × 4 population groups.
 
 ``` r
 
@@ -52,7 +53,8 @@ plotDot(t(VADeaths))
 ![](plotDot_files/figure-html/unnamed-chunk-2-3.png)
 
 A matrix with three columns is **always** three groups. Confidence
-intervals must be declared with [`as.CI()`](../reference/as.CI.md):
+intervals must be declared with
+[`as.CI()`](https://andrisignorell.github.io/pharos/reference/as.CI.md):
 
 ``` r
 
@@ -122,7 +124,8 @@ plotDot(VADeaths,
 ### x-axis: `xlim`, `xax`
 
 `xax` works like the axis argument of the other plot functions: a string
-is the label format, a list mixes [`fm()`](../reference/fm.md) and
+is the label format, a list mixes
+[`fm()`](https://andrisignorell.github.io/pharos/reference/fm.md) and
 [`axis()`](https://rdrr.io/r/graphics/axis.html) arguments.
 
 ``` r
@@ -242,7 +245,8 @@ value switches off the automatic widening of the left margin.
 
 ## 6 Adding elements
 
-[`plotDot()`](../reference/plotDot.md) returns the positions invisibly:
+[`plotDot()`](https://andrisignorell.github.io/pharos/reference/plotDot.md)
+returns the positions invisibly:
 
 - `ypos`: list of the item positions per group,
 - `group_y`: positions of the group headers,
