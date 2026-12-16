@@ -308,7 +308,7 @@ fm(314.1563, fmt=num.sty)
 #> [1] 314.16
 
 fm(Sys.Date(), fmt=dat.sty)
-#> [1] 12, 13 2026
+#> [1] 12, 16 2026
 
 # remove the option again
 options(nob.sty=NULL)
