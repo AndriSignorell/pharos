@@ -161,7 +161,7 @@ Invisibly returns a list of class `"bagplot"` with components:
 All graphical elements are controlled via an object-oriented interface:
 each element can be specified as `TRUE`, `FALSE`, or a `list(...)` of
 graphical parameters. Internally, this is handled via
-[`bedrock::callIf()`](https://andrisignorell.github.io/pharos/reference/callIf.html).
+[`bedrock::callIf()`](https://andrisignorell.github.io/bedrock/reference/callIf.html).
 
 The construction follows Rousseeuw, Ruts and Tukey (1999):
 

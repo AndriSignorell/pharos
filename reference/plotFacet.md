@@ -117,7 +117,7 @@ plotFacet(
 - grid:
 
   controls the grid lines, evaluated by
-  [bedrock::callIf](https://andrisignorell.github.io/pharos/reference/callIf.html):
+  [bedrock::callIf](https://andrisignorell.github.io/bedrock/reference/callIf.html):
   `TRUE` (default) draws grid lines at the positions of
   [`graphics::axTicks()`](https://rdrr.io/r/graphics/axTicks.html) with
   default settings (`col = "grey85", lwd = 0.8`), `FALSE`/`NULL`/`NA`
@@ -204,7 +204,7 @@ are exactly equal in size.
 
 [graphics::layout](https://rdrr.io/r/graphics/layout.html),
 [titleRect](https://andrisignorell.github.io/pharos/reference/titleRect.md),
-[bedrock::callIf](https://andrisignorell.github.io/pharos/reference/callIf.html)
+[bedrock::callIf](https://andrisignorell.github.io/bedrock/reference/callIf.html)
 
 Other graphics.layout:
 [`abcCoords()`](https://andrisignorell.github.io/pharos/reference/abcCoords.md),

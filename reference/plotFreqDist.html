@@ -21,7 +21,7 @@ curves for both the histogram and the ECDF panel."><meta property="og:image" con
 
     <a class="navbar-brand me-2" href="../index.html">pharos</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.18</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.19</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -29,13 +29,7 @@ curves for both the histogram and the ECDF panel."><meta property="og:image" con
     </button>
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
-      <ul class="navbar-nav me-auto"><li class="nav-item dropdown">
-  <button class="nav-link dropdown-toggle" type="button" id="dropdown-" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true"><span class="fa fa-book"></span></button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-"><li><h6 class="dropdown-header" data-toc-skip>Documentation for version of package:</h6></li>
-    <li><a class="dropdown-item" href="https://andrisignorell.github.io/pharos/">Released</a></li>
-    <li><a class="dropdown-item" href="https://andrisignorell.github.io/pharos/dev/">In-development</a></li>
-  </ul></li>
-<li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
+      <ul class="navbar-nav me-auto"><li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-tutorials" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Tutorials</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-tutorials"><li><h6 class="dropdown-header" data-toc-skip>PDF:</h6></li>
@@ -111,9 +105,10 @@ of the histogram breaks, extended by 5% on both sides.</p></dd>
 
 <dt id="arg-heights">heights<a class="anchor" aria-label="anchor" href="#arg-heights"></a></dt>
 <dd><p>numeric vector of relative panel heights for
-<code><a href="https://rdrr.io/r/graphics/layout.html" class="external-link">layout()</a></code>: three values for histogram/boxplot/ecdf, two
-for histogram/boxplot or histogram/ecdf only. <code>NULL</code> (default)
-chooses automatically.</p></dd>
+<code><a href="https://rdrr.io/r/graphics/layout.html" class="external-link">layout()</a></code>, one for each panel drawn, in the order histogram,
+boxplot, ecdf. If three values are given, those of suppressed panels
+are ignored. A single panel always fills the whole figure. <code>NULL</code>
+(default) chooses automatically.</p></dd>
 
 
 <dt id="arg-hist">hist<a class="anchor" aria-label="anchor" href="#arg-hist"></a></dt>
@@ -204,7 +199,7 @@ drawing the plot.</p>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>Each plot component is controlled via a single argument accepting
-<code><a href="https://andrisignorell.github.io/pharos/reference/callIf.html">bedrock::callIf()</a></code> semantics:</p><ul><li><p><code>TRUE</code>: draw with package defaults</p></li>
+<code><a href="https://andrisignorell.github.io/bedrock/reference/callIf.html" class="external-link">bedrock::callIf()</a></code> semantics:</p><ul><li><p><code>TRUE</code>: draw with package defaults</p></li>
 <li><p><code>FALSE</code>, <code>NULL</code>, or <code>NA</code>: suppress entirely</p></li>
 <li><p>a named list: draw with the given overrides merged into the defaults</p></li>
 </ul><p>Performance: for very large vectors (n &gt; 1e7) the density curve, ECDF,
@@ -260,20 +255,24 @@ For exploratory work on very large data, consider sampling first:
 <span class="r-plt img"><img src="plotFreqDist-4.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># the same for real data: tips cannot be negative</span></span></span>
-<span class="r-in"><span><span class="fu">plotFreqDist</span><span class="op">(</span><span class="fu">bedrock</span><span class="fu">::</span><span class="va"><a href="https://andrisignorell.github.io/pharos/reference/Pizza.html">Pizza</a></span><span class="op">$</span><span class="va">tip</span>, dens <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>bounds <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="cn">Inf</span><span class="op">)</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span><span class="fu">plotFreqDist</span><span class="op">(</span><span class="fu">bedrock</span><span class="fu">::</span><span class="va"><a href="https://andrisignorell.github.io/bedrock/reference/Pizza.html" class="external-link">Pizza</a></span><span class="op">$</span><span class="va">tip</span>, dens <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>bounds <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="cn">Inf</span><span class="op">)</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>             main <span class="op">=</span> <span class="st">"Pizza - tip"</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="plotFreqDist-5.png" alt="" width="700" height="433"></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># boxplot and ecdf only</span></span></span>
+<span class="r-in"><span><span class="fu">plotFreqDist</span><span class="op">(</span><span class="va">faithful</span><span class="op">$</span><span class="va">eruptions</span>, hist <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
+<span class="r-plt img"><img src="plotFreqDist-6.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># overlay a normal density curve</span></span></span>
 <span class="r-in"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">1000</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">plotFreqDist</span><span class="op">(</span><span class="va">x</span>, curve <span class="op">=</span> <span class="cn">TRUE</span>, boxplot <span class="op">=</span> <span class="cn">FALSE</span>, ecdf <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="plotFreqDist-6.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="plotFreqDist-7.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># compare with a t-distribution curve</span></span></span>
 <span class="r-in"><span><span class="fu">plotFreqDist</span><span class="op">(</span><span class="va">x</span>,</span></span>
 <span class="r-in"><span>  curve   <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>expr <span class="op">=</span> <span class="op">~</span> <span class="fu"><a href="https://rdrr.io/r/stats/TDist.html" class="external-link">dt</a></span><span class="op">(</span><span class="va">x</span>, df <span class="op">=</span> <span class="fl">2</span><span class="op">)</span>, col <span class="op">=</span> <span class="st">"darkgreen"</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>  boxplot <span class="op">=</span> <span class="cn">FALSE</span>, ecdf <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="plotFreqDist-7.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="plotFreqDist-8.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># overlay gamma distribution on both histogram and ECDF</span></span></span>
 <span class="r-in"><span><span class="va">ozone</span> <span class="op">&lt;-</span> <span class="va">airquality</span><span class="op">$</span><span class="va">Ozone</span></span></span>
@@ -286,7 +285,7 @@ For exploratory work on very large data, consider sampling first:
 <span class="r-in"><span>  curveEcdf  <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>expr <span class="op">=</span> <span class="op">~</span> <span class="fu"><a href="https://rdrr.io/r/stats/GammaDist.html" class="external-link">pgamma</a></span><span class="op">(</span><span class="va">x</span>, shape <span class="op">=</span> <span class="va">m</span><span class="op">^</span><span class="fl">2</span><span class="op">/</span><span class="va">v</span>, scale <span class="op">=</span> <span class="va">v</span><span class="op">/</span><span class="va">m</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>                    col <span class="op">=</span> <span class="st">"navajowhite3"</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>  main <span class="op">=</span> <span class="st">"Airquality - Ozone"</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="plotFreqDist-8.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="plotFreqDist-9.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>

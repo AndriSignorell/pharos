@@ -28,7 +28,7 @@ Invisibly returns `x`.
 ## See also
 
 [base::attr](https://rdrr.io/r/base/attr.html),
-[bedrock::label](https://andrisignorell.github.io/pharos/reference/label.html)
+[bedrock::label](https://andrisignorell.github.io/bedrock/reference/label.html)
 
 Other format:
 [`convUnit()`](https://andrisignorell.github.io/pharos/reference/convUnit.md),

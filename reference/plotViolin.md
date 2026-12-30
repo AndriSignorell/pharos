@@ -160,7 +160,7 @@ plotViolin(
   a formula of the form `y ~ group`, or `y ~ a:b` for the cells of
   several grouping variables. `y ~ a + b` is not accepted (unlike
   [`boxplot()`](https://rdrr.io/r/graphics/boxplot.html)), see
-  [`bedrock::resolveFormula()`](https://andrisignorell.github.io/pharos/reference/resolveFormula.html).
+  [`bedrock::resolveFormula()`](https://andrisignorell.github.io/bedrock/reference/resolveFormula.html).
 
 - data:
 
@@ -190,7 +190,7 @@ quantile lines can be added.
 Graphical elements such as the boxplot overlay and grid are controlled
 via a flexible interface using `TRUE`, `FALSE`, `NA`, or `list(...)` and
 are evaluated using
-[`bedrock::callIf()`](https://andrisignorell.github.io/pharos/reference/callIf.html).
+[`bedrock::callIf()`](https://andrisignorell.github.io/bedrock/reference/callIf.html).
 
 ## Data Handling
 

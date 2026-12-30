@@ -154,7 +154,7 @@ plotDensBox(
 
   a formula of the form `y ~ group`, or `y ~ a:b` for the cells of
   several grouping variables. `y ~ a + b` is not accepted, see
-  [`bedrock::resolveFormula()`](https://andrisignorell.github.io/pharos/reference/resolveFormula.html).
+  [`bedrock::resolveFormula()`](https://andrisignorell.github.io/bedrock/reference/resolveFormula.html).
 
 - data:
 
@@ -183,7 +183,7 @@ top and a horizontal boxplot below. When a grouping variable is
 provided, densities and boxplots are drawn for each group.
 
 Optional plot components are controlled using
-[`bedrock::callIf()`](https://andrisignorell.github.io/pharos/reference/callIf.html)
+[`bedrock::callIf()`](https://andrisignorell.github.io/bedrock/reference/callIf.html)
 semantics:
 
 - `TRUE`: draw with defaults
@@ -196,7 +196,7 @@ semantics:
 
 [`stats::density()`](https://rdrr.io/r/stats/density.html),
 [`graphics::boxplot()`](https://rdrr.io/r/graphics/boxplot.html),
-[`bedrock::callIf()`](https://andrisignorell.github.io/pharos/reference/callIf.html)
+[`bedrock::callIf()`](https://andrisignorell.github.io/bedrock/reference/callIf.html)
 
 Other plot.univariate:
 [`plotArea()`](https://andrisignorell.github.io/pharos/reference/plotArea.md),

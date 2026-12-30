@@ -149,7 +149,7 @@ plotRidge(
 
   a formula of the form `y ~ group`, or `y ~ a:b` for the cells of
   several grouping variables. `y ~ a + b` is not accepted, see
-  [`bedrock::resolveFormula()`](https://andrisignorell.github.io/pharos/reference/resolveFormula.html).
+  [`bedrock::resolveFormula()`](https://andrisignorell.github.io/bedrock/reference/resolveFormula.html).
 
 - data:
 

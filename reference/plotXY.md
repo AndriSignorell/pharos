@@ -220,7 +220,7 @@ Invisibly returns `NULL`.
 ## Details
 
 Optional plot components (`grid`, `box`, `lm`, `loess`, `legend`) follow
-[`bedrock::callIf()`](https://andrisignorell.github.io/pharos/reference/callIf.html)
+[`bedrock::callIf()`](https://andrisignorell.github.io/bedrock/reference/callIf.html)
 semantics:
 
 - `TRUE`: draw with defaults
@@ -242,7 +242,7 @@ theme section) that doesn't override `col` explicitly.
 [`graphics::plot()`](https://rdrr.io/r/graphics/plot.default.html),
 [`stats::lm()`](https://rdrr.io/r/stats/lm.html),
 [`stats::loess()`](https://rdrr.io/r/stats/loess.html),
-[`bedrock::callIf()`](https://andrisignorell.github.io/pharos/reference/callIf.html)
+[`bedrock::callIf()`](https://andrisignorell.github.io/bedrock/reference/callIf.html)
 
 Other plot.bivariate:
 [`plotAssoc()`](https://andrisignorell.github.io/pharos/reference/plotAssoc.md),

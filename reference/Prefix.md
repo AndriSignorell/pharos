@@ -36,6 +36,11 @@ A `data.frame` with 20 rows and 3 columns:
 A `data.frame` as described under *Format*; the object is a constant,
 not a function.
 
+## See also
+
+[`convUnit()`](https://andrisignorell.github.io/pharos/reference/convUnit.md),
+[Units](https://andrisignorell.github.io/pharos/reference/Units.md)
+
 ## Examples
 
 ``` r

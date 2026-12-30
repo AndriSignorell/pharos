@@ -563,6 +563,8 @@ Formatting of values and confidence intervals, units, and table helpers.
   : Export a Plot to Graphics Files
 - [`outDir()`](https://andrisignorell.github.io/pharos/reference/outDir.md)
   : Construct a Path in the Output Directory
+- [`Units`](https://andrisignorell.github.io/pharos/reference/Units.md)
+  : Unit Conversion Factors
 
 ## Strings
 

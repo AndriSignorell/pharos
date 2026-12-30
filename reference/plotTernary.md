@@ -98,7 +98,7 @@ they are automatically normalized with a warning.
 
 Graphical elements such as grids are controlled via the unified plot
 design system using
-[`bedrock::callIf()`](https://andrisignorell.github.io/pharos/reference/callIf.html)
+[`bedrock::callIf()`](https://andrisignorell.github.io/bedrock/reference/callIf.html)
 and `.theme()`.
 
 ## See also

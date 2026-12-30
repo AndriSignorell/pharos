@@ -172,7 +172,7 @@ with the reverse profile and identical AUC.
 
 Optional plot components (`grid`, `box`, `baseline`, `perfect`,
 `legend`) follow
-[`bedrock::callIf()`](https://andrisignorell.github.io/pharos/reference/callIf.html)
+[`bedrock::callIf()`](https://andrisignorell.github.io/bedrock/reference/callIf.html)
 semantics:
 
 - `TRUE`: draw with defaults
@@ -193,7 +193,7 @@ set it via the `nBins` argument of `alloy::lift()`.
 
 `alloy::lift()`, `alloy::roc()`,
 [`plotECDF()`](https://andrisignorell.github.io/pharos/reference/plotECDF.md),
-[`bedrock::callIf()`](https://andrisignorell.github.io/pharos/reference/callIf.html),
+[`bedrock::callIf()`](https://andrisignorell.github.io/bedrock/reference/callIf.html),
 [theme](https://andrisignorell.github.io/pharos/reference/theme.md)
 
 Other plot.special:

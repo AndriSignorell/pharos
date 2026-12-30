@@ -56,9 +56,10 @@ plotFreqDist(
 - heights:
 
   numeric vector of relative panel heights for
-  [`layout()`](https://rdrr.io/r/graphics/layout.html): three values for
-  histogram/boxplot/ecdf, two for histogram/boxplot or histogram/ecdf
-  only. `NULL` (default) chooses automatically.
+  [`layout()`](https://rdrr.io/r/graphics/layout.html), one for each
+  panel drawn, in the order histogram, boxplot, ecdf. If three values
+  are given, those of suppressed panels are ignored. A single panel
+  always fills the whole figure. `NULL` (default) chooses automatically.
 
 - hist:
 
@@ -150,7 +151,7 @@ drawing the plot.
 ## Details
 
 Each plot component is controlled via a single argument accepting
-[`bedrock::callIf()`](https://andrisignorell.github.io/pharos/reference/callIf.html)
+[`bedrock::callIf()`](https://andrisignorell.github.io/bedrock/reference/callIf.html)
 semantics:
 
 - `TRUE`: draw with package defaults
@@ -219,6 +220,10 @@ plotFreqDist(rexp(500), dens = list(bounds = c(0, Inf)))
 # the same for real data: tips cannot be negative
 plotFreqDist(bedrock::Pizza$tip, dens = list(bounds = c(0, Inf)),
              main = "Pizza - tip")
+
+
+# boxplot and ecdf only
+plotFreqDist(faithful$eruptions, hist = FALSE)
 
 
 # overlay a normal density curve

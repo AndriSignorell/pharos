@@ -15,7 +15,7 @@ SI-derived expansions, and graph-based conversion for non-SI units."><meta prope
 
     <a class="navbar-brand me-2" href="../index.html">pharos</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.18</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.19</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -23,13 +23,7 @@ SI-derived expansions, and graph-based conversion for non-SI units."><meta prope
     </button>
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
-      <ul class="navbar-nav me-auto"><li class="nav-item dropdown">
-  <button class="nav-link dropdown-toggle" type="button" id="dropdown-" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true"><span class="fa fa-book"></span></button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-"><li><h6 class="dropdown-header" data-toc-skip>Documentation for version of package:</h6></li>
-    <li><a class="dropdown-item" href="https://andrisignorell.github.io/pharos/">Released</a></li>
-    <li><a class="dropdown-item" href="https://andrisignorell.github.io/pharos/dev/">In-development</a></li>
-  </ul></li>
-<li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
+      <ul class="navbar-nav me-auto"><li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-tutorials" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Tutorials</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-tutorials"><li><h6 class="dropdown-header" data-toc-skip>PDF:</h6></li>
@@ -77,12 +71,12 @@ SI-derived expansions, and graph-based conversion for non-SI units.</p>
 
 <dt id="arg-prefix">prefix<a class="anchor" aria-label="anchor" href="#arg-prefix"></a></dt>
 <dd><p>data frame of SI prefixes with columns
-<code>abbr</code> and <code>mult</code>.</p></dd>
+<code>abbr</code> and <code>mult</code>. Defaults to <a href="Prefix.html">Prefix</a>.</p></dd>
 
 
 <dt id="arg-units">units<a class="anchor" aria-label="anchor" href="#arg-units"></a></dt>
 <dd><p>data frame of unit conversion factors with columns
-<code>from</code>, <code>to</code>, and <code>fact</code>.</p></dd>
+<code>from</code>, <code>to</code>, and <code>fact</code>. Defaults to <a href="Units.html">Units</a>.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -93,7 +87,7 @@ SI-derived expansions, and graph-based conversion for non-SI units.</p>
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>Supports:</p><ul><li><p>SI base units (m, kg, s, A, K, mol, cd)</p></li>
 <li><p>Derived units (N, Pa, J, W, Hz)</p></li>
-<li><p>Prefixes (k, m, µ, etc.)</p></li>
+<li><p>Prefixes (k, m, etc.; <code>u</code> for micro), see <a href="Prefix.html">Prefix</a></p></li>
 <li><p>Compound units (e.g. <code>"km/h"</code>, <code>"kg*m/s^2"</code>)</p></li>
 <li><p>Unit powers (e.g. <code>"m2"</code>, <code>"s^-1"</code>)</p></li>
 <li><p>Temperature conversion (C, F, K)</p></li>
@@ -105,13 +99,14 @@ SI-derived expansions, and graph-based conversion for non-SI units.</p>
 </ol><p>The function checks dimensional consistency before conversion.
 If units are not compatible, an error is thrown.</p>
 <p>For non-SI units (e.g. <code>"mi"</code>, <code>"bar"</code>), conversion
-paths are resolved via a graph representation of <code>Units</code>.</p>
+paths are resolved via a graph representation of <a href="Units.html">Units</a>.</p>
 <p>Temperature conversions are handled separately and do not use
 multiplicative scaling.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
-    <div class="dont-index"><p>Other format:
+    <div class="dont-index"><p><a href="Units.html">Units</a>, <a href="Prefix.html">Prefix</a></p>
+<p>Other format:
 <code><a href="fm.html">fm()</a></code>,
 <code><a href="fmCI.html">fmCI()</a></code>,
 <code><a href="print.Unit.html">print.Unit()</a></code>,
@@ -132,6 +127,29 @@ multiplicative scaling.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 77</span>
 <span class="r-in"><span><span class="fu">convUnit</span><span class="op">(</span><span class="fl">1</span>, <span class="st">"ml"</span>, <span class="st">"l"</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.001</span>
+<span class="r-in"><span><span class="fu">convUnit</span><span class="op">(</span><span class="fl">1</span>, <span class="st">"kWh"</span>, <span class="st">"MJ"</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 3.6</span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># the available units, and how to add one of your own</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">Units</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   from to         fact   uid</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1   Wh  J 3.600000e+03  Wh-J</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2  toe  J 4.186800e+10 toe-J</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3  cal  J 4.186800e+00 cal-J</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4   eV  J 1.602177e-19  eV-J</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5  ton  g 1.000000e+06 ton-g</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6   tn  g 1.000000e+06  tn-g</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                                               description</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1          watt-hour, 1 Wh = 3600 Ws = 3600 J = 0.0036 MJ</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 ton of oil equivalent (IEA), 1 toe = 10 Gcal = 41868 MJ</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3                           calorie (International Table)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4                                            electronvolt</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5                                              metric ton</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6                                              metric ton</span>
+<span class="r-in"><span><span class="va">myUnits</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind</a></span><span class="op">(</span><span class="va">Units</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"from"</span>, <span class="st">"to"</span>, <span class="st">"fact"</span><span class="op">)</span><span class="op">]</span>,</span></span>
+<span class="r-in"><span>                 <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>from <span class="op">=</span> <span class="st">"furlong"</span>, to <span class="op">=</span> <span class="st">"m"</span>, fact <span class="op">=</span> <span class="fl">201.168</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">convUnit</span><span class="op">(</span><span class="fl">1</span>, <span class="st">"mi"</span>, <span class="st">"furlong"</span>, units <span class="op">=</span> <span class="va">myUnits</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 8</span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>

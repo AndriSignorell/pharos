@@ -96,7 +96,7 @@ an object of class `c("html", "character")`
 
 ## See also
 
-[bedrock::appendEnum](https://andrisignorell.github.io/pharos/reference/appendEnum.html)
+[bedrock::appendEnum](https://andrisignorell.github.io/bedrock/reference/appendEnum.html)
 
 Other html:
 [`asFileLink()`](https://andrisignorell.github.io/pharos/reference/asFileLink.md),

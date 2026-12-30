@@ -225,7 +225,7 @@ See e.g.
   [`plotBar()`](https://andrisignorell.github.io/pharos/reference/plotBar.md)
   suppressing the axis-parallel grid direction via `nx`/`ny`), and
   dispatch via
-  [`bedrock::callIf()`](https://andrisignorell.github.io/pharos/reference/callIf.html).
+  [`bedrock::callIf()`](https://andrisignorell.github.io/bedrock/reference/callIf.html).
   **Not** used by every function that draws a grid or frame: a few
   ([`plotCor()`](https://andrisignorell.github.io/pharos/reference/plotCor.md),
   [`plotHeatmap()`](https://andrisignorell.github.io/pharos/reference/plotHeatmap.md),

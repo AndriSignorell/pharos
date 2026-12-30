@@ -85,7 +85,7 @@ Following an idea of Henk Harmsen <henk@carbonmetrics.com>
 ## See also
 
 [`hclust()`](https://rdrr.io/r/stats/hclust.html),
-[`bedrock::countCompCases()`](https://andrisignorell.github.io/pharos/reference/countCompCases.html)
+[`bedrock::countCompCases()`](https://andrisignorell.github.io/bedrock/reference/countCompCases.html)
 
 Other plot.special:
 [`plotBinaryTree()`](https://andrisignorell.github.io/pharos/reference/binaryTree.md),
