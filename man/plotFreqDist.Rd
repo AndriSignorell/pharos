@@ -37,9 +37,10 @@ in \code{main}, so this defaults to \code{""}.}
 of the histogram breaks, extended by 5\% on both sides.}
 
 \item{heights}{numeric vector of relative panel heights for
-\code{\link[=layout]{layout()}}: three values for histogram/boxplot/ecdf, two
-for histogram/boxplot or histogram/ecdf only. \code{NULL} (default)
-chooses automatically.}
+\code{\link[=layout]{layout()}}, one for each panel drawn, in the order histogram,
+boxplot, ecdf. If three values are given, those of suppressed panels
+are ignored. A single panel always fills the whole figure. \code{NULL}
+(default) chooses automatically.}
 
 \item{hist}{controls the histogram panel. \code{TRUE} (default) uses
 package defaults; \code{FALSE}/\code{NA} suppresses the panel
@@ -153,6 +154,9 @@ plotFreqDist(rexp(500), dens = list(bounds = c(0, Inf)))
 # the same for real data: tips cannot be negative
 plotFreqDist(bedrock::Pizza$tip, dens = list(bounds = c(0, Inf)),
              main = "Pizza - tip")
+
+# boxplot and ecdf only
+plotFreqDist(faithful$eruptions, hist = FALSE)
 
 # overlay a normal density curve
 x <- rnorm(1000)

@@ -34,6 +34,9 @@
   `"950 [820, 1.23e+03]"`). A Style in `fmt` (`style(fmt = "%")`, also with
   its own `sigDigits`) is treated like the direct arguments.
 
+- `Units`, the conversion factors used by `convUnit()`, is exported and
+  documented alongside `Prefix`, so that the available units can be looked up
+  and extended (`convUnit(..., units = )`).
 - Axis specification `xax`/`yax` throughout: `plotLines()`, `plotArea()`,
   `plotXY()`, `plotBox()`, `plotViolin()`, `plotDensBox()`, `plotECDF()`,
   `plotLift()`, `plotMiss()`, `plotRidge()`, `plotFacet()`,
@@ -54,6 +57,19 @@
 
 ## Bug fixes
 
+- `plotFreqDist()` without the histogram left the lower part of the figure
+  empty and cut off the ECDF, as the layout kept a row for the suppressed
+  panel. The panels drawn now share the whole height, and `heights` refers to
+  them. Suppressing all panels is an error.
+- `convUnit()` never returned for energy units (`convUnit(1, "Wh", "J")`),
+  as the path search did not stop once all reachable units were visited, and
+  rejected prefixed derived units (`"kN"`, `"kJ"`, `"hPa"`, `"MW"`) as not
+  dimensionally compatible.
+- Several factors used by `convUnit()` were wrong or rounded: the yard is
+  0.9144 m (was 0.914), the ton of oil equivalent 41.868 GJ as defined by the
+  IEA (was 35 GJ), and the remaining ones now carry their exact definitions.
+  Conversions among non-reference units are calculated from these, so 1 yd is
+  exactly 3 ft and 1 gal exactly 128 fl oz.
 - `plot()` of a one-dimensional `Desc.table` failed with "'length.out' must
   be a finite number"; it now draws `plotCatDist()`.
 - `plotCatDist()` drew its grid lines off the axis ticks and warned that

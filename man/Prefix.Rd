@@ -32,4 +32,7 @@ lookup table by \code{\link{convUnit}} and for SI-prefix formatting in
 Prefix
 Prefix[Prefix$abbr == "k", ]
 }
+\seealso{
+\code{\link[=convUnit]{convUnit()}}, \link{Units}
+}
 \keyword{datasets}

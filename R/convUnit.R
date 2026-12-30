@@ -8,7 +8,7 @@
 #' \itemize{
 #'   \item SI base units (m, kg, s, A, K, mol, cd)
 #'   \item Derived units (N, Pa, J, W, Hz)
-#'   \item Prefixes (k, m, µ, etc.)
+#'   \item Prefixes (k, m, etc.; `u` for micro), see [Prefix]
 #'   \item Compound units (e.g. `"km/h"`, `"kg*m/s^2"`)
 #'   \item Unit powers (e.g. `"m2"`, `"s^-1"`)
 #'   \item Temperature conversion (C, F, K)
@@ -27,9 +27,9 @@
 #' @param from character string specifying the source unit.
 #' @param to character string specifying the target unit.
 #' @param prefix data frame of SI prefixes with columns
-#'   `abbr` and `mult`.
+#'   `abbr` and `mult`. Defaults to [Prefix].
 #' @param units data frame of unit conversion factors with columns
-#'   `from`, `to`, and `fact`.
+#'   `from`, `to`, and `fact`. Defaults to [Units].
 #'
 #' @return Numeric value(s) converted to the target unit.
 #'
@@ -38,7 +38,7 @@
 #' If units are not compatible, an error is thrown.
 #'
 #' For non-SI units (e.g. `"mi"`, `"bar"`), conversion
-#' paths are resolved via a graph representation of `Units`.
+#' paths are resolved via a graph representation of [Units].
 #'
 #' Temperature conversions are handled separately and do not use
 #' multiplicative scaling.
@@ -50,7 +50,15 @@
 #' convUnit(1, "Pa", "N/m^2")
 #' convUnit(25, "C", "F")
 #' convUnit(1, "ml", "l")
+#' convUnit(1, "kWh", "MJ")
 #'
+#' # the available units, and how to add one of your own
+#' head(Units)
+#' myUnits <- rbind(Units[c("from", "to", "fact")],
+#'                  data.frame(from = "furlong", to = "m", fact = 201.168))
+#' convUnit(1, "mi", "furlong", units = myUnits)
+#'
+#' @seealso [Units], [Prefix]
 #' @family format
 #' @concept unit-conversion
 #' @concept symbolic-units
@@ -133,8 +141,10 @@ convUnit <- local({
     visited <- setNames(rep(FALSE, length(nodes)), nodes)
     dist[from] <- 0
     repeat {
-      cur <- names(which.min(ifelse(visited, Inf, dist)))
-      if (length(cur)==0 || is.infinite(dist[cur])) break
+      # nearest unvisited node; none left means that 'to' is not reachable
+      open <- dist[!visited & is.finite(dist)]
+      if (length(open) == 0) break
+      cur <- names(which.min(open))
       if (cur == to) break
       visited[cur] <- TRUE
       idx <- which(edges$from == cur)
@@ -278,6 +288,17 @@ convUnit <- local({
     }
     
     # ---------------------------
+    # dimension of a symbol, derived ones (Pa, N, J, W, Hz) via their expr
+    # ---------------------------
+    base_dim <- function(base) {
+      def <- sym_defs[[base]]
+      if (!is.null(def$dim)) return(def$dim)
+      if (!exists(def$expr, envir = expr_cache, inherits = FALSE))
+        expr_cache[[def$expr]] <- eval_unit(def$expr)$dim
+      expr_cache[[def$expr]]
+    }
+    
+    # ---------------------------
     # unit evaluation
     # ---------------------------
     eval_unit <- function(u) {
@@ -301,7 +322,7 @@ convUnit <- local({
           pow  <- sp$pow * sign
           
           if (base %in% names(sym_defs)) {
-            d <- sym_defs[[base]]$dim %||% zero_dim()
+            d <- base_dim(base)
             total_dim  <<- add_dim(total_dim, mul_dim(d, pow))
           }
           
@@ -327,19 +348,7 @@ convUnit <- local({
             base_t  <- sp_t$unit
             
             pow_t   <- sp_t$pow
-            d_t <- sym_defs[[base_t]]$dim
-            if (is.null(d_t)) {
-              # derived (expr): Pa, N, J, W, Hz
-              expr <- sym_defs[[base_t]]$expr
-              
-              if (exists(expr, envir = expr_cache, inherits = FALSE)) {
-                d_t <- expr_cache[[expr]]
-              } else {
-                d_t <- eval_unit(expr)$dim
-                expr_cache[[expr]] <- d_t
-              }
-              
-            }
+            d_t     <- base_dim(base_t)
             target_dim <- mul_dim(d_t, pow_t)
             total_dim  <<- add_dim(total_dim, mul_dim(target_dim, pow))
             

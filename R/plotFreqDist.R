@@ -33,9 +33,10 @@
 #'   of the histogram breaks, extended by 5% on both sides.
 #'
 #' @param heights numeric vector of relative panel heights for
-#'   [layout()]: three values for histogram/boxplot/ecdf, two
-#'   for histogram/boxplot or histogram/ecdf only. `NULL` (default)
-#'   chooses automatically.
+#'   [layout()], one for each panel drawn, in the order histogram,
+#'   boxplot, ecdf. If three values are given, those of suppressed panels
+#'   are ignored. A single panel always fills the whole figure. `NULL`
+#'   (default) chooses automatically.
 #'
 #' @param hist controls the histogram panel. `TRUE` (default) uses
 #'   package defaults; `FALSE`/`NA` suppresses the panel
@@ -124,6 +125,9 @@
 #' # the same for real data: tips cannot be negative
 #' plotFreqDist(bedrock::Pizza$tip, dens = list(bounds = c(0, Inf)),
 #'              main = "Pizza - tip")
+#'
+#' # boxplot and ecdf only
+#' plotFreqDist(faithful$eruptions, hist = FALSE)
 #'
 #' # overlay a normal density curve
 #' x <- rnorm(1000)
@@ -331,22 +335,31 @@ plotFreqDist <- function(x,
       hist_args$xaxt <- hist_args$xaxt %||%
         (if (add.boxplot || add.ecdf) "n" else "s")
     
+    # the panels actually drawn, top to bottom; the layout has one row for
+    # each of them, a suppressed panel must not leave an empty row
+    panels  <- c(hist = add.hist, boxplot = add.boxplot, ecdf = add.ecdf)
+    nPanels <- sum(panels)
+    
+    if (nPanels == 0L)
+      stop("nothing to plot: 'hist', 'boxplot' and 'ecdf' are all suppressed",
+           call. = FALSE)
+    
     if (is.null(heights)) {
-      if (add.boxplot) {
-        heights <- if (add.ecdf) c(1.8, 0.6, 1.4) else c(2, 1.4)
-      } else if (add.ecdf) {
-        heights <- c(2, 1.4)
-      }
+      heights <- if (nPanels == 3L) c(1.8, 0.6, 1.4)
+                 else if (add.hist) c(2, 1.4)
+                 else               c(1, 1.8)
+    } else if (length(heights) == 3L) {
+      heights <- heights[panels]
+    } else if (nPanels > 1L && length(heights) != nPanels) {
+      stop(gettextf("'heights' must have %d values, one for each panel drawn",
+                    nPanels), call. = FALSE)
     }
 
     # layout() rescales cex the same way mfrow does; snapshot all cex
     # settings here and restore them right after
     ppp <- par()[grep("cex", names(par()))]
-    if (add.ecdf && add.boxplot) {
-      layout(matrix(1:3, nrow = 3), heights = heights)
-    } else if (add.ecdf || add.boxplot) {
-      layout(matrix(1:2, nrow = 2), heights = heights[1:2])
-    }
+    if (nPanels > 1L)
+      layout(matrix(seq_len(nPanels), ncol = 1L), heights = heights)
     par(ppp)
 
     if (add.boxplot) {
@@ -519,7 +532,9 @@ plotFreqDist <- function(x,
       # =======================================================================
       
       if (add.boxplot) {
-        par(mar = c(if (add.ecdf) 0 else 5.1, 4.1, 0, 2.1))
+        # the topmost panel needs a top margin
+        par(mar = c(if (add.ecdf) 0 else if (add.hist || has_xlab) 5.1 else 3.1,
+                    4.1, if (add.hist) 0 else 2.1, 2.1))
         
         boxplot_args$xaxt <- boxplot_args$xaxt %||%
           (if (add.ecdf) "n" else "s")
@@ -571,7 +586,8 @@ plotFreqDist <- function(x,
         # mar passed explicitly to plotECDF() - it has its own
         # .applyParFromDots() call that would otherwise apply its own
         # left=5 default, misaligning the y-axis with the panels above
-        ecdf_args$mar <- c(3.1 + (if (has_xlab) 2 else 0), 4.1, 0, 2.1)
+        ecdf_args$mar <- c(3.1 + (if (has_xlab) 2 else 0), 4.1,
+                           if (add.hist || add.boxplot) 0 else 2.1, 2.1)
         ecdf_args$box <- FALSE
         
         ecdf_args$xlab <- xlab   # set directly - plotECDF() restores its own

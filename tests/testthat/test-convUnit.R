@@ -105,3 +105,45 @@ test_that("unknown unit throws error", {
 })
 
 
+test_that("prefixes work with derived units", {
+  expect_equal(convUnit(1, "kN", "N"), 1000)
+  expect_equal(convUnit(1, "J", "kJ"), 0.001)
+  expect_equal(convUnit(1013.25, "hPa", "atm"), 1)
+  expect_equal(convUnit(1, "kN*m", "kJ"), 1)
+  expect_error(convUnit(1, "kN", "kJ"), "dimensionally")
+})
+
+test_that("energy units are converted", {
+  # used to loop endlessly
+  expect_equal(convUnit(1, "Wh", "J"), 3600)
+  expect_equal(convUnit(1, "kWh", "MJ"), 3.6)
+  expect_equal(convUnit(1, "toe", "MWh"), 11.63)
+  expect_equal(convUnit(1, "toe", "cal"), 1e10)
+})
+
+test_that("Units holds the defining relations", {
+  expect_equal(convUnit(1, "yd", "ft"), 3)
+  expect_equal(convUnit(1, "ft", "in"), 12)
+  expect_equal(convUnit(1, "mi", "yd"), 1760)
+  expect_equal(convUnit(1, "lb", "oz"), 16)
+  expect_equal(convUnit(1, "gal", "fl oz"), 128)
+  expect_equal(convUnit(1, "a", "w"), 365.25 / 7)
+  expect_equal(convUnit(1, "psi", "Pa"), 0.45359237 * 9.80665 / 0.0254^2)
+})
+
+test_that("Units is exported and consistent", {
+  expect_true(all(c("Units", "Prefix") %in% getNamespaceExports("pharos")))
+  expect_identical(dim(Units), c(86L, 5L))
+  expect_false(anyDuplicated(Units$uid) > 0)
+
+  # every tabulated factor agrees with the conversion via SI units
+  expect_equal(mapply(function(f, t) convUnit(1, f, t), Units$from, Units$to,
+                      USE.NAMES = FALSE),
+               Units$fact)
+})
+
+test_that("own units can be added", {
+  own <- rbind(Units[c("from", "to", "fact")],
+               data.frame(from = "furlong", to = "m", fact = 201.168))
+  expect_equal(convUnit(1, "mi", "furlong", units = own), 8)
+})

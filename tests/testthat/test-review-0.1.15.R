@@ -141,10 +141,19 @@ test_that("09 clustering preserves a one-column matrix", {
 test_that("10 single-row stacked bars support connectors", {
   expect_no_error(ph_plot(plotBar(matrix(1:3,1),connLines=TRUE)))
 })
+
+
 test_that("11 finite values survive fixed-point rounding", {
-  s <- as.character(fm(1e308,sci=400,digits=2,decMark=".",bigMark=""))
-  expect_equal(suppressWarnings(as.numeric(s)),1e308)
+  s <- as.character(fm(1e308, sci = 400, digits = 2, decMark = ".", bigMark = ""))
+  # compare the string itself: as.numeric() overflows on platforms where
+  # long double == double (macOS arm64), since R_strtod accumulates the
+  # decimals before rescaling. Digits beyond double precision depend on the
+  # C library (sprintf() on Windows deviates), so only the leading 16 digits
+  # and the length (309 integer digits) are tested
+  expect_match(s, "^10{15}[0-9]+[.]00$")
+  expect_identical(nchar(s), 312L)
 })
+
 test_that("07 graphics margins do not migrate across devices", {
   ph_plot({
     par(mar=c(3,3,3,3))

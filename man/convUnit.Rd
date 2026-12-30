@@ -14,10 +14,10 @@ convUnit(x, from, to, prefix = NULL, units = NULL)
 \item{to}{character string specifying the target unit.}
 
 \item{prefix}{data frame of SI prefixes with columns
-\code{abbr} and \code{mult}.}
+\code{abbr} and \code{mult}. Defaults to \link{Prefix}.}
 
 \item{units}{data frame of unit conversion factors with columns
-\code{from}, \code{to}, and \code{fact}.}
+\code{from}, \code{to}, and \code{fact}. Defaults to \link{Units}.}
 }
 \value{
 Numeric value(s) converted to the target unit.
@@ -31,7 +31,7 @@ Supports:
 \itemize{
 \item SI base units (m, kg, s, A, K, mol, cd)
 \item Derived units (N, Pa, J, W, Hz)
-\item Prefixes (k, m, µ, etc.)
+\item Prefixes (k, m, etc.; \code{u} for micro), see \link{Prefix}
 \item Compound units (e.g. \code{"km/h"}, \code{"kg*m/s^2"})
 \item Unit powers (e.g. \code{"m2"}, \code{"s^-1"})
 \item Temperature conversion (C, F, K)
@@ -50,7 +50,7 @@ The function checks dimensional consistency before conversion.
 If units are not compatible, an error is thrown.
 
 For non-SI units (e.g. \code{"mi"}, \code{"bar"}), conversion
-paths are resolved via a graph representation of \code{Units}.
+paths are resolved via a graph representation of \link{Units}.
 
 Temperature conversions are handled separately and do not use
 multiplicative scaling.
@@ -62,9 +62,18 @@ convUnit(1, "N", "kg*m/s^2")
 convUnit(1, "Pa", "N/m^2")
 convUnit(25, "C", "F")
 convUnit(1, "ml", "l")
+convUnit(1, "kWh", "MJ")
+
+# the available units, and how to add one of your own
+head(Units)
+myUnits <- rbind(Units[c("from", "to", "fact")],
+                 data.frame(from = "furlong", to = "m", fact = 201.168))
+convUnit(1, "mi", "furlong", units = myUnits)
 
 }
 \seealso{
+\link{Units}, \link{Prefix}
+
 Other format:
 \code{\link[=fm]{fm()}},
 \code{\link[=fmCI]{fmCI()}},

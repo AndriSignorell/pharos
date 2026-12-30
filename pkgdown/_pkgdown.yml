@@ -21,14 +21,6 @@ navbar:
     left:  [version, home, reference, articles, news]
     right: [github]
   components:
-    version:
-      icon: fa-book
-      menu:
-      - text: "Documentation for version of package:"
-      - text: Released
-        href: https://andrisignorell.github.io/pharos/
-      - text: In-development
-        href: https://andrisignorell.github.io/pharos/dev/
     articles:
       text: Tutorials
       menu:
@@ -203,6 +195,8 @@ reference:
   - constants
   - exportPlot
   - outDir
+  - Units
+  - Prefix
 
 - title: Strings
   desc: >
