@@ -144,6 +144,9 @@ boxedText.default <- function(
   
   n <- attr(pars, "maxdim")
   
+  # the text is clipped like its box
+  xpd <- list(...)$xpd %||% par("xpd")
+  
   # adj wie text.default behandeln
   if (length(adj) == 1)
     adj <- c(adj, 0.5)
@@ -163,6 +166,17 @@ boxedText.default <- function(
     # --- Mittelpunkt in Inches (log-stabil) ---
     xi_in <- grconvertX(xi, from = "user", to = "inches")
     yi_in <- grconvertY(yi, from = "user", to = "inches")
+    
+    # --- pos overrides adj; resolved here, so that the box moves as well ---
+    if (!is.null(pos)) {
+      p     <- rep_len(pos, n)[i]
+      shift <- offset * par("cin")[2L] * par("cex") * pars$cex[i]
+      adj   <- switch(p, c(0.5, 1), c(1, 0.5), c(0.5, 0), c(0, 0.5))
+      xi_in <- xi_in + switch(p, 0, -shift, 0, shift)
+      yi_in <- yi_in + switch(p, -shift, 0, shift, 0)
+      xi    <- grconvertX(xi_in, from = "inches", to = "user")
+      yi    <- grconvertY(yi_in, from = "inches", to = "user")
+    }
     
     # --- Textdimensionen in Inches ---
     w_in <- strwidth(lab,
@@ -222,13 +236,12 @@ boxedText.default <- function(
       xi, yi,
       labels = lab,
       adj    = adj,
-      pos    = pos,
-      offset = offset,
       vfont  = vfont,
       cex    = pars$cex[i],
       col    = pars$col[i],
       font   = pars$font[i],
-      srt    = pars$srt[i]
+      srt    = pars$srt[i],
+      xpd    = xpd
     )
   }
   

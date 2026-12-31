@@ -16,7 +16,7 @@
 #'   suppress it and compact the top margin; any other string is used
 #'   as given.
 #' @param xlim numeric vector of length 2. x-axis limits passed to
-#'   [curve()].
+#'   [curve()]. `NULL` (default) uses the range of `breaks`.
 #' @param col color(s) for the shaded areas. Recycled if shorter than the
 #'   number of areas. Defaults to the "helsana" palette.
 #' @param density density of shading lines passed to [shade()].
@@ -132,6 +132,9 @@ plotProbDist <- function(
     if (!is.function(FUN))
       stop("'FUN' must be a function, e.g. function(x) dnorm(x)",
            call. = FALSE)
+    
+    if (is.null(xlim))
+      xlim <- range(breaks)
 
     if (is.null(col))
       col <- pal("helsana")[1:length(breaks)]

@@ -23,7 +23,8 @@ plotDens2D(
 \arguments{
 \item{x}{numeric vector of x-coordinates.}
 
-\item{y}{numeric vector of y-coordinates. Must have the same length as \code{x}.}
+\item{y}{numeric vector of y-coordinates. Must have the same length as \code{x}.
+Pairs with missing or infinite values are left out.}
 
 \item{main}{optional main title of the plot.}
 

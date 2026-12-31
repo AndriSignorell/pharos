@@ -21,7 +21,7 @@
   cband = FALSE,
   trend = FALSE,
   showText = TRUE,
-  stamp = NULL,
+  stamp = .useTheme,
   ...
 )
 }
@@ -47,7 +47,7 @@ taken as the format of the tick labels, \code{yax = "\%"} is short for
 
 \item{pch}{plotting symbol.}
 
-\item{col}{point colour.}
+\item{col}{point colour. \code{NULL} (default) uses \code{par("col")}.}
 
 \item{grid}{logical; draw a background grid.}
 
@@ -62,7 +62,9 @@ differences versus means.}
 
 \item{showText}{logical; annotate bias and limits.}
 
-\item{stamp}{optional plot stamp.}
+\item{stamp}{controls the corner stamp. \code{.useTheme} (default)
+resolves to \code{getTheme()$stamp}. \code{TRUE}/\code{FALSE}/\code{NULL}, a string, or a
+named list for \code{\link[=stamp]{stamp()}}.}
 
 \item{...}{further arguments passed to \code{plot()}.}
 }

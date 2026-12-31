@@ -20,12 +20,12 @@
 #' between `left` and `right`. Internally, it constructs a pattern
 #' of the form:
 #' \itemize{
-#'   \item greedy: `left (.*) right`
-#'   \item non-greedy: `left (.*?) right`
+#'   \item greedy: `(?:left)(.*)(?:right)`
+#'   \item non-greedy: `(?:left)(.*?)(?:right)`
 #' }
+#' `left` and `right` may contain alternations and capture groups of their own.
 #'
-#' Extraction is performed using [stringi::stri_match_first_regex()],
-#' which returns the first captured group.
+#' Extraction is performed using [stringi::stri_match_first_regex()].
 #'
 #' @seealso [stringi::stri_match_first_regex()],
 #'   [strExtract()]
@@ -38,6 +38,9 @@
 #'
 #' # greedy
 #' strExtractBetween("a[1]b[2]c", "\\[", "\\]", greedy = TRUE)
+#'
+#' # alternative delimiters
+#' strExtractBetween(c("ID:123;", "NR:456;"), "ID:|NR:", ";")
 #'
 
 
@@ -52,13 +55,18 @@
 #' @export
 strExtractBetween <- function(x, left, right, greedy = FALSE) {
   
-  pattern <- if (greedy) {
-    paste0(left, "(.*)", right)
-  } else {
-    paste0(left, "(.*?)", right)
-  }
+  # the delimiters are grouped, so that an alternation in them ("a|b") does not
+  # spread over the whole pattern
+  pattern <- paste0("(?:", left, ")", if (greedy) "(.*)" else "(.*?)",
+                    "(?:", right, ")")
   
-  res <- stringi::stri_match_first_regex(x, pattern)[,2]
+  # the content follows the capture groups contained in 'left'
+  nGroups <- vapply(left, function(z)
+    ncol(stringi::stri_match_first_regex("", z)) - 1L, integer(1L))
+  
+  res <- stringi::stri_match_first_regex(x, pattern)
+  res <- res[cbind(seq_len(nrow(res)),
+                   rep(nGroups + 2L, length.out = nrow(res)))]
   
   res[is.na(res)] <- NA_character_
   res

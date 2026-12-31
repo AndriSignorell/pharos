@@ -125,9 +125,9 @@ height, as the strip space is reserved separately in the layout.
 \details{
 The available device area inside the outer margins is partitioned with
 \code{\link[=layout]{layout()}} such that all plot regions have exactly the same
-size in inches. The horizontal gap between two adjacent columns is
-\code{horiz} margin lines, the vertical gap between two adjacent rows is
-\code{vert} lines. Since margin lines have the same physical size in
+size in inches, also after the device has been resized. The horizontal gap
+between two adjacent columns is \code{horiz} margin lines, the vertical gap
+between two adjacent rows is \code{vert} lines. Since margin lines have the same physical size in
 both directions, \code{horiz == vert} yields visually equal gaps.
 }
 \section{Bound and free scales}{
@@ -135,6 +135,8 @@ both directions, \code{horiz == vert} yields visually equal gaps.
 By default all panels share one coordinate system, and the axes are
 drawn on the outer panels only - the arrangement that makes small
 multiples comparable at a glance.
+If there are fewer samples than panels, the x-axis is drawn below the last
+panel of each column.
 
 Passing \code{xlim = "free"} - or a list of limits, for control over
 the individual panels - frees that dimension:

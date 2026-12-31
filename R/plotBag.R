@@ -235,7 +235,7 @@ plotBag.default <- function(
 
   # --- STRUCTURE --------------------------------------------------
   factor = 3,
-  eps = 1e-8,
+  eps = 10^-8,
   dither = FALSE,
 
   # --- STYLE (object-oriented) -----------------------------------

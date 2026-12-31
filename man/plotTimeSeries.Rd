@@ -14,7 +14,8 @@ plotTimeSeries(
 )
 }
 \arguments{
-\item{x}{univariate time series.}
+\item{x}{univariate time series. Missing values are allowed; the
+autocorrelations are then based on the complete pairs, see \code{\link[stats:acf]{stats::acf()}}.}
 
 \item{main}{an overall title for the plot}
 

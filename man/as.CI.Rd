@@ -69,9 +69,13 @@ limits; their names can be specified with \code{estimate},
 \code{c(est, lci, uci)}
 \item an array-like result from \code{\link[=tapply]{tapply()}} in which every cell
 contains \code{c(est, lci, uci)}; its dimensions are converted to
-grouping variables
+the grouping variables \code{group1}, \code{group2}, ..., and empty cells to rows
+of \code{NA}s
 \item an existing \code{"CI"} object, which is returned unchanged
 }
+
+Values, resp. matrix columns, that are completely named \code{est}, \code{lci} and
+\code{uci} are taken by name, all others by position.
 
 The standardized object can be passed directly to \code{\link[=plotDot]{plotDot()}} to
 display the estimates and their confidence intervals. This is particularly

@@ -96,45 +96,32 @@ abcCoords <- function(x       = "topleft",
   if (is.null(cex))
     cex <- par("cex")
   
-  # --- coordinate limits of the requested region ----------------------
-  if (region %in% c("figure", "device")) {
-    
-    ds   <- dev.size("in")
-    xlim <- grconvertX(c(0, ds[1L]), from = "in", to = "user")
-    ylim <- grconvertY(c(0, ds[2L]), from = "in", to = "user")
-    
-    if (region == "figure") {
-      fig  <- par("fig")
-      dx   <- xlim[2L] - xlim[1L]
-      dy   <- ylim[2L] - ylim[1L]
-      xlim <- xlim[1L] + dx * fig[1L:2L]
-      ylim <- ylim[1L] + dy * fig[3L:4L]
-    }
-    
-  } else {
-    usr  <- par("usr")
-    xlim <- usr[1L:2L]
-    ylim <- usr[3L:4L]
-  }
+  # --- position in inches ----------------------------------------------
+  # everything is determined in inches and converted at the end, which holds
+  # for logarithmic axes as well
   
-  # --- inset in user coordinates --------------------------------------
+  from <- switch(region, plot = "npc", figure = "nfc", device = "ndc")
+  xlim <- grconvertX(0:1, from = from, to = "inches")
+  ylim <- grconvertY(0:1, from = from, to = "inches")
+  
   inset  <- rep(inset, length.out = 2L)
-  insetx <- inset[1L] * strwidth ("M", cex = cex, units = "user")
-  insety <- inset[2L] * strheight("M", cex = cex, units = "user")
+  insetx <- inset[1L] * strwidth ("M", cex = cex, units = "inches")
+  insety <- inset[2L] * strheight("M", cex = cex, units = "inches")
   
-  # --- anchor x --------------------------------------------------------
   x1 <- switch(pos,
                bottomright = , topright = , right  = xlim[2L] - insetx,
                bottomleft  = , topleft  = , left   = xlim[1L] + insetx,
-               bottom      = , top      = , center = (xlim[1L] + xlim[2L]) / 2
+               bottom      = , top      = , center = mean(xlim)
   )
   
-  # --- anchor y --------------------------------------------------------
   y1 <- switch(pos,
                bottomright = , bottom = , bottomleft = ylim[1L] + insety,
                topleft     = , top    = , topright   = ylim[2L] - insety,
-               left        = , right  = , center     = (ylim[1L] + ylim[2L]) / 2
+               left        = , right  = , center     = mean(ylim)
   )
+  
+  x1 <- grconvertX(x1, from = "inches", to = "user")
+  y1 <- grconvertY(y1, from = "inches", to = "user")
   
   # --- text adjustment -------------------------------------------------
   adj <- switch(pos,

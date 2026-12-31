@@ -36,21 +36,17 @@ titleRect <- function(label, bg = "grey", border=1,
   
   xpd <- par(xpd=TRUE); on.exit(par(xpd))
   
-  usr <- par("usr")
-  rect(xleft = usr[1], ybottom = usr[4], xright = usr[2], ytop = lineToUser(line,3),
+  # edges in data coordinates, on logarithmic axes par("usr") holds the logs
+  x <- grconvertX(c(0, 1, xjust), "npc", "user")
+  
+  yb <- lineToUser(0, 3)
+  yt <- lineToUser(line, 3)
+  
+  rect(xleft = x[1], ybottom = yb, xright = x[2], ytop = yt,
        col="white", border = border)
-  rect(xleft = usr[1], ybottom = usr[4], xright = usr[2], ytop = lineToUser(line,3),
+  rect(xleft = x[1], ybottom = yb, xright = x[2], ytop = yt,
        col=bg, border = border)
   
-  if(xjust==0) {
-    x <- usr[1]
-  } else if(xjust==0.5) {
-    x <- mean(usr[c(1,2)])
-  } else {
-    x <- usr[2]
-  }
-  
-  text(x = x, y = mean(c(usr[4], lineToUser(line,3))), labels=label,
+  text(x = x[3], y = lineToUser(line / 2, 3), labels=label,
        adj = c(xjust, 0.5), col=col, ...)
 }
-

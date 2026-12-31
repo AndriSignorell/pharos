@@ -15,7 +15,9 @@ plotTreemap(
 )
 }
 \arguments{
-\item{x}{numeric vector of positive values determining the rectangle sizes.}
+\item{x}{numeric vector (or one-dimensional table) of non-negative values
+determining the rectangle sizes. \code{NA}s and zeros have no area and are
+left out.}
 
 \item{groups}{optional grouping variable. Values sharing the same group are
 placed within a common enclosing region. A list sets the appearance
@@ -25,7 +27,9 @@ of the group regions as well: it holds the grouping variable (element
 \code{labels}, e.g.
 \code{groups = list(grp, area = list(border = "black", lwd = 2))}. By
 default, group names are used as labels when more than one group is
-present.}
+present. Vectors in \code{area} and \code{labels} refer to the groups in the order
+of their levels, resp. in alphabetical order. Values without a group
+(\code{NA}) are left out.}
 
 \item{main}{main title of the plot.}
 
@@ -34,18 +38,22 @@ present.}
 \item \code{NULL} or \code{TRUE}: use defaults.
 \item \code{FALSE} or \code{NA}: suppress rectangle fill.
 \item Atomic vector: interpreted as \code{col}.
-\item List: graphical parameters such as \code{col}, \code{border},
-and \code{lwd}.
-}}
+\item List: graphical parameters \code{col}, \code{border}, and \code{lwd}.
+}
+All of them are recycled along \code{x}. The default colors come from the
+palette of the theme (see \link{theme}): one color for each rectangle, or, with
+more than one group, one for each group, getting lighter with decreasing
+size.}
 
 \item{labels}{controls the labels of individual rectangles.
 \itemize{
 \item \code{NULL} or \code{TRUE}: use default labels (\code{names(x)}).
 \item \code{FALSE} or \code{NA}: suppress labels.
 \item Character vector: interpreted as label text.
-\item List: label properties such as \code{text}, \code{col}, and
-\code{cex}.
-}}
+\item List: label properties \code{text}, \code{col}, and \code{cex}.
+}
+All of them are recycled along \code{x}. By default, \code{col} is black or white,
+whichever contrasts better with the rectangle.}
 
 \item{stamp}{controls the corner stamp. \code{.useTheme} (default)
 resolves to \code{getTheme()$stamp}. \code{TRUE}/\code{FALSE}/
@@ -55,8 +63,11 @@ resolves to \code{getTheme()$stamp}. \code{TRUE}/\code{FALSE}/
 \code{.applyParFromDots()}.}
 }
 \value{
-Invisibly returns a list containing the coordinates of group centres
-and the centres of their child rectangles.
+Invisibly returns a list with an element for each group, the largest
+first, containing the coordinates of the group centre (\code{groups}), the
+centres of its rectangles (\code{child}), and the rectangles themselves (\code{rect}):
+a data frame with the columns \code{id}, \code{x0}, \code{y0}, \code{x1}, \code{y1} and \code{value}. They
+may be used to add further text or to highlight single rectangles.
 }
 \description{
 Draws a treemap in which the area of each rectangle is proportional to the
@@ -82,24 +93,92 @@ x <- c(A = 6, B = 5, C = 4, D = 3, E = 2, F = 1)
 
 plotTreemap(x)
 
-plotTreemap(
-  x,
-  labels = list(col = "white")
+# one color, labels with values, text size following the area
+plotTreemap(x,
+  area   = "steelblue",
+  labels = list(text = paste0(names(x), "\n", fm(x / sum(x), fmt = "\%",
+                                                 digits = 0)),
+                cex  = 0.6 + sqrt(x / max(x))),
+  main   = "Shares")
+
+# groups: one color each, shaded by size
+pop <- setNames(state.x77[, "Population"], state.abb)
+
+plotTreemap(pop, groups = state.region,
+  labels = list(cex = pmax(0.4, 2 * sqrt(pop / max(pop)))),
+  main   = "US population by state, 1975")
+
+# appearance of the groups; vectors follow the levels of state.region
+plotTreemap(pop,
+  groups = list(state.region,
+                area   = list(border = "grey30", lwd = 3),
+                labels = list(text = c("NE", "S", "NC", "W"),
+                              col = "grey30", cex = 2)),
+  area   = list(col = "grey92", border = "grey70"),
+  labels = FALSE)
+
+# colors for a second variable: income per capita
+income <- state.x77[, "Income"]
+
+plotTreemap(pop, groups = list(state.region, labels = FALSE),
+  area   = findCol(income, col = pal("steelblue-white", n = 20)[20:1]),
+  labels = list(cex = 0.7),
+  main   = "Population (area) and income (color)")
+
+# outlines only, adding text by means of the returned coordinates
+z <- plotTreemap(x, groups = c(1, 1, 1, 2, 2, 2), area = FALSE,
+                 labels = FALSE)
+for (g in z)
+  text(g$child, labels = rownames(g$child), col = "firebrick", font = 2)
+
+# highlight a rectangle
+with(subset(z[["1"]]$rect, id == "B"),
+     rect(x0, y0, x1, y1, border = "firebrick", lwd = 3))
+
+# A one-dimensional table, with the largest category highlighted
+n <- table(mtcars$cyl)
+plotTreemap(n,
+            area = ifelse(n == max(n), "#006D70", "#DCE9E7"),
+            labels = sprintf("\%s cylinders\n\%d cars", names(n), n),
+            stamp = FALSE, main = "Cars in mtcars by cylinder count")
+
+# Use the returned centres to label just the largest state in each region
+pop <- setNames(state.x77[, "Population"], state.abb)
+top <- pop == ave(pop, state.region, FUN = max)
+share <- pop / ave(pop, state.region, FUN = sum)
+z <- plotTreemap(pop, 
+  groups = list(by = state.region, labels = FALSE),
+  area = ifelse(top, "#134968", "#DAE7EE"),
+  labels = FALSE, stamp = FALSE, 
+  main = "Most populous state and its share of regional population, 1975"
 )
 
-grp <- c("G1", "G1", "G1", "G2", "G2", "G2")
+for (region in names(z)) {
+  xy <- z[[region]]$child
+  id <- rownames(xy)
+  i <- which.max(pop[id])
+  text(xy[i, 1], xy[i, 2],
+       sprintf("\%s\n\%.0f\%\%", id[i], 100 * share[id[i]]),
+       font = 2, col = "white", cex = 0.95)
+}
 
-plotTreemap(
-  x,
-  groups = list(grp, labels = TRUE)
-)
+# Area shows passenger count. Darker tiles indicate higher survival.
+# Pool children and adults and omit the crew.
+tab <- margin.table(Titanic, c(1, 2, 4))
+tab <- tab[c("1st", "2nd", "3rd"), , ]
+d <- as.data.frame(margin.table(tab, 1:2))
+rate <- as.vector(tab[, , "Yes"]) / d$Freq
+cols <- colorRampPalette(c("#E8F4F0", "#52A69C", "#073952"))(100)
 
-plotTreemap(
-  x,
-  groups = list(grp, area = list(border = "black", lwd = 2)),
-  area = terrain.colors(length(x)),
-  labels = FALSE
-)
+plotTreemap(d$Freq,
+            groups = list(by = d$Class, labels = FALSE,
+                          area = list(border = "white", lwd = 6)),
+            area = findCol(rate, col = cols, minX = 0, maxX = 1),
+            labels = list(text = sprintf("\%s / \%s\nn = \%d\n\%.0f\%\%",
+                                         d$Class, d$Sex, d$Freq, 100 * rate),
+                          cex = 0.67 + 0.46 * sqrt(d$Freq / max(d$Freq))),
+            stamp = FALSE, main = "Titanic passengers  |  Area = count, darker = higher survival")
+
 
 }
 \seealso{

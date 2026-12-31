@@ -250,6 +250,14 @@ plotXY.default <- function(
     lm_col    <- twin[1]
     loess_col <- twin[2]
 
+    # local quadratic fits need some distinct points; with fewer, loess()
+    # fails or returns a singular fit, which cannot be predicted from
+    if (isOn(loess) && length(unique(x[stats::complete.cases(x, y)])) < 5L) {
+      warning("the loess curve needs at least 5 distinct values in 'x' ",
+              "and is left out", call. = FALSE)
+      loess <- FALSE
+    }
+    
     if (isOn(lm))
       bedrock::callIf(lines, lm,
                       defaults = list(

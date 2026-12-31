@@ -35,9 +35,13 @@
 #'     `c(est, lci, uci)`
 #'   \item an array-like result from [tapply()] in which every cell
 #'     contains `c(est, lci, uci)`; its dimensions are converted to
-#'     grouping variables
+#'     the grouping variables `group1`, `group2`, ..., and empty cells to rows
+#'     of `NA`s
 #'   \item an existing `"CI"` object, which is returned unchanged
 #' }
+#'
+#' Values, resp. matrix columns, that are completely named `est`, `lci` and
+#' `uci` are taken by name, all others by position.
 #'
 #' The standardized object can be passed directly to [plotDot()] to
 #' display the estimates and their confidence intervals. This is particularly
@@ -138,48 +142,43 @@ as.CI <- function(x, ...) {
 }
 
 
+# c(est, lci, uci) in this order: completely named vectors are taken by name,
+# all others by position
+.ciOrder <- function(z) {
+  nms <- c("est", "lci", "uci")
+  if (!is.null(names(z)) && setequal(names(z), nms)) z[nms] else z
+}
+
+
 # ============================================================
 # tapply helper
 # ============================================================
 .as.CI.tapply <- function(x) {
   
   dm <- dim(x)
-  dn <- dimnames(x)
+  dn <- dimnames(x) %||% vector("list", length(dm))
   
-  vals <- do.call(
-    rbind,
-    unclass(x)
-  )
+  # combinations without observations are NULL, they become rows of NAs as in
+  # tapply() with a scalar function
+  cells <- unclass(x)
+  cells[lengths(cells) == 0L] <- list(rep(NA_real_, 3L))
   
-  out <- as.data.frame(vals)
+  if (any(lengths(cells) != 3L))
+    stop("Cells must contain (est, lci, uci).")
+  
+  out <- as.data.frame(do.call(rbind, lapply(cells, .ciOrder)))
   
   names(out) <- c("est", "lci", "uci")
   
-  # ---- grouping variables ----------------------------------
+  # ---- grouping variables, one for each dimension ------------
+  # the first one varies fastest, as in the storage of arrays
   
-  if (length(dm) >= 1) {
-    
-    out$group1 <- rep(
-      dn[[1]],
-      times = prod(dm[-1])
-    )
-  }
+  groups <- expand.grid(
+    Map(function(nam, n) nam %||% as.character(seq_len(n)), dn, dm),
+    KEEP.OUT.ATTRS = FALSE, stringsAsFactors = FALSE)
+  names(groups) <- paste0("group", seq_along(dm))
   
-  if (length(dm) >= 2) {
-    
-    out$group2 <- rep(
-      dn[[2]],
-      each = dm[1]
-    )
-  }
-  
-  if (length(dm) >= 3) {
-    
-    out$group3 <- rep(
-      dn[[3]],
-      each = prod(dm[1:2])
-    )
-  }
+  out <- cbind(out, groups)
   
   class(out) <- c("CI", class(out))
   
@@ -205,6 +204,10 @@ as.CI.matrix <- function(x, ...) {
       "CI matrix must have exactly 3 columns ",
       "(est, lci, uci)."
     )
+  
+  # columns named est, lci, uci are taken by name, all others by position
+  if (!is.null(colnames(x)) && setequal(colnames(x), c("est", "lci", "uci")))
+    x <- x[, c("est", "lci", "uci"), drop = FALSE]
   
   out <- as.data.frame(x)
   
@@ -271,7 +274,7 @@ as.CI.list <- function(x, ...) {
     )
   
   out <- as.data.frame(
-    do.call(rbind, x)
+    do.call(rbind, lapply(x, .ciOrder))
   )
   
   names(out) <- c("est", "lci", "uci")

@@ -6,7 +6,7 @@
 \alias{constants}
 \title{Metric Prefixes}
 \format{
-A \code{data.frame} with 20 rows and 3 columns:
+A \code{data.frame} with 24 rows and 3 columns:
 \describe{
 \item{pref}{\code{character}, name of the prefix (e.g. \code{"kilo"}).}
 \item{abbr}{\code{character}, symbol of the prefix (e.g. \code{"k"});
@@ -23,8 +23,8 @@ A \code{data.frame} as described under \emph{Format}; the object
 is a constant, not a function.
 }
 \description{
-SI metric prefixes from yotta (\eqn{10^{24}}) down to yocto
-(\eqn{10^{-24}}), with their name, symbol and multiplier. Used as default
+SI metric prefixes from quetta (\eqn{10^{30}}) down to quecto
+(\eqn{10^{-30}}), with their name, symbol and multiplier. Used as default
 lookup table by \code{\link{convUnit}} and for SI-prefix formatting in
 \code{\link{fm}}.
 }

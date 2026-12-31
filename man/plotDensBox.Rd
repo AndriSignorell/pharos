@@ -65,7 +65,8 @@ format of the tick labels, \code{xax = "\%"} is short for
 (\code{las}, \code{col}, \code{cex}, ...).}
 
 \item{heights}{numeric vector of length 2 specifying the relative
-heights of the density plot (top) and boxplot (bottom).}
+heights of the density plot (top) and boxplot (bottom). Without effect if
+only one of them is drawn, which then fills the whole figure.}
 
 \item{col}{vector of colors, recycled over the groups. If \code{NULL}, a
 palette is generated.}

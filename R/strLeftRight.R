@@ -14,7 +14,8 @@
 #' @param n a positive or a negative integer, the number of characters to cut.
 #' If n is negative, this number of characters will be cut off from the right
 #' with `strLeft` and from the left with `strRight`. \cr n will be
-#' recycled. 
+#' recycled. If there are fewer than `n` characters, the whole string is
+#' returned, resp. the empty string for negative `n`.
 #' @return the left (right) n characters of x 
 #' @examples
 #' 
@@ -38,37 +39,19 @@
 #'
 #' @export
 strLeft <- function(x, n) {
-  n <- rep(n, length.out = length(x))
+  n   <- rep(n, length.out = length(x))
+  len <- stringi::stri_length(x)
   
-  mapply(function(xi, ni) {
-    if (is.na(xi)) return(NA_character_)
-    
-    if (ni >= 0) {
-      stringi::stri_sub(xi, 1, ni)
-    } else {
-      stringi::stri_sub(xi, 1, stringi::stri_length(xi) + ni)
-    }
-  }, x, n, USE.NAMES = FALSE)
+  # positions are bounded, stri_sub() counts negative ones from the end
+  stringi::stri_sub(x, 1L, ifelse(n >= 0, n, pmax(0, len + n)))
 }
 
 
 #' @rdname strLeftRight
 #' @export
 strRight <- function(x, n) {
-  n <- rep(n, length.out = length(x))
+  n   <- rep(n, length.out = length(x))
+  len <- stringi::stri_length(x)
   
-  mapply(function(xi, ni) {
-    if (is.na(xi)) return(NA_character_)
-    
-    len <- stringi::stri_length(xi)
-    
-    if (ni >= 0) {
-      stringi::stri_sub(xi, len - ni + 1, len)
-    } else {
-      stringi::stri_sub(xi, -ni + 1, len)
-    }
-  }, x, n, USE.NAMES = FALSE)
+  stringi::stri_sub(x, ifelse(n >= 0, pmax(1, len - n + 1), 1 - n), len)
 }
-
-
-

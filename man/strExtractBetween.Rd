@@ -30,12 +30,12 @@ The function uses regular expressions to extract the first substring
 between \code{left} and \code{right}. Internally, it constructs a pattern
 of the form:
 \itemize{
-\item greedy: \verb{left (.*) right}
-\item non-greedy: \verb{left (.*?) right}
+\item greedy: \verb{(?:left)(.*)(?:right)}
+\item non-greedy: \verb{(?:left)(.*?)(?:right)}
 }
+\code{left} and \code{right} may contain alternations and capture groups of their own.
 
-Extraction is performed using \code{\link[stringi:stri_match_first_regex]{stringi::stri_match_first_regex()}},
-which returns the first captured group.
+Extraction is performed using \code{\link[stringi:stri_match_first_regex]{stringi::stri_match_first_regex()}}.
 }
 \examples{
 x <- c("a[123]b", "x[abc]y", "no match")
@@ -45,6 +45,9 @@ strExtractBetween(x, "\\\\[", "\\\\]")
 
 # greedy
 strExtractBetween("a[1]b[2]c", "\\\\[", "\\\\]", greedy = TRUE)
+
+# alternative delimiters
+strExtractBetween(c("ID:123;", "NR:456;"), "ID:|NR:", ";")
 
 }
 \seealso{

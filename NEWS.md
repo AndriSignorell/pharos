@@ -3,6 +3,11 @@
 
 ## Breaking changes
 
+- `strDist(method = "normlevenshtein")` returns a distance, as the other
+  methods and its class `"dist"` suggest: 0 for identical strings and 1 for
+  strings that have nothing in common. It used to return the similarity, now
+  obtained by `1 - strDist(...)`. The distance is related to the largest one
+  possible, so that it lies between 0 and 1 for all costs.
 - The plot functions that now take `xax`/`yax` draw their axes
   themselves. Passing `xaxt` or `yaxt` through `...` therefore fails with
   "formal argument matched by multiple actual arguments"; use
@@ -37,6 +42,15 @@
 - `Units`, the conversion factors used by `convUnit()`, is exported and
   documented alongside `Prefix`, so that the available units can be looked up
   and extended (`convUnit(..., units = )`).
+- `plotTreemap()` takes its default colors from the theme palette instead of
+  `rainbow()`: one for each rectangle, or one for each group, shaded by size.
+  Labels are black or white, whichever contrasts better, group names shine
+  through beneath them, and borders are white. One-dimensional tables are
+  accepted, `NA`s and zeros left out.
+- `plotTreemap()` returns the coordinates and values of the rectangles as well
+  (element `rect` of each group).
+- `Prefix` contains the SI prefixes of 2022: quetta, ronna, ronto and quecto.
+  They are recognised by `convUnit()` and used by `fm(fmt = "engabb")`.
 - Axis specification `xax`/`yax` throughout: `plotLines()`, `plotArea()`,
   `plotXY()`, `plotBox()`, `plotViolin()`, `plotDensBox()`, `plotECDF()`,
   `plotLift()`, `plotMiss()`, `plotRidge()`, `plotFacet()`,
@@ -61,10 +75,77 @@
   empty and cut off the ECDF, as the layout kept a row for the suppressed
   panel. The panels drawn now share the whole height, and `heights` refers to
   them. Suppressing all panels is an error.
+- `plotFacet()`: after resizing the device, the panels carrying an axis were
+  smaller than the others and the strips were squeezed. Plot regions now
+  remain equal and strips keep their height. In layouts of up to 2 x 2 panels,
+  the first panel had longer ticks than the others.
+- `sphToCart()` returned x as y coordinate. `cartToPol()` failed for `NA`s and
+  returned `NaN` at the origin, which passed on to `cartToSph()`. It is now
+  based on `atan2()`, so that angles in the third quadrant are negative
+  (-3/4 pi instead of 5/4 pi).
+- `plotTreemap()` failed for groups without any positive value, for an empty
+  group name and for a category `NA`, which is labelled `<NA>`.
+- `plotFacet()` with fewer samples than panels draws the x-axis below the last
+  panel of each column, no longer in the last row only.
+- `strDist()` rejects negative and non-finite costs.
+- `strVal()` read `"1.e-3"` as 1 and -3.
+- `as.CI()` takes values completely named `est`, `lci` and `uci` by name; in a
+  different order, limits and estimates were interchanged.
+- `cartToPol()` no longer overflows or underflows for extreme coordinates.
+- `strPad()` rejects an empty `pad`. The documentation claimed that longer
+  strings are cut off; `width` is the minimum width.
+- `strDist()` returned wrong, even negative Levenshtein distances for
+  `gap != 1`, and treated the empty string as one symbol.
+- `plotCatDist()` numbered the categories of an unnamed frequency vector after
+  sorting, so that they were labelled by rank instead of position. A category
+  `NA` caused an error.
+- `strVal()` read `"-.5"` as 5, returned `NA` for decimals if
+  `getOption("OutDec")` was not a point, and kept tabs between sign and number.
+- `as.CI()` dropped the grouping variables beyond the third one in results of
+  `tapply()`, and failed for empty cells, which now yield rows of `NA`s.
+- `strLeft()` and `strRight()` returned wrong parts if `n` exceeded the length of
+  the string.
+- `strExtractBetween()` failed for delimiters with alternations or capture
+  groups.
+- `strSplit()` did not work with its default `split = ""`; it now splits into
+  characters.
+- `strTrunc(wordBound = TRUE)` changed strings that were short enough, and
+  returned `NA` for strings without a word boundary.
+- `plotQQ()` with a single value, `plotMiss(cluster = TRUE)` with a single
+  observation and `plotPropCI()` with an empty row no longer fail.
+- `plotTreemap()` assigned vectors of label colors and sizes to the wrong
+  rectangles, and texts and colors of groups to the wrong groups, if these were
+  not sorted by size; vectors for `border` and `lwd` were ignored beyond the
+  first value. Duplicated names caused an error.
+- `plot()` of a `BlandAltman` object drew no points unless `col` was given.
+  The labels are placed above their lines, and `stamp` works as in the other
+  plots.
+- `plotHeatmap()` drew high values light and low values dark, contrary to the
+  documentation. Values are printed in black or white, whichever contrasts
+  better, as in `plotMosaic()`.
+- `plotDensBox()` with `box = FALSE` or `dens = FALSE` left half of the figure
+  empty, with the axis in the middle of the density plot.
+- `strAbbr()` looped endlessly for duplicated strings, which now share their
+  abbreviation. `strAbbr()` and `strPad()` failed for `NA`s.
+- `barText()` mixed up vectors of colors for bars drawn beside each other.
+- `boxedText()` clipped the text, but not its box, at the plot region, also in
+  `barText()` and `plotBar()`; with `pos`, the box stayed behind.
+- `lineToUser()`, `titleRect()`, `abcCoords()` and `axisBreak(style = "gap")`
+  returned or used wrong positions on logarithmic axes.
+- `plot()` of a `Desc.qn` object drew two legends for the densities.
+- `plotFreqDist(hist = list(xaxt = "s"))` drew the axis over the boxplot.
+- `plotProbDist()` without `xlim` drew the range from 0 to 1, now the range of
+  `breaks`.
+- `plotDens2D()` and `plotTimeSeries()` accept missing values,
+  `plotBinaryTree()` a single value, `findCol()` an empty vector, and
+  `plotXY()` too few points for a loess curve, which is left out with a
+  warning.
 - `convUnit()` never returned for energy units (`convUnit(1, "Wh", "J")`),
   as the path search did not stop once all reachable units were visited, and
   rejected prefixed derived units (`"kN"`, `"kJ"`, `"hPa"`, `"MW"`) as not
   dimensionally compatible.
+- `convUnit()` ignored prefixes added by the user (`convUnit(..., prefix = )`),
+  as the admissible symbols were hard coded.
 - Several factors used by `convUnit()` were wrong or rounded: the yard is
   0.9144 m (was 0.914), the ton of oil equivalent 41.868 GJ as defined by the
   IEA (was 35 GJ), and the remaining ones now carry their exact definitions.

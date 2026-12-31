@@ -147,3 +147,19 @@ test_that("own units can be added", {
                data.frame(from = "furlong", to = "m", fact = 201.168))
   expect_equal(convUnit(1, "mi", "furlong", units = own), 8)
 })
+
+test_that("prefixes are taken from the prefix table", {
+  # every prefix
+  for (i in seq_len(nrow(Prefix)))
+    expect_equal(convUnit(1, paste0(Prefix$abbr[i], "g"), "g"), Prefix$mult[i])
+
+  own <- rbind(Prefix, data.frame(pref = "myria", abbr = "my", mult = 1e4))
+  expect_equal(convUnit(1, "mym", "km", prefix = own), 10)
+  expect_error(convUnit(1, "mym", "km"), "Unknown unit")
+
+  # the longest prefix wins, unless it leaves no known unit
+  expect_equal(convUnit(1, "dam", "m"), 10)
+  expect_equal(convUnit(1, "datm", "atm"), 0.1)
+  # units take precedence over prefix + unit
+  expect_equal(convUnit(1, "min", "s"), 60)
+})

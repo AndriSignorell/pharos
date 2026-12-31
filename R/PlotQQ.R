@@ -167,7 +167,18 @@ plotQQ <- function(
     # only exchanges the coordinates when drawing. Swapping x and y up front
     # handed the theoretical quantiles to the band and the line as "sample".
     smp <- sort(x)
-    tq  <- qFun(stats::ppoints(smp))
+    
+    if (!length(smp))
+      stop("'x' contains no non-missing values", call. = FALSE)
+    
+    # length() is required: ppoints(5) are the points for a sample of size 5
+    tq  <- qFun(stats::ppoints(length(smp)))
+    
+    # a single point defines neither a line nor a band
+    if (length(smp) < 2L) {
+      cband  <- FALSE
+      qqline <- FALSE
+    }
     
     xy <- function(tx, sy) if (datax) list(x = sy, y = tx) else list(x = tx, y = sy)
     

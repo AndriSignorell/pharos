@@ -28,7 +28,7 @@
 #' 
 #' @examples
 #' 
-#' plotMiss(airquality, main="Missing data (in orignal order)")
+#' plotMiss(airquality, main="Missing data (in original order)")
 #' plotMiss(airquality, main="Missing data (clustered)", cluster=TRUE)
 #'
 
@@ -115,7 +115,11 @@ plotMiss <- function(
     
     
     if(cluster){
-      orderIndex <- order.dendrogram(
+      # hclust() needs at least two observations
+      orderIndex <- if (nrow(missingIndex) < 2L)
+        seq_len(nrow(missingIndex))
+      else
+        order.dendrogram(
                        as.dendrogram(hclust(dist(missingIndex * 1), 
                                              method = "mcquitty")))
       missingIndex <- missingIndex[orderIndex, , drop = FALSE]

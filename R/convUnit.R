@@ -27,7 +27,8 @@
 #' @param from character string specifying the source unit.
 #' @param to character string specifying the target unit.
 #' @param prefix data frame of SI prefixes with columns
-#'   `abbr` and `mult`. Defaults to [Prefix].
+#'   `abbr` and `mult`. Defaults to [Prefix]; prefixes added to it are
+#'   recognised.
 #' @param units data frame of unit conversion factors with columns
 #'   `from`, `to`, and `fact`. Defaults to [Units].
 #'
@@ -271,20 +272,14 @@ convUnit <- local({
       if (u == "kg") return(list(mult=1, unit="kg"))   # protect kg
       if (u %in% known_units) return(list(mult=1, unit=u))
       
-      pattern <- "^(da|[YZEPTGMkhdcmunpfazy])"
-      m <- regexpr(pattern, u)
+      # all prefixes leaving a known unit, the longest one wins ("da" over "d")
+      abbr <- as.character(prefix$abbr)
+      base <- substring(u, nchar(abbr) + 1)
+      ok   <- which(nzchar(abbr) & startsWith(u, abbr) & base %in% known_units)
+      if (length(ok) == 0) return(list(mult=1, unit=u))
       
-      if (m[1] == -1) return(list(mult=1, unit=u))
-      
-      pref <- substr(u, m[1], m[1] + attr(m,"match.length")-1)
-      
-      base <- substr(u, attr(m,"match.length")+1, nchar(u))
-      
-      if (!(base %in% known_units)) return(list(mult=1, unit=u))
-      
-      mult <- prefix$mult[match(pref, prefix$abbr)]
-      if (is.na(mult)) return(list(mult=1, unit=u))
-      list(mult=mult, unit=base)
+      i <- ok[which.max(nchar(abbr[ok]))]
+      list(mult=prefix$mult[i], unit=base[i])
     }
     
     # ---------------------------

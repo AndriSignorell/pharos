@@ -22,9 +22,10 @@ strDist(
 \code{"levenshtein"}, \code{"normlevenshtein"} or \code{"hamming"}. Default
 is \code{"levenshtein"}, the classical Levenshtein distance.}
 
-\item{mismatch}{numeric, distance value for a mismatch between symbols}
+\item{mismatch}{non-negative number, distance value for a mismatch between
+symbols}
 
-\item{gap}{numeric, distance value for inserting a gap}
+\item{gap}{non-negative number, distance value for inserting a gap}
 
 \item{ignoreCase}{if \code{FALSE} (default), the distance measure will be
 case sensitive and if \code{TRUE}, case is ignored}
@@ -50,21 +51,21 @@ are computed and are saved as attributes \code{"ScoringMatrix"} and
 insertion of a gap in string \code{y} (1), match/mismatch (2), and
 insertion of a gap in string \code{x} (3).
 
-The edit distance is useful, but normalizing the distance to fall within the
-interval \verb{[0,1]} is preferred because it is somewhat difficult to judge whether
-an LD of for example 4 suggests a high or low degree of similarity.  The
-method \code{"normlevenshtein"} for normalizing the LD is sensitive to this
-scenario. In this implementation, the Levenshtein distance is transformed to
-fall in this interval as follows: \deqn{lnd = 1 - \frac{ld}{max(length(x),
-length(y))}}{lnd = 1 - ld / max(length(x), length(y))}
+The edit distance is useful, but it is somewhat difficult to judge whether
+a distance of for example 4 suggests a high or low degree of similarity. The
+method \code{"normlevenshtein"} therefore relates it to the largest distance
+possible for two strings of the given lengths:
+\deqn{d_{norm} = \frac{d}{d_{max}}, \quad
+d_{max} = |m - n| g + min(m, n) min(c, 2g)}{dnorm = d / dmax, dmax =
+|m - n| * g + min(m, n) * min(c, 2 * g)}
+where \eqn{d} is the edit distance, \eqn{m} and \eqn{n} are the lengths of
+the strings, \eqn{g} is the cost of a gap and \eqn{c} the cost of a mismatch.
+With the default costs, \eqn{d_{max}}{dmax} is the length of the longer
+string.
 
-where \code{ld} is the edit distance and \code{max(length(x), length(y))}
-denotes that we divide by the length of the larger of the two character
-strings. This normalization, referred to as the Levenshtein normalized
-distance (lnd), yields a statistic where 1 indicates perfect agreement
-between the two strings, and a 0 denotes imperfect agreement. The closer a
-value is to 1, the more certain we can be that the character strings are the
-same; the closer to 0, the less certain.
+The normalized distance lies between 0 for identical strings and 1 for
+strings that have nothing in common. \code{1 - d} gives the corresponding
+similarity.
 }
 \note{
 For distances between strings and for string alignments see also
@@ -84,6 +85,11 @@ attr(d, "TraceBackMatrix")
 
 ## Hamming distance
 strDist(x, y, method="hamming")
+
+## Levenshtein distance relative to its maximum, and the similarity
+d <- strDist(x, y, method="normlevenshtein")
+as.numeric(d)
+1 - as.numeric(d)
 
 }
 \references{

@@ -10,7 +10,8 @@ strSplit(x, split = "", fixed = FALSE)
 \item{x}{a character vector to be split}
 
 \item{split}{a character string specifying the delimiter (if
-\code{fixed = TRUE}) or a regular expression (if \code{fixed = FALSE})}
+\code{fixed = TRUE}) or a regular expression (if \code{fixed = FALSE}). The
+default \code{""} splits into single characters.}
 
 \item{fixed}{logical; if \code{TRUE}, \code{split} is treated as a fixed
 string. Otherwise, it is interpreted as a regular expression.}
@@ -34,6 +35,8 @@ the \pkg{stringi} package. It avoids some of the complexity of
 behavior.
 }
 \examples{
+strSplit("abc")
+
 strSplit("a,b,c", ",", fixed = TRUE)
 
 strSplit(c("a b", "c d"), " ")

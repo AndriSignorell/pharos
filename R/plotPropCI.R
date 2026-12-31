@@ -154,6 +154,8 @@ plotPropCI <- function(
       stop("'x' must have exactly 2 columns.")
     if (any(x < 0))
       stop("'x' must contain non-negative counts.")
+    if (sum(x) == 0)
+      stop("'x' contains no observations.")
     if (length(labels) != 2L)
       stop("'labels' must be a character vector of length 2.")
     if (length(col) != 2L)
@@ -267,6 +269,10 @@ plotPropCI <- function(
 
 # needed here to avoid reverse dependency with binomCI defined in lumen
 .binomCI_raw <- function(x, n, conf.level = 0.95) {
+  # no observations, no proportion
+  if (n == 0)
+    return(c(est = NA_real_, lci = NA_real_, uci = NA_real_))
+  
   setNamesX(c(est = x/n, prop.test(x, n, conf.level = conf.level, correct = FALSE)$conf.int),
             names = c("est", "lci", "uci"))
 }

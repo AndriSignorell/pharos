@@ -9,7 +9,8 @@
 #' 
 #' @aliases plotTimeSeries
 #' 
-#' @param x univariate time series. 
+#' @param x univariate time series. Missing values are allowed; the
+#' autocorrelations are then based on the complete pairs, see [stats::acf()].
 #' @param maxLag integer. Defines the number of lags to be displayed. The
 #' default is 10 * log10(length(series)). 
 #' @param main an overall title for the plot
@@ -74,11 +75,13 @@ plotTimeSeries <- function (
                                 user = list(...))))
       
       # unten links
-      .plotACF(acf(x, lag.max = maxLag, plot = FALSE), zero = "set")
+      .plotACF(acf(x, lag.max = maxLag, plot = FALSE,
+                   na.action = stats::na.pass), zero = "set")
       
       # unten rechts
       par(mar = c(4,4,0,1))
-      .plotACF(pacf(x, lag.max = maxLag, plot = FALSE), zero = "add")
+      .plotACF(pacf(x, lag.max = maxLag, plot = FALSE,
+                    na.action = stats::na.pass), zero = "add")
       
       # we changed layout, so set it back here
       layout(1)

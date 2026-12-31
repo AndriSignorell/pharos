@@ -10,7 +10,8 @@
 #'
 #' @param x a character vector to be split
 #' @param split a character string specifying the delimiter (if
-#'   `fixed = TRUE`) or a regular expression (if `fixed = FALSE`)
+#'   `fixed = TRUE`) or a regular expression (if `fixed = FALSE`). The
+#'   default `""` splits into single characters.
 #' @param fixed logical; if `TRUE`, `split` is treated as a fixed
 #'   string. Otherwise, it is interpreted as a regular expression.
 #'
@@ -27,6 +28,8 @@
 #' [stringi::stri_split_regex()], [base::strsplit()]
 #'
 #' @examples
+#' strSplit("abc")
+#'
 #' strSplit("a,b,c", ",", fixed = TRUE)
 #'
 #' strSplit(c("a b", "c d"), " ")
@@ -47,7 +50,10 @@
 #' @export
 strSplit <- function(x, split = "", fixed = FALSE) {
   
-  if (fixed) {
+  if (identical(split, "")) {
+    # not supported by stringi
+    res <- strsplit(as.character(x), "", fixed = TRUE)
+  } else if (fixed) {
     res <- stringi::stri_split_fixed(x, split)
   } else {
     res <- stringi::stri_split_regex(x, split)

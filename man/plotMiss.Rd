@@ -60,7 +60,7 @@ Following an idea of Henk Harmsen \href{mailto:henk@carbonmetrics.com}{henk@carb
 }
 \examples{
 
-plotMiss(airquality, main="Missing data (in orignal order)")
+plotMiss(airquality, main="Missing data (in original order)")
 plotMiss(airquality, main="Missing data (clustered)", cluster=TRUE)
 
 }

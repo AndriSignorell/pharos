@@ -34,15 +34,15 @@ test_that("strDist hamming: unequal lengths throws error", {
   expect_error(strDist("abc", "ab", method = "hamming"))
 })
 
-test_that("strDist normlevenshtein: identical gives 1", {
+test_that("strDist normlevenshtein: identical gives 0", {
   d <- strDist("abc", "abc", method = "normlevenshtein")
-  expect_equal(as.numeric(d), 1)
+  expect_equal(as.numeric(d), 0)
 })
 
-test_that("strDist normlevenshtein: completely different gives 0", {
-  # e.g. "aaa" vs "bbb": LD=3, max=3, norm=1-3/3=0
+test_that("strDist normlevenshtein: completely different gives 1", {
+  # e.g. "aaa" vs "bbb": LD=3, max=3, norm=3/3=1
   d <- strDist("aaa", "bbb", method = "normlevenshtein")
-  expect_equal(as.numeric(d), 0)
+  expect_equal(as.numeric(d), 1)
 })
 
 test_that("strDist returns class dist", {
@@ -86,6 +86,6 @@ test_that("strDist rejects unequal Hamming strings", {
 test_that("strDist normalized distance in [0,1]", {
   d <- strDist("abc", "abc", method = "normlevenshtein")
   
-  expect_equal(as.numeric(d), 1)
+  expect_equal(as.numeric(d), 0)
 })
 

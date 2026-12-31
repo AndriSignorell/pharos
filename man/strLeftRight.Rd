@@ -16,7 +16,8 @@ strRight(x, n)
 \item{n}{a positive or a negative integer, the number of characters to cut.
 If n is negative, this number of characters will be cut off from the right
 with \code{strLeft} and from the left with \code{strRight}. \cr n will be
-recycled.}
+recycled. If there are fewer than \code{n} characters, the whole string is
+returned, resp. the empty string for negative \code{n}.}
 }
 \value{
 the left (right) n characters of x

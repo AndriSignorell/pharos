@@ -82,28 +82,24 @@ axisBreak <- function (axis = 1, breakpos = NULL, pos = NA, bgcol = "white",
       figxy[4] <- 10^figxy[4]
     }
     if (axis == 1 || axis == 3) {
-      rect(breakpos, figxy[3], breakpos + xw, figxy[4],
+      gap <- c(breakpos, breakpos + xw)
+      if (xaxl) gap <- 10^gap
+      rect(gap[1], figxy[3], gap[2], figxy[4],
            col = bgcol, border = bgcol)
-      xbegin <- c(breakpos, breakpos + xw)
+      xbegin <- gap
+      xend <- gap
       ybegin <- c(figxy[3], figxy[3])
-      xend <- c(breakpos, breakpos + xw)
       yend <- c(figxy[4], figxy[4])
-      if (xaxl) {
-        xbegin <- 10^xbegin
-        xend <- 10^xend
-      }
     }
     else {
-      rect(figxy[1], breakpos, figxy[2], breakpos + yw,
+      gap <- c(breakpos, breakpos + yw)
+      if (yaxl) gap <- 10^gap
+      rect(figxy[1], gap[1], figxy[2], gap[2],
            col = bgcol, border = bgcol)
       xbegin <- c(figxy[1], figxy[1])
-      ybegin <- c(breakpos, breakpos + yw)
       xend <- c(figxy[2], figxy[2])
-      yend <- c(breakpos, breakpos + yw)
-      if (xaxl) {
-        xbegin <- 10^xbegin
-        xend <- 10^xend
-      }
+      ybegin <- gap
+      yend <- gap
     }
   }
   else {

@@ -362,10 +362,13 @@ plotFreqDist <- function(x,
       layout(matrix(seq_len(nPanels), ncol = 1L), heights = heights)
     par(ppp)
 
+    # an x-axis requested for the histogram panel needs its own margin
+    axHist <- add.hist && !identical(hist_args$xaxt, "n")
+    
     if (add.boxplot) {
-      par(mar = c(0, 4.1, 2.1, 2.1))
+      par(mar = c(if (axHist) 2.6 else 0, 4.1, 2.1, 2.1))
     } else if (add.ecdf) {
-      par(mar = c(1.1, 4.1, 2.1, 2.1))
+      par(mar = c(if (axHist) 2.6 else 1.1, 4.1, 2.1, 2.1))
     } else {
       par(mar = c(if (has_xlab) 5.1 else 3.1, 4.1, 2.1, 2.1))
     }

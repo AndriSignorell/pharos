@@ -20,7 +20,7 @@
 #' @param ylim Y-axis limits.
 #'
 #' @param pch plotting symbol.
-#' @param col point colour.
+#' @param col point colour. `NULL` (default) uses `par("col")`.
 #'
 #' @param grid logical; draw a background grid.
 #' @param meanLine logical; draw the bias line.
@@ -30,7 +30,9 @@
 #' differences versus means.
 #' @param showText logical; annotate bias and limits.
 #'
-#' @param stamp optional plot stamp.
+#' @param stamp controls the corner stamp. `.useTheme` (default)
+#'   resolves to `getTheme()$stamp`. `TRUE`/`FALSE`/`NULL`, a string, or a
+#'   named list for [stamp()].
 #' @param ... further arguments passed to `plot()`.
 #'
 #' @return
@@ -96,7 +98,7 @@ plot.BlandAltman <- function(
     
     showText = TRUE,
     
-    stamp = NULL,
+    stamp = .useTheme,
     
     ...
 ){
@@ -129,7 +131,7 @@ plot.BlandAltman <- function(
       xlim = xlim,
       ylim = ylim,
       pch = pch,
-      col = col,
+      col = col %||% par("col"),
       xaxt = "n",
       yaxt = "n",
       ...
@@ -214,7 +216,7 @@ plot.BlandAltman <- function(
       text(
         xpos,
         x$loaUpper,
-        pos = 2,
+        adj = c(1, -0.4),   # above the line
         labels = sprintf(
           "Upper LoA = %.2f",
           x$loaUpper
@@ -224,7 +226,7 @@ plot.BlandAltman <- function(
       text(
         xpos,
         x$bias,
-        pos = 2,
+        adj = c(1, -0.4),   # above the line
         labels = sprintf(
           "Bias = %.2f",
           x$bias
@@ -234,7 +236,7 @@ plot.BlandAltman <- function(
       text(
         xpos,
         x$loaLower,
-        pos = 2,
+        adj = c(1, -0.4),   # above the line
         labels = sprintf(
           "Lower LoA = %.2f",
           x$loaLower
@@ -243,15 +245,8 @@ plot.BlandAltman <- function(
       
     }
     
-    if(!is.null(stamp))
-      mtext(
-        stamp,
-        side = 1,
-        line = 4,
-        adj = 1
-      )
     
-  })
+  }, stamp = stamp)
   
   invisible(x)
   

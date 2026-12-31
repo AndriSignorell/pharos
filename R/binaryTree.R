@@ -105,7 +105,7 @@ plotBinaryTree <- function(
     lst <- vector("list", s + 1L)
     lst[[s + 1L]] <- seq_len(2^s)
     
-    for(i in s:1) {
+    for(i in rev(seq_len(s))) {
       lst[[i]] <- bimean(lst[[i + 1L]])
     }
     

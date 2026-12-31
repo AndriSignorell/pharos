@@ -14,7 +14,8 @@ convUnit(x, from, to, prefix = NULL, units = NULL)
 \item{to}{character string specifying the target unit.}
 
 \item{prefix}{data frame of SI prefixes with columns
-\code{abbr} and \code{mult}. Defaults to \link{Prefix}.}
+\code{abbr} and \code{mult}. Defaults to \link{Prefix}; prefixes added to it are
+recognised.}
 
 \item{units}{data frame of unit conversion factors with columns
 \code{from}, \code{to}, and \code{fact}. Defaults to \link{Units}.}

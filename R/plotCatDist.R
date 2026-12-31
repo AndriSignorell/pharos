@@ -122,6 +122,10 @@ plotCatDist <- function(
     if (total <= 0)
       stop("the total frequency must be positive")
     
+    # unnamed categories are numbered by position, hence before sorting
+    if (is.null(names(tab)))
+      names(tab) <- as.character(seq_along(tab))
+
     tab <- sort(tab, decreasing = TRUE)
     k <- length(tab)
     
@@ -136,8 +140,7 @@ plotCatDist <- function(
     # ── Labels ───────────────────────────────────────────────────
     labs <- names(tab)
 
-    if (is.null(labs))
-      labs <- as.character(seq_along(tab))
+    labs[is.na(labs)] <- "<NA>"
     
     if (max(nchar(labs)) > maxLabLen) {
       labs <- strTrunc(labs, maxLabLen)

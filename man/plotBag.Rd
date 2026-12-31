@@ -29,7 +29,7 @@ plotBag(x, ...)
   xax = NULL,
   yax = NULL,
   factor = 3,
-  eps = 0.00000001,
+  eps = 10^-8,
   dither = FALSE,
   points = TRUE,
   bag = TRUE,

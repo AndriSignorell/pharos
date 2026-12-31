@@ -14,7 +14,7 @@
 #' given maximal length. The default is `"..."`.
 #' @param wordBound logical. Determines if the maximal length should be reduced to
 #' the next smaller word boundary and so words are not chopped. Default is
-#' `FALSE`.
+#' `FALSE`. Strings not exceeding `maxLen` are never changed.
 #' @return The string(s) passed as \samp{x} now with a maximum length of
 #' \samp{maxLen} + 3 (for the ellipsis).
 #' 
@@ -60,37 +60,31 @@ strTrunc <- function(x,
     stop("'maxLen' must be >= 0")
   }
   
-  valid <- !is.na(x)
+  res    <- as.character(x)
+  maxLen <- rep(maxLen, length.out = length(res))
+  res[is.na(maxLen)] <- NA_character_
   
-  x2 <- x
-  x2[!valid] <- ""
+  # strings that are short enough remain untouched
+  long <- which(stringi::stri_length(res) > maxLen)
+  xx   <- res[long]
+  n    <- maxLen[long]
   
-  maxLen <- rep(maxLen, length.out = length(x2))
+  cut <- stringi::stri_sub(xx, 1, n)
   
   if (wordBound) {
     
-    x2 <- stringi::stri_extract_first_regex(
-      x2,
-      paste0("^.{0,", maxLen, "}(?=\\b)")
+    # (?s): the dot matches line breaks as well
+    word <- stringi::stri_extract_first_regex(
+      xx,
+      paste0("(?s)^.{0,", n, "}(?=\\b)")
     )
     
-    # remove trailing whitespace before adding ellipsis
-    x2 <- stringi::stri_trim_right(x2)
-    
-  } else {
-    
-    x2 <- stringi::stri_sub(x2, 1, maxLen)
+    # remove trailing whitespace before adding ellipsis; without any word
+    # boundary (e.g. "-----") the string is simply cut off
+    cut <- ifelse(is.na(word), cut, stringi::stri_trim_right(word))
   }
   
-  res <- ifelse(
-    stringi::stri_length(x) > maxLen,
-    paste0(x2, ellipsis),
-    x2
-  )
-  
-  res[!valid] <- NA_character_
+  res[long] <- paste0(cut, rep(ellipsis, length.out = length(cut)))
   
   res
 }
-
-

@@ -85,6 +85,8 @@
 findCol <- function(x, col=rev(heat.colors(100)), minX=NULL, maxX=NULL,
                       all.inside = FALSE){
   
+  if(!length(x)) return(col[0L])
+  
   if(is.null(minX)) minX <- min(pretty(x))
   if(is.null(maxX)) maxX <- max(pretty(x))
   

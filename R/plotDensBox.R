@@ -33,7 +33,8 @@
 #'   `NULL` (default) covers the data and the tails of the densities.
 #'
 #' @param heights numeric vector of length 2 specifying the relative
-#' heights of the density plot (top) and boxplot (bottom).
+#' heights of the density plot (top) and boxplot (bottom). Without effect if
+#' only one of them is drawn, which then fills the whole figure.
 #'
 #' @param col vector of colors, recycled over the groups. If `NULL`, a
 #'   palette is generated.
@@ -195,17 +196,34 @@ plotDensBox.default <- function(
     col <- rep_len(col, ng)
     
     # --- Layout ----------------------------------------------------------
-    layout(
-      matrix(c(1, 2), nrow = 2),
-      heights = heights
-    )
-    
+
+    # one row for each panel drawn, a single one fills the figure
+    isOn <- function(spec)
+      !isFALSE(spec) && !is.null(spec) && !bedrock::isNA(spec)
+    showDens <- isOn(dens)
+    showBox  <- isOn(box)
+
+    if (!showDens && !showBox)
+      stop("nothing to plot: 'dens' and 'box' are both suppressed",
+           call. = FALSE)
+
+    if (showDens && showBox)
+      layout(matrix(c(1, 2), nrow = 2), heights = heights)
+
+    # the x-axis belongs to the lowest panel
+    marBottom <- if (nzchar(xlab)) 4.5 else 3
+    xAxis <- function() {
+      .drawAxis(1, xax)
+      if (nzchar(xlab))
+        title(xlab = xlab)
+    }
+
     # ====================================================================
     # Density plot
     # ====================================================================
     
     # outer margin for the title only if there is one
-    par(mar = c(0, 4.5, 1, 1),
+    par(mar = c(if (showBox) 0 else marBottom, 4.5, 1, 1),
         oma = c(0, 0, if (nzchar(main)) 3 else 0, 0))
     
     # --- Density precalculation -----------------------------------------
@@ -244,79 +262,84 @@ plotDensBox.default <- function(
       xlim <- range(x, unlist(lapply(dens_list[hasDens], `[[`, "x")),
                     na.rm = TRUE)
     
-    # --- Empty plot ------------------------------------------------------
-    plot(
-      NA,
-      xlim = xlim,
-      ylim = c(0, ymax),
-      xaxt = "n",
-      xlab = "",
-      ylab = ylab,
-      main = ""
-    )
+    if (showDens) {
+
+      # --- Empty plot ------------------------------------------------------
+      plot(
+        NA,
+        xlim = xlim,
+        ylim = c(0, ymax),
+        xaxt = "n",
+        xlab = "",
+        ylab = ylab,
+        main = ""
+      )
     
-    # --- Grid ------------------------------------------------------------
-    bedrock::callIf(
-      graphics::grid,
-      grid,
-      defaults = list(col = "grey85")
-    )
+      # --- Grid ------------------------------------------------------------
+      bedrock::callIf(
+        graphics::grid,
+        grid,
+        defaults = list(col = "grey85")
+      )
     
-    # --- Density lines ---------------------------------------------------
-    for (i in which(hasDens)) {
+      # --- Density lines ---------------------------------------------------
+      for (i in which(hasDens)) {
       
-        d <- dens_list[[i]]
+          d <- dens_list[[i]]
         
-        lines(
-          d$x,
-          d$y,
-          col = col[i],
-          lwd = 2
-        )
+          lines(
+            d$x,
+            d$y,
+            col = col[i],
+            lwd = 2
+          )
+      }
+
+      if (!showBox)
+        xAxis()
     }
-    
+
     # ====================================================================
     # Boxplot
     # ====================================================================
     
-    # room for xlab below the axis labels (title() puts it on line 3)
-    par(mar = c(if (nzchar(xlab)) 4.5 else 3, 4.5, 1, 1))
+    if (showBox) {
+
+      # room for xlab below the axis labels (title() puts it on line 3)
+      par(mar = c(marBottom, 4.5, 1, 1))
     
-    bedrock::callIf(
+      bedrock::callIf(
       
-      graphics::boxplot,
+        graphics::boxplot,
       
-      box,
+        box,
       
-      defaults = list(
-        x = split_x,
-        horizontal = TRUE,
-        frame.plot = FALSE,
-        col = adjustcolor(col, alpha.f = 0.6),
-        ylim = xlim,
-        xlim = c(0.5, length(split_x) + 0.5),
-        xaxt = "n",
-        yaxt = "n"
+        defaults = list(
+          x = split_x,
+          horizontal = TRUE,
+          frame.plot = FALSE,
+          col = adjustcolor(col, alpha.f = 0.6),
+          ylim = xlim,
+          xlim = c(0.5, length(split_x) + 0.5),
+          xaxt = "n",
+          yaxt = "n"
+        )
       )
-    )
     
-    .drawAxis(1, xax)
+      xAxis()
     
-    # xlab was accepted but never drawn
-    if (nzchar(xlab))
-      title(xlab = xlab)
-    
-    if (!is.null(names(split_x))) {
+      if (!is.null(names(split_x))) {
       
-      axis(
-        2,
-        at = seq_along(split_x),
-        labels = names(split_x),
-        las = 1,
-        lwd = 0
-      )
+        axis(
+          2,
+          at = seq_along(split_x),
+          labels = names(split_x),
+          las = 1,
+          lwd = 0
+        )
+      }
     }
-    
+
     if (nzchar(main))
       title(main = main, outer = TRUE)
     

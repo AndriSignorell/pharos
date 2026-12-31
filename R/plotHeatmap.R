@@ -27,7 +27,7 @@
 #'   }
 #'
 #' @param col optional vector of colors. Default is a hardcoded sequential
-#'   white-to-navy ramp (`pal("Blues", n = 100)`) - deliberately not
+#'   white-to-steelblue ramp (`rev(pal("steelblue-white", n = 100))`) - deliberately not
 #'   theme-driven: cell values here are sequential (one direction, no sign
 #'   change), unlike the active theme's categorical `palette` or
 #'   diverging `twin` pair, neither of which fits a heat scale.
@@ -205,7 +205,8 @@ plotHeatmap <- function(
     # --- Colors -----------------------------------------------------------
     
     if (identical(col, .useTheme)) {
-      cols_all <- pal("steelblue-white", n = 100)
+      # low values light, high values dark
+      cols_all <- rev(pal("steelblue-white", n = 100))
       ncol_pal <- length(cols_all)
     } else {
       cols_all <- col
@@ -315,7 +316,8 @@ plotHeatmap <- function(
             graphics::text(
               x = j,
               y = ypos[i],
-              labels = lab[i, j]
+              labels = lab[i, j],
+              col    = contrastCol(cols[i, j])
             )
             
           }

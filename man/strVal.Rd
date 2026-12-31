@@ -37,14 +37,16 @@ The function supports integers, decimal numbers, and scientific notation.
 }
 \details{
 The function detects numeric values including optional signs, decimal parts,
-and scientific notation (e.g., \code{"1.23e-4"}).
+and scientific notation (e.g., \code{"1.23e-4"}). The integer part may be missing
+(\code{"-.5"}), unless the decimal separator directly follows a word or another
+separator: \code{"Art.5"} yields \code{"5"}. The decimals may be missing before an
+exponent (\code{"1.e-3"}).
 
 Whitespace between sign and number (e.g., \code{"- 2.5"}) is tolerated and
 removed before returning results.
 
-If \code{output = "numeric"} and the decimal separator \code{dec} differs
-from the current system setting (\code{getOption("OutDec")}), values are
-converted accordingly before coercion.
+If \code{output = "numeric"}, the values are coerced with \code{dec} as decimal
+separator, independent of \code{getOption("OutDec")}.
 }
 \examples{
 x <- c("value = 12.5", "x = -3.2e2 and 7", "no numbers here")

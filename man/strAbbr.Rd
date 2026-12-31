@@ -28,7 +28,8 @@ distinguishable within the input vector.
 }
 \details{
 The function ensures that abbreviations are unique (within the given
-vector) while respecting the minimum length \code{minChar}.
+vector) while respecting the minimum length \code{minChar}. Equal strings get
+the same abbreviation, \code{NA}s remain \code{NA}.
 
 For \code{method = "left"}, each string is shortened individually to the
 shortest prefix that distinguishes it from all others.

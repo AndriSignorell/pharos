@@ -9,15 +9,17 @@
 #'
 #' The available device area inside the outer margins is partitioned with
 #' [layout()] such that all plot regions have exactly the same
-#' size in inches. The horizontal gap between two adjacent columns is
-#' `horiz` margin lines, the vertical gap between two adjacent rows is
-#' `vert` lines. Since margin lines have the same physical size in
+#' size in inches, also after the device has been resized. The horizontal gap
+#' between two adjacent columns is `horiz` margin lines, the vertical gap
+#' between two adjacent rows is `vert` lines. Since margin lines have the same physical size in
 #' both directions, `horiz == vert` yields visually equal gaps.
 #'
 #' @section Bound and free scales:
 #' By default all panels share one coordinate system, and the axes are
 #' drawn on the outer panels only - the arrangement that makes small
 #' multiples comparable at a glance.
+#' If there are fewer samples than panels, the x-axis is drawn below the last
+#' panel of each column.
 #'
 #' Passing `xlim = "free"` - or a list of limits, for control over
 #' the individual panels - frees that dimension:
@@ -297,13 +299,20 @@ plotFacet <- function(
   if (plot_w <= 0 || plot_h <= 0)
     stop("Not enough space for this layout / these margin settings.")
 
-  fig_w <- plot_w + (left_mars + right_mars) * line_in
-  fig_h <- plot_h + (top_mars + bottom_mars) * line_in
-
   .withGraphicsState({
 
+    # Every panel spans 3 x 3 cells: its margins are cells of absolute size
+    # (lcm), only the plot region in the middle is relative. All plot regions
+    # so get the same share of the space left and remain equal in size when
+    # the device is resized and the plot replayed. With relative sizes for
+    # the whole figures, the margins fixed in inches would be taken off
+    # differently, and the panels with an axis would shrink more.
     lay <- matrix(seq_len(n_panels), nrow = nr, ncol = nc, byrow = TRUE)
-    layout(lay, widths = fig_w, heights = fig_h)
+    lay <- lay[rep(seq_len(nr), each = 3L), rep(seq_len(nc), each = 3L),
+               drop = FALSE]
+    layout(lay,
+           widths  = .facetCells(left_mars * line_in, right_mars * line_in),
+           heights = .facetCells(top_mars * line_in, bottom_mars * line_in))
     # outer margins in inches: independent of any later csi changes
     par(omi = oma * line_full)
 
@@ -339,8 +348,14 @@ plotFacet <- function(
                           grid_defaults))
 
       # axes on the outer panels only - unless the dimension is free, where
-      # every panel carries its own
-      if (free_x || row_i == nr) .drawAxis(1, xax)
+      # every panel carries its own. In an incomplete last row, the x-axis
+      # belongs to the last panel of each column; it lies in the empty cell
+      # below, hence xpd = NA
+      if (free_x || i + nc > n) {
+        opXpd <- par(xpd = NA)
+        .drawAxis(1, xax)
+        par(opXpd)
+      }
       if (free_y || col_i == 1)  .drawAxis(2, yax, defaults = list(las = 1))
 
       # panel content; components beyond x and y travel under their own names
@@ -350,10 +365,17 @@ plotFacet <- function(
       box()
 
       # strip above the plot region, in the reserved top margin;
-      # 'label' is set per panel and must not be overridden (warn once only)
-      callIf(titleRect, strip,
-             defaults = c(list(label = stripLabels[i]), strip_defaults),
-             forbidden = "label", warn = i == 1)
+      # 'label' is set per panel and must not be overridden (warn once only).
+      # titleRect() converts the strip height to user coordinates, which must
+      # be redone when the device is resized, hence recordGraphics()
+      strip_args <- c(list(label = stripLabels[i]), strip_defaults)
+      strip_warn <- i == 1
+      grDevices::recordGraphics(
+        callIf(titleRect, strip, defaults = strip_args,
+               forbidden = "label", warn = strip_warn),
+        list = list(strip = strip, strip_args = strip_args,
+                    strip_warn = strip_warn),
+        env = environment(plotFacet))
     }
 
     # outer annotation with explicit full-size cex (par("cex") is 'cex' here)
@@ -378,6 +400,18 @@ plotFacet <- function(
     plot_width_in = plot_w,
     plot_height_in = plot_h
   ))
+}
+
+
+# -------------------------------------------------------------------------
+# Cell sizes for layout(): margin (absolute), plot region (relative), margin
+# -------------------------------------------------------------------------
+
+# 'before' and 'after' are the margins of each row or column in inches
+#' @keywords internal
+.facetCells <- function(before, after) {
+  as.vector(rbind(graphics::lcm(before * 2.54), "1",
+                  graphics::lcm(after * 2.54)))
 }
 
 

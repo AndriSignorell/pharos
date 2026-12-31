@@ -19,7 +19,10 @@
 #' 
 #' @return `polToCart()` returns a list of x and y coordinates of the points.\cr
 #' `cartToPol()` returns a list of r for the radius and theta for the angles of the
-#' given points.
+#' given points. The angles lie in \verb{(-pi, pi]}, as returned by [atan2()];
+#' at the origin the angle is 0.\cr
+#' `cartToSph()` returns a list of r, theta and phi, `sphToCart()` a list of
+#' x, y and z.
 #' 
 #' @note Based on code by Christian W. Hoffmann
 
@@ -39,6 +42,9 @@
 #' 
 #' cartToSph(x=1, y=2, z=3)   # r=3.741657, theta=0.930274, phi=1.107149
 #' 
+#' # and back again
+#' do.call(sphToCart, cartToSph(x=1, y=2, z=3))
+#' 
 
 #' @family geometry.conversion
 #' @concept geometry
@@ -52,9 +58,9 @@ polToCart <- function(r, theta) list(x=r*cos(theta), y=r*sin(theta))
 #' @export
 #' @rdname coordinate-conversions
 cartToPol <- function(x, y) {
-  theta <- atan(y/x)
-  theta[x<0] <- theta[x<0] + pi    # atan can't find the correct square (quadrant)
-  list(r = sqrt(x^2 + y^2), theta=theta)
+  # atan2() finds the quadrant, and is defined at the origin and for NAs;
+  # Mod() does not overflow or underflow as the squares in sqrt(x^2 + y^2)
+  list(r = Mod(complex(real = x, imaginary = y)), theta = atan2(y, x))
 }
 
 
@@ -84,7 +90,7 @@ sphToCart <- function (r, theta, phi, up = TRUE) {
   vz <- polToCart(r, theta)
   xy <- polToCart(vz$y, phi)
   
-  res <- list(x=xy$x, y=xy$x, z=vz$x)
+  res <- list(x=xy$x, y=xy$y, z=vz$x)
   
   return (res)
 }

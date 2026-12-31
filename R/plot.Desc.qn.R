@@ -251,11 +251,7 @@ plot.Desc.qn <- function(x,
                # still resolves grid color/style via its own .theme() call
                # (which does follow getTheme()), but doesn't understand the
                # .useTheme sentinel object itself, so a plain TRUE is passed
-               # here rather than the sentinel. It also has no legend or box
-               # parameter; both are added manually below. A box cannot be
-               # retrofitted after the call - plotDens() restores its own
-               # par() state on exit, so a .drawBox() here would draw into
-               # the wrong (already-restored) graphics state.
+               # here rather than the sentinel.
                pharos::plotDens(
                  split_x,
                  main = .main(.panelDefault("Density by group")),
@@ -263,19 +259,9 @@ plot.Desc.qn <- function(x,
                  ylab = resolveYlab(3),
                  col  = colHere,
                  grid = TRUE,
+                 legend = legend,
                  stamp = NA, 
                  ...
-               )
-               
-               bedrock::callIf(
-                 graphics::legend,
-                 legend,
-                 defaults = .legendDefaults(list(
-                   x      = "topright",
-                   legend = names(split_x),
-                   col    = colHere,
-                   lty    = 1L
-                 ))
                )
              },
              

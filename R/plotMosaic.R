@@ -282,7 +282,8 @@ plotMosaic <- function(x,
       
       text((tiles$x0 + tiles$x1)[show] / 2,
            (tiles$y0 + tiles$y1)[show] / 2,
-           labels = labTxt[show], cex = labelSpec$cex)
+           labels = labTxt[show], cex = labelSpec$cex,
+           col = contrastCol(fillCol[show]))
     }
     
     if (horiz) {

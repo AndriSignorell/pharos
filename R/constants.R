@@ -1,14 +1,14 @@
 #' Metric Prefixes
 #'
-#' SI metric prefixes from yotta (\eqn{10^{24}}) down to yocto
-#' (\eqn{10^{-24}}), with their name, symbol and multiplier. Used as default
+#' SI metric prefixes from quetta (\eqn{10^{30}}) down to quecto
+#' (\eqn{10^{-30}}), with their name, symbol and multiplier. Used as default
 #' lookup table by \code{\link{convUnit}} and for SI-prefix formatting in
 #' \code{\link{fm}}.
 #'
 #' @docType data
 #' @name Prefix
 #' @aliases constants
-#' @format A \code{data.frame} with 20 rows and 3 columns:
+#' @format A \code{data.frame} with 24 rows and 3 columns:
 #' \describe{
 #'   \item{pref}{\code{character}, name of the prefix (e.g. \code{"kilo"}).}
 #'   \item{abbr}{\code{character}, symbol of the prefix (e.g. \code{"k"});
@@ -25,14 +25,14 @@
 #' Prefix[Prefix$abbr == "k", ]
 #' @export
 Prefix <- data.frame(
-  pref = c("yotta", "zetta", "exa", "peta", "tera", "giga", "mega", "kilo", 
+  pref = c("quetta", "ronna", "yotta", "zetta", "exa", "peta", "tera", "giga", "mega", "kilo", 
            "hecto", "deca", "deci", "centi", "milli", "micro", "nano", 
-           "pico", "femto", "atto", "zepto", "yocto"), 
-  abbr = c("Y", "Z", "E", "P", "T", "G", "M", "k", "h", "da", "d", "c", 
-           "m", "u", "n", "p", "f", "a", "z", "y"), 
-  mult = c(1e+24, 1e+21, 1e+18, 1e+15, 1e+12, 1000000000, 1000000, 1000, 100, 
+           "pico", "femto", "atto", "zepto", "yocto", "ronto", "quecto"), 
+  abbr = c("Q", "R", "Y", "Z", "E", "P", "T", "G", "M", "k", "h", "da", "d", "c", 
+           "m", "u", "n", "p", "f", "a", "z", "y", "r", "q"), 
+  mult = c(1e+30, 1e+27, 1e+24, 1e+21, 1e+18, 1e+15, 1e+12, 1000000000, 1000000, 1000, 100, 
            10, 0.1, 0.01, 0.001, 0.000001, 0.000000001, 1e-12, 1e-15, 
-           1e-18, 1e-21, 1e-24)
+           1e-18, 1e-21, 1e-24, 1e-27, 1e-30)
 )
 
 

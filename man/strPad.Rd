@@ -9,7 +9,7 @@ strPad(x, width = NULL, pad = " ", align = c("left", "right", "center"))
 \arguments{
 \item{x}{a vector of strings to be padded}
 
-\item{width}{resulting width of padded string. If x is a vector and width is
+\item{width}{minimum width of the padded string. If x is a vector and width is
 left to NULL, it will be set to the length of the largest string in x.}
 
 \item{pad}{string to pad with. Will be repeated as often as necessary.
@@ -28,8 +28,8 @@ the string
 length.
 }
 \details{
-If a string x has more characters than width, it will be chopped on the
-length of width.
+Strings with more characters than \code{width} are returned unchanged, use
+\code{\link[=strTrunc]{strTrunc()}} or \code{\link[=strLeft]{strLeft()}} to shorten them. \code{NA}s remain \code{NA}.
 }
 \examples{
 
@@ -38,9 +38,8 @@ strPad("My string", 25, "XoX", "center")
 
 }
 \seealso{
-\code{\link[=strAlign]{strAlign()}}, \code{\link[=strTrunc]{strTrunc()}}
-
 \link{string-overview} for an overview of all string utilities in pharos.
+\code{\link[=strAlign]{strAlign()}}, \code{\link[=strTrunc]{strTrunc()}}
 }
 \concept{formatting}
 \concept{string-manipulation}

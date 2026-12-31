@@ -30,17 +30,17 @@ lineToUser <- function(line, side) {
 
   lh <- par('cin')[2] * par('cex') * par('lheight')
   
-  x_off <- diff(grconvertX(0:1, 'inches', 'user'))
-  y_off <- diff(grconvertY(0:1, 'inches', 'user'))
+  # by way of inches, starting from the edge of the plot region, which holds
+  # for logarithmic axes as well
+  xLine <- function(npc, d)
+    grconvertX(grconvertX(npc, 'npc', 'inches') + d, 'inches', 'user')
+  yLine <- function(npc, d)
+    grconvertY(grconvertY(npc, 'npc', 'inches') + d, 'inches', 'user')
   
   switch(side,
-         `1` = par('usr')[3] - line * y_off * lh,
-         `2` = par('usr')[1] - line * x_off * lh,
-         `3` = par('usr')[4] + line * y_off * lh,
-         `4` = par('usr')[2] + line * x_off * lh,
+         `1` = yLine(0, -line * lh),
+         `2` = xLine(0, -line * lh),
+         `3` = yLine(1,  line * lh),
+         `4` = xLine(1,  line * lh),
          stop("side must be 1, 2, 3, or 4", call.=FALSE))
-
 }
-
-
-

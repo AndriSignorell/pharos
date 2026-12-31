@@ -89,7 +89,7 @@ barText <- function(height, mids, labels = height, beside = FALSE, horiz = FALSE
   .btext <- function(x, y = NULL, labels, adj = NULL,
                      cex = 1, col = NULL, ...) {
     boxedText(x = x, y = y, labels = labels,
-              adj = adj, cex = cex, col = col, ...)
+              adj = adj, cex = cex, col = col, xpd = TRUE, ...)
   }
   
   ## ------------------------------------------------------------------
@@ -100,8 +100,11 @@ barText <- function(height, mids, labels = height, beside = FALSE, horiz = FALSE
     beside <- TRUE
   }
   
-  if(!is.null(col))
-    col    <- t(matrix(rep_len(col, length(height)), nrow = nrow(height)))
+  if (!is.null(col)) {
+    col <- matrix(rep_len(col, length(height)), nrow = nrow(height))
+    # the stacked labels are drawn transposed, those beside are not
+    if (!beside) col <- t(col)
+  }
   # else leave NULL
   
   offset <- rep_len(as.vector(offset), length(height))
@@ -141,6 +144,7 @@ barText <- function(height, mids, labels = height, beside = FALSE, horiz = FALSE
       
       pp <- recycle(b = mids, x = x, labels = labels,
                     adjx = adjx, adjy = adjy)
+      colLab <- if (!is.null(col)) rep_len(col, attr(pp, "maxdim"))
       
       for (i in seq_len(attr(pp, "maxdim"))) {
         with(pp,
@@ -148,7 +152,7 @@ barText <- function(height, mids, labels = height, beside = FALSE, horiz = FALSE
                x = x[i], y = mids[i],
                labels = labels[i],
                adj = c(adjx[i], adjy[i]),
-               cex = cex, col = col, xpd = TRUE, ...
+               cex = cex, col = colLab[i], xpd = TRUE, ...
              )
         )
       }
@@ -209,12 +213,12 @@ barText <- function(height, mids, labels = height, beside = FALSE, horiz = FALSE
     .btext(x = x, y = mids,
            labels = t(labels),
            adj = c(adj_base, 0.5),
-           cex = cex, col = col, ...)
+           cex = cex, col = col, xpd = TRUE, ...)
   } else {
     .btext(x = mids, y = x,
            labels = t(labels),
            adj = c(0.5, adj_base),
-           cex = cex, col = col, ...)
+           cex = cex, col = col, xpd = TRUE, ...)
   }
   
   invisible(x)

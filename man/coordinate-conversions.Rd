@@ -31,7 +31,10 @@ x-y plane, else theta is measured from the z-axis.}
 \value{
 \code{polToCart()} returns a list of x and y coordinates of the points.\cr
 \code{cartToPol()} returns a list of r for the radius and theta for the angles of the
-given points.
+given points. The angles lie in \verb{(-pi, pi]}, as returned by \code{\link[=atan2]{atan2()}};
+at the origin the angle is 0.\cr
+\code{cartToSph()} returns a list of r, theta and phi, \code{sphToCart()} a list of
+x, y and z.
 }
 \description{
 Transform cartesian into polar coordinates, resp. to spherical coordinates
@@ -58,6 +61,9 @@ polToCart(r=c(1,2,3), theta=pi/2)
 polToCart(r=c(1,2,3), theta=pi/2)
 
 cartToSph(x=1, y=2, z=3)   # r=3.741657, theta=0.930274, phi=1.107149
+
+# and back again
+do.call(sphToCart, cartToSph(x=1, y=2, z=3))
 
 }
 \seealso{

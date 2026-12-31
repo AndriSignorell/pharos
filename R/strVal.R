@@ -22,14 +22,16 @@
 #'
 #' @details
 #' The function detects numeric values including optional signs, decimal parts,
-#' and scientific notation (e.g., `"1.23e-4"`).
+#' and scientific notation (e.g., `"1.23e-4"`). The integer part may be missing
+#' (`"-.5"`), unless the decimal separator directly follows a word or another
+#' separator: `"Art.5"` yields `"5"`. The decimals may be missing before an
+#' exponent (`"1.e-3"`).
 #'
 #' Whitespace between sign and number (e.g., `"- 2.5"`) is tolerated and
 #' removed before returning results.
 #'
-#' If `output = "numeric"` and the decimal separator `dec` differs
-#' from the current system setting (`getOption("OutDec")`), values are
-#' converted accordingly before coercion.
+#' If `output = "numeric"`, the values are coerced with `dec` as decimal
+#' separator, independent of `getOption("OutDec")`.
 #'
 #' @seealso [as.numeric()], [stringi::stri_extract_all_regex()]
 #'
@@ -65,13 +67,19 @@ strVal <- function(x,
   
   output <- match.arg(output)
   
-  pat  <- paste0("([+-]\\s?)?\\d+(", ifelse(dec == ".", "\\.", dec), "\\d+)?([eE][+-]?\\d+)?")
+  # A number may start with the decimal separator (".5"), but only if this does
+  # not follow a word or another separator: "Art.5" and "1.2.5" contain a 5
+  d    <- paste0("\\Q", dec, "\\E")
+  pat  <- paste0("([+-]\\s?)?",
+                 "(\\d+(", d, "(\\d+|(?=[eE][+-]?\\d)))?|(?<!\\w|", d, ")", d, "\\d+)",
+                 "([eE][+-]?\\d+)?")
   vals <- stringi::stri_extract_all_regex(x, pat)
-  vals <- lapply(vals, function(v) stringi::stri_replace_all_fixed(v, " ", ""))
+  vals <- lapply(vals, function(v) stringi::stri_replace_all_regex(v, "\\s", ""))
   
-  if (output == "numeric" && dec != getOption("OutDec")) {
+  # as.numeric() expects a point, whatever getOption("OutDec") says
+  if (output == "numeric" && dec != ".") {
     vals <- lapply(vals, function(v)
-      stringi::stri_replace_all_fixed(v, dec, getOption("OutDec")))
+      stringi::stri_replace_all_fixed(v, dec, "."))
   }
   
   if (collapse) {

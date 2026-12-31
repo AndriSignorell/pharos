@@ -29,6 +29,7 @@
 #'
 #' @param x numeric vector of x-coordinates.
 #' @param y numeric vector of y-coordinates. Must have the same length as `x`.
+#'   Pairs with missing or infinite values are left out.
 #'
 #' @param main optional main title of the plot.
 #' @param xlab,ylab axis labels.
@@ -125,6 +126,14 @@ plotDens2D <- function(
   .withGraphicsState({
     
     .applyParFromDots(...)
+    
+    if (length(x) != length(y))
+      stop("'x' and 'y' must have the same length", call. = FALSE)
+    
+    # complete pairs only
+    ok <- is.finite(x) & is.finite(y)
+    x  <- x[ok]
+    y  <- y[ok]
     
     bw <- c(.bandwidth.nrd(x), .bandwidth.nrd(y))
     

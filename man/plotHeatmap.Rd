@@ -50,7 +50,7 @@ color scaling. If \code{NULL}, the range of the data is used.}
 }}
 
 \item{col}{optional vector of colors. Default is a hardcoded sequential
-white-to-navy ramp (\code{pal("Blues", n = 100)}) - deliberately not
+white-to-steelblue ramp (\code{rev(pal("steelblue-white", n = 100))}) - deliberately not
 theme-driven: cell values here are sequential (one direction, no sign
 change), unlike the active theme's categorical \code{palette} or
 diverging \code{twin} pair, neither of which fits a heat scale.}

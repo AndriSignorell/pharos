@@ -17,7 +17,7 @@ given maximal length. The default is \code{"..."}.}
 
 \item{wordBound}{logical. Determines if the maximal length should be reduced to
 the next smaller word boundary and so words are not chopped. Default is
-\code{FALSE}.}
+\code{FALSE}. Strings not exceeding \code{maxLen} are never changed.}
 }
 \value{
 The string(s) passed as \samp{x} now with a maximum length of

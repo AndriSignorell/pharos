@@ -37,7 +37,7 @@ as given.}
 \item{ylab}{label for the y-axis. Default is \code{"density"}.}
 
 \item{xlim}{numeric vector of length 2. x-axis limits passed to
-\code{\link[=curve]{curve()}}.}
+\code{\link[=curve]{curve()}}. \code{NULL} (default) uses the range of \code{breaks}.}
 
 \item{col}{color(s) for the shaded areas. Recycled if shorter than the
 number of areas. Defaults to the "helsana" palette.}
