@@ -15,7 +15,7 @@ distinguishable within the input vector."><meta property="og:image" content="htt
 
     <a class="navbar-brand me-2" href="../index.html">pharos</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.19</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.20</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -80,7 +80,8 @@ they are distinguishable</p></li>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>The function ensures that abbreviations are unique (within the given
-vector) while respecting the minimum length <code>minChar</code>.</p>
+vector) while respecting the minimum length <code>minChar</code>. Equal strings get
+the same abbreviation, <code>NA</code>s remain <code>NA</code>.</p>
 <p>For <code>method = "left"</code>, each string is shortened individually to the
 shortest prefix that distinguishes it from all others.</p>
 <p>For <code>method = "fix"</code>, a single prefix length is chosen such that all

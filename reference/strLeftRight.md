@@ -23,7 +23,8 @@ strRight(x, n)
   a positive or a negative integer, the number of characters to cut. If
   n is negative, this number of characters will be cut off from the
   right with `strLeft` and from the left with `strRight`.  
-  n will be recycled.
+  n will be recycled. If there are fewer than `n` characters, the whole
+  string is returned, resp. the empty string for negative `n`.
 
 ## Value
 

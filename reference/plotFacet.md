@@ -161,17 +161,18 @@ size `plot_width_in`, `plot_height_in` in inches.
 
 The available device area inside the outer margins is partitioned with
 [`layout()`](https://rdrr.io/r/graphics/layout.html) such that all plot
-regions have exactly the same size in inches. The horizontal gap between
-two adjacent columns is `horiz` margin lines, the vertical gap between
-two adjacent rows is `vert` lines. Since margin lines have the same
-physical size in both directions, `horiz == vert` yields visually equal
-gaps.
+regions have exactly the same size in inches, also after the device has
+been resized. The horizontal gap between two adjacent columns is `horiz`
+margin lines, the vertical gap between two adjacent rows is `vert`
+lines. Since margin lines have the same physical size in both
+directions, `horiz == vert` yields visually equal gaps.
 
 ## Bound and free scales
 
 By default all panels share one coordinate system, and the axes are
 drawn on the outer panels only - the arrangement that makes small
-multiples comparable at a glance.
+multiples comparable at a glance. If there are fewer samples than
+panels, the x-axis is drawn below the last panel of each column.
 
 Passing `xlim = "free"` - or a list of limits, for control over the
 individual panels - frees that dimension: every panel gets its own

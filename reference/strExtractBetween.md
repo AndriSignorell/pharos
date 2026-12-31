@@ -38,13 +38,15 @@ The function uses regular expressions to extract the first substring
 between `left` and `right`. Internally, it constructs a pattern of the
 form:
 
-- greedy: `left (.*) right`
+- greedy: `(?:left)(.*)(?:right)`
 
-- non-greedy: `left (.*?) right`
+- non-greedy: `(?:left)(.*?)(?:right)`
+
+`left` and `right` may contain alternations and capture groups of their
+own.
 
 Extraction is performed using
-[`stringi::stri_match_first_regex()`](https://rdrr.io/pkg/stringi/man/stri_match.html),
-which returns the first captured group.
+[`stringi::stri_match_first_regex()`](https://rdrr.io/pkg/stringi/man/stri_match.html).
 
 ## See also
 
@@ -66,4 +68,8 @@ strExtractBetween(x, "\\[", "\\]")
 # greedy
 strExtractBetween("a[1]b[2]c", "\\[", "\\]", greedy = TRUE)
 #> [1] "1]b[2"
+
+# alternative delimiters
+strExtractBetween(c("ID:123;", "NR:456;"), "ID:|NR:", ";")
+#> [1] "123" "456"
 ```

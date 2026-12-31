@@ -36,7 +36,8 @@ A character vector of abbreviated strings.
 ## Details
 
 The function ensures that abbreviations are unique (within the given
-vector) while respecting the minimum length `minChar`.
+vector) while respecting the minimum length `minChar`. Equal strings get
+the same abbreviation, `NA`s remain `NA`.
 
 For `method = "left"`, each string is shortened individually to the
 shortest prefix that distinguishes it from all others.

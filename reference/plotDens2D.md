@@ -32,6 +32,7 @@ plotDens2D(
 - y:
 
   numeric vector of y-coordinates. Must have the same length as `x`.
+  Pairs with missing or infinite values are left out.
 
 - main:
 

@@ -47,14 +47,16 @@ character or numeric vector with concatenated values per element.
 ## Details
 
 The function detects numeric values including optional signs, decimal
-parts, and scientific notation (e.g., `"1.23e-4"`).
+parts, and scientific notation (e.g., `"1.23e-4"`). The integer part may
+be missing (`"-.5"`), unless the decimal separator directly follows a
+word or another separator: `"Art.5"` yields `"5"`. The decimals may be
+missing before an exponent (`"1.e-3"`).
 
 Whitespace between sign and number (e.g., `"- 2.5"`) is tolerated and
 removed before returning results.
 
-If `output = "numeric"` and the decimal separator `dec` differs from the
-current system setting (`getOption("OutDec")`), values are converted
-accordingly before coercion.
+If `output = "numeric"`, the values are coerced with `dec` as decimal
+separator, independent of `getOption("OutDec")`.
 
 ## See also
 

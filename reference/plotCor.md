@@ -260,9 +260,9 @@ idx <- order.dendrogram(as.dendrogram(
 plotCor(m[idx, idx])
 
 
-# plot only upper triangular matrix and move legend to bottom
+# show significant correlations only, as upper triangle, with the legend
+# below the plot
 m <- cor(mtcars)
-m[lower.tri(m, diag=TRUE)] <- NA
 
 # get the p-values
 p <- outer(
@@ -271,13 +271,10 @@ p <- outer(
     cor.test(mtcars[[v1]], mtcars[[v2]], method = "pearson")$p.value
   )
 )
-dimnames(p) <- list(vars, vars)
 m[p > 0.05] <- NA
 
-plotCor(m, mar=c(8,8,8,8), yaxt="n",
-         legend = list(x="bottom", inset=-.15, horiz=TRUE, 
-                       height=abs(lineToUser(line = 2.5, side = 1)), 
-                       width=ncol(m)))
-mtext(text = rev(rownames(m)), side = 4, at=1:ncol(m), las=1, line = -5, cex=0.8)
+plotCor(m, triangle = "upper", diag = FALSE, mar = c(5, 5, 5, 2),
+        legend = list(x = 0.5, y = 0, horiz = TRUE,
+                      width = ncol(m), height = 0.6))
 
 ```

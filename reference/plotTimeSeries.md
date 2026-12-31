@@ -20,7 +20,9 @@ plotTimeSeries(
 
 - x:
 
-  univariate time series.
+  univariate time series. Missing values are allowed; the
+  autocorrelations are then based on the complete pairs, see
+  [`stats::acf()`](https://rdrr.io/r/stats/acf.html).
 
 - main:
 

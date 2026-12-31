@@ -4,6 +4,12 @@
 
 ### Breaking changes
 
+- `strDist(method = "normlevenshtein")` returns a distance, as the other
+  methods and its class `"dist"` suggest: 0 for identical strings and 1
+  for strings that have nothing in common. It used to return the
+  similarity, now obtained by `1 - strDist(...)`. The distance is
+  related to the largest one possible, so that it lies between 0 and 1
+  for all costs.
 - The plot functions that now take `xax`/`yax` draw their axes
   themselves. Passing `xaxt` or `yaxt` through `...` therefore fails
   with “formal argument matched by multiple actual arguments”; use
@@ -49,6 +55,23 @@
   [`convUnit()`](https://andrisignorell.github.io/pharos/reference/convUnit.md),
   is exported and documented alongside `Prefix`, so that the available
   units can be looked up and extended (`convUnit(..., units = )`).
+
+- [`plotTreemap()`](https://andrisignorell.github.io/pharos/reference/plotTreemap.md)
+  takes its default colors from the theme palette instead of
+  [`rainbow()`](https://rdrr.io/r/grDevices/palettes.html): one for each
+  rectangle, or one for each group, shaded by size. Labels are black or
+  white, whichever contrasts better, group names shine through beneath
+  them, and borders are white. One-dimensional tables are accepted,
+  `NA`s and zeros left out.
+
+- [`plotTreemap()`](https://andrisignorell.github.io/pharos/reference/plotTreemap.md)
+  returns the coordinates and values of the rectangles as well (element
+  `rect` of each group).
+
+- `Prefix` contains the SI prefixes of 2022: quetta, ronna, ronto and
+  quecto. They are recognised by
+  [`convUnit()`](https://andrisignorell.github.io/pharos/reference/convUnit.md)
+  and used by `fm(fmt = "engabb")`.
 
 - Axis specification `xax`/`yax` throughout:
   [`plotLines()`](https://andrisignorell.github.io/pharos/reference/plotLines.md),
@@ -100,11 +123,127 @@
   off the ECDF, as the layout kept a row for the suppressed panel. The
   panels drawn now share the whole height, and `heights` refers to them.
   Suppressing all panels is an error.
+- [`plotFacet()`](https://andrisignorell.github.io/pharos/reference/plotFacet.md):
+  after resizing the device, the panels carrying an axis were smaller
+  than the others and the strips were squeezed. Plot regions now remain
+  equal and strips keep their height. In layouts of up to 2 x 2 panels,
+  the first panel had longer ticks than the others.
+- [`sphToCart()`](https://andrisignorell.github.io/pharos/reference/coordinate-conversions.md)
+  returned x as y coordinate.
+  [`cartToPol()`](https://andrisignorell.github.io/pharos/reference/coordinate-conversions.md)
+  failed for `NA`s and returned `NaN` at the origin, which passed on to
+  [`cartToSph()`](https://andrisignorell.github.io/pharos/reference/coordinate-conversions.md).
+  It is now based on [`atan2()`](https://rdrr.io/r/base/Trig.html), so
+  that angles in the third quadrant are negative (-3/4 pi instead of 5/4
+  pi).
+- [`plotTreemap()`](https://andrisignorell.github.io/pharos/reference/plotTreemap.md)
+  failed for groups without any positive value, for an empty group name
+  and for a category `NA`, which is labelled `<NA>`.
+- [`plotFacet()`](https://andrisignorell.github.io/pharos/reference/plotFacet.md)
+  with fewer samples than panels draws the x-axis below the last panel
+  of each column, no longer in the last row only.
+- [`strDist()`](https://andrisignorell.github.io/pharos/reference/strDist.md)
+  rejects negative and non-finite costs.
+- [`strVal()`](https://andrisignorell.github.io/pharos/reference/strVal.md)
+  read `"1.e-3"` as 1 and -3.
+- [`as.CI()`](https://andrisignorell.github.io/pharos/reference/as.CI.md)
+  takes values completely named `est`, `lci` and `uci` by name; in a
+  different order, limits and estimates were interchanged.
+- [`cartToPol()`](https://andrisignorell.github.io/pharos/reference/coordinate-conversions.md)
+  no longer overflows or underflows for extreme coordinates.
+- [`strPad()`](https://andrisignorell.github.io/pharos/reference/strPad.md)
+  rejects an empty `pad`. The documentation claimed that longer strings
+  are cut off; `width` is the minimum width.
+- [`strDist()`](https://andrisignorell.github.io/pharos/reference/strDist.md)
+  returned wrong, even negative Levenshtein distances for `gap != 1`,
+  and treated the empty string as one symbol.
+- [`plotCatDist()`](https://andrisignorell.github.io/pharos/reference/plotCatDist.md)
+  numbered the categories of an unnamed frequency vector after sorting,
+  so that they were labelled by rank instead of position. A category
+  `NA` caused an error.
+- [`strVal()`](https://andrisignorell.github.io/pharos/reference/strVal.md)
+  read `"-.5"` as 5, returned `NA` for decimals if `getOption("OutDec")`
+  was not a point, and kept tabs between sign and number.
+- [`as.CI()`](https://andrisignorell.github.io/pharos/reference/as.CI.md)
+  dropped the grouping variables beyond the third one in results of
+  [`tapply()`](https://rdrr.io/r/base/tapply.html), and failed for empty
+  cells, which now yield rows of `NA`s.
+- [`strLeft()`](https://andrisignorell.github.io/pharos/reference/strLeftRight.md)
+  and
+  [`strRight()`](https://andrisignorell.github.io/pharos/reference/strLeftRight.md)
+  returned wrong parts if `n` exceeded the length of the string.
+- [`strExtractBetween()`](https://andrisignorell.github.io/pharos/reference/strExtractBetween.md)
+  failed for delimiters with alternations or capture groups.
+- [`strSplit()`](https://andrisignorell.github.io/pharos/reference/strSplit.md)
+  did not work with its default `split = ""`; it now splits into
+  characters.
+- `strTrunc(wordBound = TRUE)` changed strings that were short enough,
+  and returned `NA` for strings without a word boundary.
+- [`plotQQ()`](https://andrisignorell.github.io/pharos/reference/plotQQ.md)
+  with a single value, `plotMiss(cluster = TRUE)` with a single
+  observation and
+  [`plotPropCI()`](https://andrisignorell.github.io/pharos/reference/plotPropCI.md)
+  with an empty row no longer fail.
+- [`plotTreemap()`](https://andrisignorell.github.io/pharos/reference/plotTreemap.md)
+  assigned vectors of label colors and sizes to the wrong rectangles,
+  and texts and colors of groups to the wrong groups, if these were not
+  sorted by size; vectors for `border` and `lwd` were ignored beyond the
+  first value. Duplicated names caused an error.
+- [`plot()`](https://rdrr.io/r/graphics/plot.default.html) of a
+  `BlandAltman` object drew no points unless `col` was given. The labels
+  are placed above their lines, and `stamp` works as in the other plots.
+- [`plotHeatmap()`](https://andrisignorell.github.io/pharos/reference/plotHeatmap.md)
+  drew high values light and low values dark, contrary to the
+  documentation. Values are printed in black or white, whichever
+  contrasts better, as in
+  [`plotMosaic()`](https://andrisignorell.github.io/pharos/reference/plotMosaic.md).
+- [`plotDensBox()`](https://andrisignorell.github.io/pharos/reference/plotDensBox.md)
+  with `box = FALSE` or `dens = FALSE` left half of the figure empty,
+  with the axis in the middle of the density plot.
+- [`strAbbr()`](https://andrisignorell.github.io/pharos/reference/strAbbr.md)
+  looped endlessly for duplicated strings, which now share their
+  abbreviation.
+  [`strAbbr()`](https://andrisignorell.github.io/pharos/reference/strAbbr.md)
+  and
+  [`strPad()`](https://andrisignorell.github.io/pharos/reference/strPad.md)
+  failed for `NA`s.
+- [`barText()`](https://andrisignorell.github.io/pharos/reference/barText.md)
+  mixed up vectors of colors for bars drawn beside each other.
+- [`boxedText()`](https://andrisignorell.github.io/pharos/reference/boxedText.md)
+  clipped the text, but not its box, at the plot region, also in
+  [`barText()`](https://andrisignorell.github.io/pharos/reference/barText.md)
+  and
+  [`plotBar()`](https://andrisignorell.github.io/pharos/reference/plotBar.md);
+  with `pos`, the box stayed behind.
+- [`lineToUser()`](https://andrisignorell.github.io/pharos/reference/lineToUser.md),
+  [`titleRect()`](https://andrisignorell.github.io/pharos/reference/titleRect.md),
+  [`abcCoords()`](https://andrisignorell.github.io/pharos/reference/abcCoords.md)
+  and `axisBreak(style = "gap")` returned or used wrong positions on
+  logarithmic axes.
+- [`plot()`](https://rdrr.io/r/graphics/plot.default.html) of a
+  `Desc.qn` object drew two legends for the densities.
+- `plotFreqDist(hist = list(xaxt = "s"))` drew the axis over the
+  boxplot.
+- [`plotProbDist()`](https://andrisignorell.github.io/pharos/reference/plotProbDist.md)
+  without `xlim` drew the range from 0 to 1, now the range of `breaks`.
+- [`plotDens2D()`](https://andrisignorell.github.io/pharos/reference/plotDens2D.md)
+  and
+  [`plotTimeSeries()`](https://andrisignorell.github.io/pharos/reference/plotTimeSeries.md)
+  accept missing values,
+  [`plotBinaryTree()`](https://andrisignorell.github.io/pharos/reference/binaryTree.md)
+  a single value,
+  [`findCol()`](https://andrisignorell.github.io/pharos/reference/findCol.md)
+  an empty vector, and
+  [`plotXY()`](https://andrisignorell.github.io/pharos/reference/plotXY.md)
+  too few points for a loess curve, which is left out with a warning.
 - [`convUnit()`](https://andrisignorell.github.io/pharos/reference/convUnit.md)
   never returned for energy units (`convUnit(1, "Wh", "J")`), as the
   path search did not stop once all reachable units were visited, and
   rejected prefixed derived units (`"kN"`, `"kJ"`, `"hPa"`, `"MW"`) as
   not dimensionally compatible.
+- [`convUnit()`](https://andrisignorell.github.io/pharos/reference/convUnit.md)
+  ignored prefixes added by the user (`convUnit(..., prefix = )`), as
+  the admissible symbols were hard coded.
 - Several factors used by
   [`convUnit()`](https://andrisignorell.github.io/pharos/reference/convUnit.md)
   were wrong or rounded: the yard is 0.9144 m (was 0.914), the ton of

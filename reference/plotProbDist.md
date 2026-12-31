@@ -54,7 +54,8 @@ plotProbDist(
 - xlim:
 
   numeric vector of length 2. x-axis limits passed to
-  [`curve()`](https://rdrr.io/r/graphics/curve.html).
+  [`curve()`](https://rdrr.io/r/graphics/curve.html). `NULL` (default)
+  uses the range of `breaks`.
 
 - col:
 

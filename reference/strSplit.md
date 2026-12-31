@@ -22,7 +22,8 @@ strSplit(x, split = "", fixed = FALSE)
 - split:
 
   a character string specifying the delimiter (if `fixed = TRUE`) or a
-  regular expression (if `fixed = FALSE`)
+  regular expression (if `fixed = FALSE`). The default `""` splits into
+  single characters.
 
 - fixed:
 
@@ -56,6 +57,9 @@ for an overview of all string utilities in pharos.
 ## Examples
 
 ``` r
+strSplit("abc")
+#> [1] "a" "b" "c"
+
 strSplit("a,b,c", ",", fixed = TRUE)
 #> [1] "a" "b" "c"
 

@@ -17,7 +17,7 @@ higher-level regions."><meta property="og:image" content="https://andrisignorell
 
     <a class="navbar-brand me-2" href="../index.html">pharos</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.19</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.20</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -69,7 +69,9 @@ higher-level regions.</p>
 
 
 <dl><dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
-<dd><p>numeric vector of positive values determining the rectangle sizes.</p></dd>
+<dd><p>numeric vector (or one-dimensional table) of non-negative values
+determining the rectangle sizes. <code>NA</code>s and zeros have no area and are
+left out.</p></dd>
 
 
 <dt id="arg-groups">groups<a class="anchor" aria-label="anchor" href="#arg-groups"></a></dt>
@@ -81,7 +83,9 @@ of the group regions as well: it holds the grouping variable (element
 <code>labels</code>, e.g.
 <code>groups = list(grp, area = list(border = "black", lwd = 2))</code>. By
 default, group names are used as labels when more than one group is
-present.</p></dd>
+present. Vectors in <code>area</code> and <code>labels</code> refer to the groups in the order
+of their levels, resp. in alphabetical order. Values without a group
+(<code>NA</code>) are left out.</p></dd>
 
 
 <dt id="arg-main">main<a class="anchor" aria-label="anchor" href="#arg-main"></a></dt>
@@ -92,18 +96,20 @@ present.</p></dd>
 <dd><p>controls the appearance of individual rectangles.</p><ul><li><p><code>NULL</code> or <code>TRUE</code>: use defaults.</p></li>
 <li><p><code>FALSE</code> or <code>NA</code>: suppress rectangle fill.</p></li>
 <li><p>Atomic vector: interpreted as <code>col</code>.</p></li>
-<li><p>List: graphical parameters such as <code>col</code>, <code>border</code>,
-and <code>lwd</code>.</p></li>
-</ul></dd>
+<li><p>List: graphical parameters <code>col</code>, <code>border</code>, and <code>lwd</code>.</p></li>
+</ul><p>All of them are recycled along <code>x</code>. The default colors come from the
+palette of the theme (see <a href="theme.html">theme</a>): one color for each rectangle, or, with
+more than one group, one for each group, getting lighter with decreasing
+size.</p></dd>
 
 
 <dt id="arg-labels">labels<a class="anchor" aria-label="anchor" href="#arg-labels"></a></dt>
 <dd><p>controls the labels of individual rectangles.</p><ul><li><p><code>NULL</code> or <code>TRUE</code>: use default labels (<code>names(x)</code>).</p></li>
 <li><p><code>FALSE</code> or <code>NA</code>: suppress labels.</p></li>
 <li><p>Character vector: interpreted as label text.</p></li>
-<li><p>List: label properties such as <code>text</code>, <code>col</code>, and
-<code>cex</code>.</p></li>
-</ul></dd>
+<li><p>List: label properties <code>text</code>, <code>col</code>, and <code>cex</code>.</p></li>
+</ul><p>All of them are recycled along <code>x</code>. By default, <code>col</code> is black or white,
+whichever contrasts better with the rectangle.</p></dd>
 
 
 <dt id="arg-stamp">stamp<a class="anchor" aria-label="anchor" href="#arg-stamp"></a></dt>
@@ -119,8 +125,11 @@ resolves to <code>getTheme()$stamp</code>. <code>TRUE</code>/<code>FALSE</code>/
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>Invisibly returns a list containing the coordinates of group centres
-and the centres of their child rectangles.</p>
+    <p>Invisibly returns a list with an element for each group, the largest
+first, containing the coordinates of the group centre (<code>groups</code>), the
+centres of its rectangles (<code>child</code>), and the rectangles themselves (<code>rect</code>):
+a data frame with the columns <code>id</code>, <code>x0</code>, <code>y0</code>, <code>x1</code>, <code>y1</code> and <code>value</code>. They
+may be used to add further text or to highlight single rectangles.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
@@ -157,27 +166,100 @@ appearance of the plot while keeping the main function signature compact.</p>
 <span class="r-in"><span><span class="fu">plotTreemap</span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="plotTreemap-1.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="fu">plotTreemap</span><span class="op">(</span></span></span>
-<span class="r-in"><span>  <span class="va">x</span>,</span></span>
-<span class="r-in"><span>  labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>col <span class="op">=</span> <span class="st">"white"</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="co"># one color, labels with values, text size following the area</span></span></span>
+<span class="r-in"><span><span class="fu">plotTreemap</span><span class="op">(</span><span class="va">x</span>,</span></span>
+<span class="r-in"><span>  area   <span class="op">=</span> <span class="st">"steelblue"</span>,</span></span>
+<span class="r-in"><span>  labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>text <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span>, <span class="st">"\n"</span>, <span class="fu"><a href="fm.html">fm</a></span><span class="op">(</span><span class="va">x</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span>, fmt <span class="op">=</span> <span class="st">"%"</span>,</span></span>
+<span class="r-in"><span>                                                 digits <span class="op">=</span> <span class="fl">0</span><span class="op">)</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>                cex  <span class="op">=</span> <span class="fl">0.6</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">sqrt</a></span><span class="op">(</span><span class="va">x</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>  main   <span class="op">=</span> <span class="st">"Shares"</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="plotTreemap-2.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="va">grp</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"G1"</span>, <span class="st">"G1"</span>, <span class="st">"G1"</span>, <span class="st">"G2"</span>, <span class="st">"G2"</span>, <span class="st">"G2"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="co"># groups: one color each, shaded by size</span></span></span>
+<span class="r-in"><span><span class="va">pop</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/setNames.html" class="external-link">setNames</a></span><span class="op">(</span><span class="va">state.x77</span><span class="op">[</span>, <span class="st">"Population"</span><span class="op">]</span>, <span class="va">state.abb</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="fu">plotTreemap</span><span class="op">(</span></span></span>
-<span class="r-in"><span>  <span class="va">x</span>,</span></span>
-<span class="r-in"><span>  groups <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="va">grp</span>, labels <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">plotTreemap</span><span class="op">(</span><span class="va">pop</span>, groups <span class="op">=</span> <span class="va">state.region</span>,</span></span>
+<span class="r-in"><span>  labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>cex <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">pmax</a></span><span class="op">(</span><span class="fl">0.4</span>, <span class="fl">2</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">sqrt</a></span><span class="op">(</span><span class="va">pop</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="va">pop</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>  main   <span class="op">=</span> <span class="st">"US population by state, 1975"</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="plotTreemap-3.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="fu">plotTreemap</span><span class="op">(</span></span></span>
-<span class="r-in"><span>  <span class="va">x</span>,</span></span>
-<span class="r-in"><span>  groups <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="va">grp</span>, area <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>border <span class="op">=</span> <span class="st">"black"</span>, lwd <span class="op">=</span> <span class="fl">2</span><span class="op">)</span><span class="op">)</span>,</span></span>
-<span class="r-in"><span>  area <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/grDevices/palettes.html" class="external-link">terrain.colors</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span><span class="op">)</span>,</span></span>
-<span class="r-in"><span>  labels <span class="op">=</span> <span class="cn">FALSE</span></span></span>
-<span class="r-in"><span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="co"># appearance of the groups; vectors follow the levels of state.region</span></span></span>
+<span class="r-in"><span><span class="fu">plotTreemap</span><span class="op">(</span><span class="va">pop</span>,</span></span>
+<span class="r-in"><span>  groups <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="va">state.region</span>,</span></span>
+<span class="r-in"><span>                area   <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>border <span class="op">=</span> <span class="st">"grey30"</span>, lwd <span class="op">=</span> <span class="fl">3</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>                labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>text <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"NE"</span>, <span class="st">"S"</span>, <span class="st">"NC"</span>, <span class="st">"W"</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>                              col <span class="op">=</span> <span class="st">"grey30"</span>, cex <span class="op">=</span> <span class="fl">2</span><span class="op">)</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>  area   <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>col <span class="op">=</span> <span class="st">"grey92"</span>, border <span class="op">=</span> <span class="st">"grey70"</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>  labels <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="plotTreemap-4.png" alt="" width="700" height="433"></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># colors for a second variable: income per capita</span></span></span>
+<span class="r-in"><span><span class="va">income</span> <span class="op">&lt;-</span> <span class="va">state.x77</span><span class="op">[</span>, <span class="st">"Income"</span><span class="op">]</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="fu">plotTreemap</span><span class="op">(</span><span class="va">pop</span>, groups <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="va">state.region</span>, labels <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>  area   <span class="op">=</span> <span class="fu"><a href="findCol.html">findCol</a></span><span class="op">(</span><span class="va">income</span>, col <span class="op">=</span> <span class="fu"><a href="pal.html">pal</a></span><span class="op">(</span><span class="st">"steelblue-white"</span>, n <span class="op">=</span> <span class="fl">20</span><span class="op">)</span><span class="op">[</span><span class="fl">20</span><span class="op">:</span><span class="fl">1</span><span class="op">]</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>  labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>cex <span class="op">=</span> <span class="fl">0.7</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>  main   <span class="op">=</span> <span class="st">"Population (area) and income (color)"</span><span class="op">)</span></span></span>
+<span class="r-plt img"><img src="plotTreemap-5.png" alt="" width="700" height="433"></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># outlines only, adding text by means of the returned coordinates</span></span></span>
+<span class="r-in"><span><span class="va">z</span> <span class="op">&lt;-</span> <span class="fu">plotTreemap</span><span class="op">(</span><span class="va">x</span>, groups <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">1</span>, <span class="fl">1</span>, <span class="fl">2</span>, <span class="fl">2</span>, <span class="fl">2</span><span class="op">)</span>, area <span class="op">=</span> <span class="cn">FALSE</span>,</span></span>
+<span class="r-in"><span>                 labels <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="kw">for</span> <span class="op">(</span><span class="va">g</span> <span class="kw">in</span> <span class="va">z</span><span class="op">)</span></span></span>
+<span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/graphics/text.html" class="external-link">text</a></span><span class="op">(</span><span class="va">g</span><span class="op">$</span><span class="va">child</span>, labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">rownames</a></span><span class="op">(</span><span class="va">g</span><span class="op">$</span><span class="va">child</span><span class="op">)</span>, col <span class="op">=</span> <span class="st">"firebrick"</span>, font <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># highlight a rectangle</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/with.html" class="external-link">with</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="va">z</span><span class="op">[[</span><span class="st">"1"</span><span class="op">]</span><span class="op">]</span><span class="op">$</span><span class="va">rect</span>, <span class="va">id</span> <span class="op">==</span> <span class="st">"B"</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>     <span class="fu"><a href="https://rdrr.io/r/graphics/rect.html" class="external-link">rect</a></span><span class="op">(</span><span class="va">x0</span>, <span class="va">y0</span>, <span class="va">x1</span>, <span class="va">y1</span>, border <span class="op">=</span> <span class="st">"firebrick"</span>, lwd <span class="op">=</span> <span class="fl">3</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-plt img"><img src="plotTreemap-6.png" alt="" width="700" height="433"></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># A one-dimensional table, with the largest category highlighted</span></span></span>
+<span class="r-in"><span><span class="va">n</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">mtcars</span><span class="op">$</span><span class="va">cyl</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">plotTreemap</span><span class="op">(</span><span class="va">n</span>,</span></span>
+<span class="r-in"><span>            area <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html" class="external-link">ifelse</a></span><span class="op">(</span><span class="va">n</span> <span class="op">==</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="va">n</span><span class="op">)</span>, <span class="st">"#006D70"</span>, <span class="st">"#DCE9E7"</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>            labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span><span class="st">"%s cylinders\n%d cars"</span>, <span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">n</span><span class="op">)</span>, <span class="va">n</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>            stamp <span class="op">=</span> <span class="cn">FALSE</span>, main <span class="op">=</span> <span class="st">"Cars in mtcars by cylinder count"</span><span class="op">)</span></span></span>
+<span class="r-plt img"><img src="plotTreemap-7.png" alt="" width="700" height="433"></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Use the returned centres to label just the largest state in each region</span></span></span>
+<span class="r-in"><span><span class="va">pop</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/setNames.html" class="external-link">setNames</a></span><span class="op">(</span><span class="va">state.x77</span><span class="op">[</span>, <span class="st">"Population"</span><span class="op">]</span>, <span class="va">state.abb</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">top</span> <span class="op">&lt;-</span> <span class="va">pop</span> <span class="op">==</span> <span class="fu"><a href="https://rdrr.io/r/stats/ave.html" class="external-link">ave</a></span><span class="op">(</span><span class="va">pop</span>, <span class="va">state.region</span>, FUN <span class="op">=</span> <span class="va">max</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">share</span> <span class="op">&lt;-</span> <span class="va">pop</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/stats/ave.html" class="external-link">ave</a></span><span class="op">(</span><span class="va">pop</span>, <span class="va">state.region</span>, FUN <span class="op">=</span> <span class="va">sum</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">z</span> <span class="op">&lt;-</span> <span class="fu">plotTreemap</span><span class="op">(</span><span class="va">pop</span>, </span></span>
+<span class="r-in"><span>  groups <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>by <span class="op">=</span> <span class="va">state.region</span>, labels <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>  area <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html" class="external-link">ifelse</a></span><span class="op">(</span><span class="va">top</span>, <span class="st">"#134968"</span>, <span class="st">"#DAE7EE"</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>  labels <span class="op">=</span> <span class="cn">FALSE</span>, stamp <span class="op">=</span> <span class="cn">FALSE</span>, </span></span>
+<span class="r-in"><span>  main <span class="op">=</span> <span class="st">"Most populous state and its share of regional population, 1975"</span></span></span>
+<span class="r-in"><span><span class="op">)</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="kw">for</span> <span class="op">(</span><span class="va">region</span> <span class="kw">in</span> <span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">z</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span></span>
+<span class="r-in"><span>  <span class="va">xy</span> <span class="op">&lt;-</span> <span class="va">z</span><span class="op">[[</span><span class="va">region</span><span class="op">]</span><span class="op">]</span><span class="op">$</span><span class="va">child</span></span></span>
+<span class="r-in"><span>  <span class="va">id</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">rownames</a></span><span class="op">(</span><span class="va">xy</span><span class="op">)</span></span></span>
+<span class="r-in"><span>  <span class="va">i</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/which.min.html" class="external-link">which.max</a></span><span class="op">(</span><span class="va">pop</span><span class="op">[</span><span class="va">id</span><span class="op">]</span><span class="op">)</span></span></span>
+<span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/graphics/text.html" class="external-link">text</a></span><span class="op">(</span><span class="va">xy</span><span class="op">[</span><span class="va">i</span>, <span class="fl">1</span><span class="op">]</span>, <span class="va">xy</span><span class="op">[</span><span class="va">i</span>, <span class="fl">2</span><span class="op">]</span>,</span></span>
+<span class="r-in"><span>       <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span><span class="st">"%s\n%.0f%%"</span>, <span class="va">id</span><span class="op">[</span><span class="va">i</span><span class="op">]</span>, <span class="fl">100</span> <span class="op">*</span> <span class="va">share</span><span class="op">[</span><span class="va">id</span><span class="op">[</span><span class="va">i</span><span class="op">]</span><span class="op">]</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>       font <span class="op">=</span> <span class="fl">2</span>, col <span class="op">=</span> <span class="st">"white"</span>, cex <span class="op">=</span> <span class="fl">0.95</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="op">}</span></span></span>
+<span class="r-plt img"><img src="plotTreemap-8.png" alt="" width="700" height="433"></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Area shows passenger count. Darker tiles indicate higher survival.</span></span></span>
+<span class="r-in"><span><span class="co"># Pool children and adults and omit the crew.</span></span></span>
+<span class="r-in"><span><span class="va">tab</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/marginSums.html" class="external-link">margin.table</a></span><span class="op">(</span><span class="va">Titanic</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span>, <span class="fl">4</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">tab</span> <span class="op">&lt;-</span> <span class="va">tab</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"1st"</span>, <span class="st">"2nd"</span>, <span class="st">"3rd"</span><span class="op">)</span>, , <span class="op">]</span></span></span>
+<span class="r-in"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/marginSums.html" class="external-link">margin.table</a></span><span class="op">(</span><span class="va">tab</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">rate</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/vector.html" class="external-link">as.vector</a></span><span class="op">(</span><span class="va">tab</span><span class="op">[</span>, , <span class="st">"Yes"</span><span class="op">]</span><span class="op">)</span> <span class="op">/</span> <span class="va">d</span><span class="op">$</span><span class="va">Freq</span></span></span>
+<span class="r-in"><span><span class="va">cols</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/grDevices/colorRamp.html" class="external-link">colorRampPalette</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"#E8F4F0"</span>, <span class="st">"#52A69C"</span>, <span class="st">"#073952"</span><span class="op">)</span><span class="op">)</span><span class="op">(</span><span class="fl">100</span><span class="op">)</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="fu">plotTreemap</span><span class="op">(</span><span class="va">d</span><span class="op">$</span><span class="va">Freq</span>,</span></span>
+<span class="r-in"><span>            groups <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>by <span class="op">=</span> <span class="va">d</span><span class="op">$</span><span class="va">Class</span>, labels <span class="op">=</span> <span class="cn">FALSE</span>,</span></span>
+<span class="r-in"><span>                          area <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>border <span class="op">=</span> <span class="st">"white"</span>, lwd <span class="op">=</span> <span class="fl">6</span><span class="op">)</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>            area <span class="op">=</span> <span class="fu"><a href="findCol.html">findCol</a></span><span class="op">(</span><span class="va">rate</span>, col <span class="op">=</span> <span class="va">cols</span>, minX <span class="op">=</span> <span class="fl">0</span>, maxX <span class="op">=</span> <span class="fl">1</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>            labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>text <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span><span class="st">"%s / %s\nn = %d\n%.0f%%"</span>,</span></span>
+<span class="r-in"><span>                                         <span class="va">d</span><span class="op">$</span><span class="va">Class</span>, <span class="va">d</span><span class="op">$</span><span class="va">Sex</span>, <span class="va">d</span><span class="op">$</span><span class="va">Freq</span>, <span class="fl">100</span> <span class="op">*</span> <span class="va">rate</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>                          cex <span class="op">=</span> <span class="fl">0.67</span> <span class="op">+</span> <span class="fl">0.46</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">sqrt</a></span><span class="op">(</span><span class="va">d</span><span class="op">$</span><span class="va">Freq</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="va">d</span><span class="op">$</span><span class="va">Freq</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>            stamp <span class="op">=</span> <span class="cn">FALSE</span>, main <span class="op">=</span> <span class="st">"Titanic passengers  |  Area = count, darker = higher survival"</span><span class="op">)</span></span></span>
+<span class="r-plt img"><img src="plotTreemap-9.png" alt="" width="700" height="433"></span>
+<span class="r-in"><span></span></span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>

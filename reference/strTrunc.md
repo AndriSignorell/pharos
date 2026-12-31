@@ -32,7 +32,7 @@ strTrunc(x, maxLen = 20, ellipsis = "...", wordBound = FALSE)
 
   logical. Determines if the maximal length should be reduced to the
   next smaller word boundary and so words are not chopped. Default is
-  `FALSE`.
+  `FALSE`. Strings not exceeding `maxLen` are never changed.
 
 ## Value
 

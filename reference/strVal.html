@@ -15,7 +15,7 @@ The function supports integers, decimal numbers, and scientific notation."><meta
 
     <a class="navbar-brand me-2" href="../index.html">pharos</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.19</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.20</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -93,12 +93,14 @@ concatenated values per element.</p>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>The function detects numeric values including optional signs, decimal parts,
-and scientific notation (e.g., <code>"1.23e-4"</code>).</p>
+and scientific notation (e.g., <code>"1.23e-4"</code>). The integer part may be missing
+(<code>"-.5"</code>), unless the decimal separator directly follows a word or another
+separator: <code>"Art.5"</code> yields <code>"5"</code>. The decimals may be missing before an
+exponent (<code>"1.e-3"</code>).</p>
 <p>Whitespace between sign and number (e.g., <code>"- 2.5"</code>) is tolerated and
 removed before returning results.</p>
-<p>If <code>output = "numeric"</code> and the decimal separator <code>dec</code> differs
-from the current system setting (<code>getOption("OutDec")</code>), values are
-converted accordingly before coercion.</p>
+<p>If <code>output = "numeric"</code>, the values are coerced with <code>dec</code> as decimal
+separator, independent of <code>getOption("OutDec")</code>.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>

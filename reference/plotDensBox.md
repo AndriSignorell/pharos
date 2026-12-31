@@ -93,7 +93,8 @@ plotDensBox(
 - heights:
 
   numeric vector of length 2 specifying the relative heights of the
-  density plot (top) and boxplot (bottom).
+  density plot (top) and boxplot (bottom). Without effect if only one of
+  them is drawn, which then fills the whole figure.
 
 - col:
 

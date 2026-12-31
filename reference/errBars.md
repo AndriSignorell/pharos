@@ -136,6 +136,7 @@ errBars(
   from = 1:5 - 0.5,
   to = 1:5 + 0.5,
   pos = b,
+  horiz = FALSE,
   length = 0.15
 )
 
@@ -146,6 +147,7 @@ errBars(
   from = 1:5 - 0.5,
   to = 1:5 + 0.5,
   pos = b,
+  horiz = FALSE,
   points = TRUE
 )
 

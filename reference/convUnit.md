@@ -26,7 +26,8 @@ convUnit(x, from, to, prefix = NULL, units = NULL)
 - prefix:
 
   data frame of SI prefixes with columns `abbr` and `mult`. Defaults to
-  [Prefix](https://andrisignorell.github.io/pharos/reference/Prefix.md).
+  [Prefix](https://andrisignorell.github.io/pharos/reference/Prefix.md);
+  prefixes added to it are recognised.
 
 - units:
 

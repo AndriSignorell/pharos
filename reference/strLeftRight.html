@@ -17,7 +17,7 @@ this number of characters will be cut off from the other side."><meta property="
 
     <a class="navbar-brand me-2" href="../index.html">pharos</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.19</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.20</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -70,7 +70,8 @@ this number of characters will be cut off from the other side.</p>
 <dd><p>a positive or a negative integer, the number of characters to cut.
 If n is negative, this number of characters will be cut off from the right
 with <code>strLeft</code> and from the left with <code>strRight</code>. <br> n will be
-recycled.</p></dd>
+recycled. If there are fewer than <code>n</code> characters, the whole string is
+returned, resp. the empty string for negative <code>n</code>.</p></dd>
 
 </dl></div>
     <div class="section level2">

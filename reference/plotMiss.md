@@ -103,7 +103,7 @@ Other plot.special:
 
 ``` r
 
-plotMiss(airquality, main="Missing data (in orignal order)")
+plotMiss(airquality, main="Missing data (in original order)")
 
 plotMiss(airquality, main="Missing data (clustered)", cluster=TRUE)
 

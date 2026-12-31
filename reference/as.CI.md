@@ -82,10 +82,14 @@ Supported inputs are:
 
 - an array-like result from
   [`tapply()`](https://rdrr.io/r/base/tapply.html) in which every cell
-  contains `c(est, lci, uci)`; its dimensions are converted to grouping
-  variables
+  contains `c(est, lci, uci)`; its dimensions are converted to the
+  grouping variables `group1`, `group2`, ..., and empty cells to rows of
+  `NA`s
 
 - an existing `"CI"` object, which is returned unchanged
+
+Values, resp. matrix columns, that are completely named `est`, `lci` and
+`uci` are taken by name, all others by position.
 
 The standardized object can be passed directly to
 [`plotDot()`](https://andrisignorell.github.io/pharos/reference/plotDot.md)

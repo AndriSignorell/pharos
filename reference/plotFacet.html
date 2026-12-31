@@ -21,7 +21,7 @@ height, as the strip space is reserved separately in the layout."><meta property
 
     <a class="navbar-brand me-2" href="../index.html">pharos</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.19</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.20</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -209,9 +209,9 @@ in lines) and the common plot region size <code>plot_width_in</code>,
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>The available device area inside the outer margins is partitioned with
 <code><a href="https://rdrr.io/r/graphics/layout.html" class="external-link">layout()</a></code> such that all plot regions have exactly the same
-size in inches. The horizontal gap between two adjacent columns is
-<code>horiz</code> margin lines, the vertical gap between two adjacent rows is
-<code>vert</code> lines. Since margin lines have the same physical size in
+size in inches, also after the device has been resized. The horizontal gap
+between two adjacent columns is <code>horiz</code> margin lines, the vertical gap
+between two adjacent rows is <code>vert</code> lines. Since margin lines have the same physical size in
 both directions, <code>horiz == vert</code> yields visually equal gaps.</p>
     </div>
     <div class="section level2">
@@ -220,7 +220,9 @@ both directions, <code>horiz == vert</code> yields visually equal gaps.</p>
 
 <p>By default all panels share one coordinate system, and the axes are
 drawn on the outer panels only - the arrangement that makes small
-multiples comparable at a glance.</p>
+multiples comparable at a glance.
+If there are fewer samples than panels, the x-axis is drawn below the last
+panel of each column.</p>
 <p>Passing <code>xlim = "free"</code> - or a list of limits, for control over
 the individual panels - frees that dimension:
 every panel gets its own limits, and with them its own axis, because an

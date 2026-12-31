@@ -17,7 +17,7 @@ strPad(x, width = NULL, pad = " ", align = c("left", "right", "center"))
 
 - width:
 
-  resulting width of padded string. If x is a vector and width is left
+  minimum width of the padded string. If x is a vector and width is left
   to NULL, it will be set to the length of the largest string in x.
 
 - pad:
@@ -37,16 +37,18 @@ the string
 
 ## Details
 
-If a string x has more characters than width, it will be chopped on the
-length of width.
+Strings with more characters than `width` are returned unchanged, use
+[`strTrunc()`](https://andrisignorell.github.io/pharos/reference/strTrunc.md)
+or
+[`strLeft()`](https://andrisignorell.github.io/pharos/reference/strLeftRight.md)
+to shorten them. `NA`s remain `NA`.
 
 ## See also
 
-[`strAlign()`](https://andrisignorell.github.io/pharos/reference/strAlign.md),
-[`strTrunc()`](https://andrisignorell.github.io/pharos/reference/strTrunc.md)
-
 [string-overview](https://andrisignorell.github.io/pharos/reference/string-overview.md)
 for an overview of all string utilities in pharos.
+[`strAlign()`](https://andrisignorell.github.io/pharos/reference/strAlign.md),
+[`strTrunc()`](https://andrisignorell.github.io/pharos/reference/strTrunc.md)
 
 ## Examples
 

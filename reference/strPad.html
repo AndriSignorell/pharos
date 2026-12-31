@@ -15,7 +15,7 @@ length."><meta property="og:image" content="https://andrisignorell.github.io/pha
 
     <a class="navbar-brand me-2" href="../index.html">pharos</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.19</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.20</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -62,7 +62,7 @@ length.</p>
 
 
 <dt id="arg-width">width<a class="anchor" aria-label="anchor" href="#arg-width"></a></dt>
-<dd><p>resulting width of padded string. If x is a vector and width is
+<dd><p>minimum width of the padded string. If x is a vector and width is
 left to NULL, it will be set to the length of the largest string in x.</p></dd>
 
 
@@ -84,13 +84,13 @@ right side.</p></dd>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>If a string x has more characters than width, it will be chopped on the
-length of width.</p>
+    <p>Strings with more characters than <code>width</code> are returned unchanged, use
+<code><a href="strTrunc.html">strTrunc()</a></code> or <code><a href="strLeftRight.html">strLeft()</a></code> to shorten them. <code>NA</code>s remain <code>NA</code>.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
-    <div class="dont-index"><p><code><a href="strAlign.html">strAlign()</a></code>, <code><a href="strTrunc.html">strTrunc()</a></code></p>
-<p><a href="string-overview.html">string-overview</a> for an overview of all string utilities in pharos.</p></div>
+    <div class="dont-index"><p><a href="string-overview.html">string-overview</a> for an overview of all string utilities in pharos.
+<code><a href="strAlign.html">strAlign()</a></code>, <code><a href="strTrunc.html">strTrunc()</a></code></p></div>
     </div>
 
     <div class="section level2">

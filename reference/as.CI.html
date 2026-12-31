@@ -17,7 +17,7 @@ ambiguity between ordinary numeric data and confidence interval data."><meta pro
 
     <a class="navbar-brand me-2" href="../index.html">pharos</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.19</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.20</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -124,9 +124,12 @@ limits; their names can be specified with <code>estimate</code>,
 <code>c(est, lci, uci)</code></p></li>
 <li><p>an array-like result from <code><a href="https://rdrr.io/r/base/tapply.html" class="external-link">tapply()</a></code> in which every cell
 contains <code>c(est, lci, uci)</code>; its dimensions are converted to
-grouping variables</p></li>
+the grouping variables <code>group1</code>, <code>group2</code>, ..., and empty cells to rows
+of <code>NA</code>s</p></li>
 <li><p>an existing <code>"CI"</code> object, which is returned unchanged</p></li>
-</ul><p>The standardized object can be passed directly to <code><a href="plotDot.html">plotDot()</a></code> to
+</ul><p>Values, resp. matrix columns, that are completely named <code>est</code>, <code>lci</code> and
+<code>uci</code> are taken by name, all others by position.</p>
+<p>The standardized object can be passed directly to <code><a href="plotDot.html">plotDot()</a></code> to
 display the estimates and their confidence intervals. This is particularly
 useful for matrices, because a bare matrix supplied to <code><a href="plotDot.html">plotDot()</a></code> is
 interpreted as grouped estimates rather than as confidence interval data.</p>

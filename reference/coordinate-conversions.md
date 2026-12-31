@@ -42,7 +42,11 @@ sphToCart(r, theta, phi, up = TRUE)
 
 `polToCart()` returns a list of x and y coordinates of the points.  
 `cartToPol()` returns a list of r for the radius and theta for the
-angles of the given points.
+angles of the given points. The angles lie in `(-pi, pi]`, as returned
+by [`atan2()`](https://rdrr.io/r/base/Trig.html); at the origin the
+angle is 0.  
+`cartToSph()` returns a list of r, theta and phi, `sphToCart()` a list
+of x, y and z.
 
 ## Details
 
@@ -119,5 +123,17 @@ cartToSph(x=1, y=2, z=3)   # r=3.741657, theta=0.930274, phi=1.107149
 #> 
 #> $phi
 #> [1] 1.107149
+#> 
+
+# and back again
+do.call(sphToCart, cartToSph(x=1, y=2, z=3))
+#> $x
+#> [1] 1
+#> 
+#> $y
+#> [1] 2
+#> 
+#> $z
+#> [1] 3
 #> 
 ```

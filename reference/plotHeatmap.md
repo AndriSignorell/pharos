@@ -82,10 +82,11 @@ plotHeatmap(
 - col:
 
   optional vector of colors. Default is a hardcoded sequential
-  white-to-navy ramp (`pal("Blues", n = 100)`) - deliberately not
-  theme-driven: cell values here are sequential (one direction, no sign
-  change), unlike the active theme's categorical `palette` or diverging
-  `twin` pair, neither of which fits a heat scale.
+  white-to-steelblue ramp (`rev(pal("steelblue-white", n = 100))`) -
+  deliberately not theme-driven: cell values here are sequential (one
+  direction, no sign change), unlike the active theme's categorical
+  `palette` or diverging `twin` pair, neither of which fits a heat
+  scale.
 
 - border:
 

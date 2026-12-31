@@ -23,7 +23,7 @@ plot(
   cband = FALSE,
   trend = FALSE,
   showText = TRUE,
-  stamp = NULL,
+  stamp = .useTheme,
   ...
 )
 ```
@@ -71,7 +71,7 @@ plot(
 
 - col:
 
-  point colour.
+  point colour. `NULL` (default) uses `par("col")`.
 
 - grid:
 
@@ -99,7 +99,10 @@ plot(
 
 - stamp:
 
-  optional plot stamp.
+  controls the corner stamp. `.useTheme` (default) resolves to
+  `getTheme()$stamp`. `TRUE`/`FALSE`/`NULL`, a string, or a named list
+  for
+  [`stamp()`](https://andrisignorell.github.io/pharos/reference/stamp.md).
 
 - ...:
 

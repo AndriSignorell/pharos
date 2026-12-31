@@ -34,11 +34,11 @@ strDist(
 
 - mismatch:
 
-  numeric, distance value for a mismatch between symbols
+  non-negative number, distance value for a mismatch between symbols
 
 - gap:
 
-  numeric, distance value for inserting a gap
+  non-negative number, distance value for inserting a gap
 
 - ignoreCase:
 
@@ -65,21 +65,19 @@ matrix are computed and are saved as attributes `"ScoringMatrix"` and
 insertion of a gap in string `y` (1), match/mismatch (2), and insertion
 of a gap in string `x` (3).
 
-The edit distance is useful, but normalizing the distance to fall within
-the interval `[0,1]` is preferred because it is somewhat difficult to
-judge whether an LD of for example 4 suggests a high or low degree of
-similarity. The method `"normlevenshtein"` for normalizing the LD is
-sensitive to this scenario. In this implementation, the Levenshtein
-distance is transformed to fall in this interval as follows: \$\$lnd =
-1 - \frac{ld}{max(length(x), length(y))}\$\$
+The edit distance is useful, but it is somewhat difficult to judge
+whether a distance of for example 4 suggests a high or low degree of
+similarity. The method `"normlevenshtein"` therefore relates it to the
+largest distance possible for two strings of the given lengths:
+\$\$d\_{norm} = \frac{d}{d\_{max}}, \quad d\_{max} = \|m - n\| g +
+min(m, n) min(c, 2g)\$\$ where \\d\\ is the edit distance, \\m\\ and
+\\n\\ are the lengths of the strings, \\g\\ is the cost of a gap and
+\\c\\ the cost of a mismatch. With the default costs, \\d\_{max}\\ is
+the length of the longer string.
 
-where `ld` is the edit distance and `max(length(x), length(y))` denotes
-that we divide by the length of the larger of the two character strings.
-This normalization, referred to as the Levenshtein normalized distance
-(lnd), yields a statistic where 1 indicates perfect agreement between
-the two strings, and a 0 denotes imperfect agreement. The closer a value
-is to 1, the more certain we can be that the character strings are the
-same; the closer to 0, the less certain.
+The normalized distance lies between 0 for identical strings and 1 for
+strings that have nothing in common. `1 - d` gives the corresponding
+similarity.
 
 ## Note
 
@@ -160,4 +158,11 @@ attr(d, "TraceBackMatrix")
 strDist(x, y, method="hamming")
 #>             GACGGATTATG
 #> GATCGGAATAG           7
+
+## Levenshtein distance relative to its maximum, and the similarity
+d <- strDist(x, y, method="normlevenshtein")
+as.numeric(d)
+#> [1] 0.2727273
+1 - as.numeric(d)
+#> [1] 0.7272727
 ```

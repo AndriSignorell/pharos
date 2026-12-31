@@ -13,7 +13,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">pharos</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.19</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.20</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -44,7 +44,9 @@
 <h2 class="pkg-version" data-toc-text="development version" id="pharos-development-version">pharos (development version)<a class="anchor" aria-label="anchor" href="#pharos-development-version"></a></h2>
 <div class="section level3">
 <h3 id="breaking-changes-development-version">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-development-version"></a></h3>
-<ul><li>The plot functions that now take <code>xax</code>/<code>yax</code> draw their axes themselves. Passing <code>xaxt</code> or <code>yaxt</code> through <code>...</code> therefore fails with “formal argument matched by multiple actual arguments”; use <code>xax = FALSE</code> or <code>yax = FALSE</code> instead. In <code><a href="../reference/plotLines.html">plotLines()</a></code>, <code>yax</code> was previously passed on as <code>yaxt</code>; <code>yax = "n"</code> is now read as a label format.</li>
+<ul><li>
+<code>strDist(method = "normlevenshtein")</code> returns a distance, as the other methods and its class <code>"dist"</code> suggest: 0 for identical strings and 1 for strings that have nothing in common. It used to return the similarity, now obtained by <code>1 - strDist(...)</code>. The distance is related to the largest one possible, so that it lies between 0 and 1 for all costs.</li>
+<li>The plot functions that now take <code>xax</code>/<code>yax</code> draw their axes themselves. Passing <code>xaxt</code> or <code>yaxt</code> through <code>...</code> therefore fails with “formal argument matched by multiple actual arguments”; use <code>xax = FALSE</code> or <code>yax = FALSE</code> instead. In <code><a href="../reference/plotLines.html">plotLines()</a></code>, <code>yax</code> was previously passed on as <code>yaxt</code>; <code>yax = "n"</code> is now read as a label format.</li>
 <li>
 <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> for <code>Desc.table</code> and <code>Desc.qn</code> objects loses the argument <code>verbose</code>, which never had an effect.</li>
 </ul></div>
@@ -53,6 +55,9 @@
 <ul><li><p><code><a href="../reference/fm.html">fm()</a></code> gains <code>sigDigits</code>, the number of significant digits as an alternative to the fixed <code>digits</code>: every value is rounded to that many significant digits and keeps its trailing zeros (<code>fm(c(0.012345, 1, 32363), sigDigits = 2)</code> gives <code>"0.012"</code>, <code>"1.0"</code>, <code>"32000"</code>). It works for plain numbers, <code>fmt = "%"</code> and <code>fmt = "e"</code>, in all methods of <code><a href="../reference/fm.html">fm()</a></code> and in <code><a href="../reference/style.html">style()</a></code>; it cannot be combined with <code>digits</code>. In a call with a Style, <code>digits</code> replaces the Style’s <code>sigDigits</code> and vice versa. The argument comes last, before <code>...</code>, so that positional calls of <code><a href="../reference/fm.html">fm()</a></code> keep their meaning.</p></li>
 <li><p><code>fmCI(sigDigits = )</code> rounds the estimate and its bounds to one decimal position, set by the estimate: <code>fmCI(c(15.7, 3.2, 72), sigDigits = 2)</code> gives <code>"16 [3, 72]"</code>. The position is counted on the percentage scale with <code>fmt = "%"</code> (<code>"16% [12%, 20%]"</code>), and in scientific notation each mantissa gets the decimals that reach it (<code>"1.6e+08 [1.2e+08, 2.0e+08]"</code>). Whether a value is shown in scientific notation is decided for each value, as in <code><a href="../reference/fm.html">fm()</a></code> (<code>fmCI(c(950, 820, 1230), sigDigits = 2, sci = 3)</code> gives <code>"950 [820, 1.23e+03]"</code>). A Style in <code>fmt</code> (<code>style(fmt = "%")</code>, also with its own <code>sigDigits</code>) is treated like the direct arguments.</p></li>
 <li><p><code>Units</code>, the conversion factors used by <code><a href="../reference/convUnit.html">convUnit()</a></code>, is exported and documented alongside <code>Prefix</code>, so that the available units can be looked up and extended (<code>convUnit(..., units = )</code>).</p></li>
+<li><p><code><a href="../reference/plotTreemap.html">plotTreemap()</a></code> takes its default colors from the theme palette instead of <code><a href="https://rdrr.io/r/grDevices/palettes.html" class="external-link">rainbow()</a></code>: one for each rectangle, or one for each group, shaded by size. Labels are black or white, whichever contrasts better, group names shine through beneath them, and borders are white. One-dimensional tables are accepted, <code>NA</code>s and zeros left out.</p></li>
+<li><p><code><a href="../reference/plotTreemap.html">plotTreemap()</a></code> returns the coordinates and values of the rectangles as well (element <code>rect</code> of each group).</p></li>
+<li><p><code>Prefix</code> contains the SI prefixes of 2022: quetta, ronna, ronto and quecto. They are recognised by <code><a href="../reference/convUnit.html">convUnit()</a></code> and used by <code>fm(fmt = "engabb")</code>.</p></li>
 <li><p>Axis specification <code>xax</code>/<code>yax</code> throughout: <code><a href="../reference/plotLines.html">plotLines()</a></code>, <code><a href="../reference/plotArea.html">plotArea()</a></code>, <code><a href="../reference/plotXY.html">plotXY()</a></code>, <code><a href="../reference/plotBox.html">plotBox()</a></code>, <code><a href="../reference/plotViolin.html">plotViolin()</a></code>, <code><a href="../reference/plotDensBox.html">plotDensBox()</a></code>, <code><a href="../reference/plotECDF.html">plotECDF()</a></code>, <code><a href="../reference/plotLift.html">plotLift()</a></code>, <code><a href="../reference/plotMiss.html">plotMiss()</a></code>, <code><a href="../reference/plotRidge.html">plotRidge()</a></code>, <code><a href="../reference/plotFacet.html">plotFacet()</a></code>, <code><a href="../reference/plot.BlandAltman.html">plot.BlandAltman()</a></code>, <code><a href="../reference/plot.lc.html">plot.Lc()</a></code>, <code><a href="../reference/plotBag.html">plotBag()</a></code>, <code><a href="../reference/plotBubble.html">plotBubble()</a></code>, <code><a href="../reference/plotDens.html">plotDens()</a></code>, <code><a href="../reference/plotFun.html">plotFun()</a></code>, <code><a href="../reference/plotHexbin.html">plotHexbin()</a></code> and <code><a href="../reference/plotQQ.html">plotQQ()</a></code>, in line with <code><a href="../reference/plotBar.html">plotBar()</a></code>, <code><a href="../reference/plotDot.html">plotDot()</a></code> and <code><a href="../reference/plotPyramid.html">plotPyramid()</a></code>. <code>NULL</code> draws the default axis, <code>FALSE</code> suppresses it, a string is a label format (<code>yax = "%"</code>), and a list may mix arguments for <code><a href="../reference/fm.html">fm()</a></code> and <code><a href="https://rdrr.io/r/graphics/axis.html" class="external-link">axis()</a></code> (<code>yax = list(fmt = "%", digits = 0, las = 1)</code>). An <code>at</code> in the list sets the tick positions.</p></li>
 <li><p>Date axes: for a <code>Date</code> or <code>POSIXct</code> x, ticks fall on calendar boundaries and can be labelled with the date patterns of <code><a href="../reference/fm.html">fm()</a></code> (<code>xax = "yyyy"</code>).</p></li>
 <li><p><code><a href="../reference/outDir.html">outDir()</a></code> returns the output directory set by the option <code>pharos.outDir</code>, or a path within it, e.g. <code>exportPlot(file = outDir("Figure 1"))</code>. Absolute paths, <code>..</code> components and missing subdirectories are rejected.</p></li>
@@ -62,7 +67,69 @@
 <ul><li>
 <code><a href="../reference/plotFreqDist.html">plotFreqDist()</a></code> without the histogram left the lower part of the figure empty and cut off the ECDF, as the layout kept a row for the suppressed panel. The panels drawn now share the whole height, and <code>heights</code> refers to them. Suppressing all panels is an error.</li>
 <li>
+<code><a href="../reference/plotFacet.html">plotFacet()</a></code>: after resizing the device, the panels carrying an axis were smaller than the others and the strips were squeezed. Plot regions now remain equal and strips keep their height. In layouts of up to 2 x 2 panels, the first panel had longer ticks than the others.</li>
+<li>
+<code><a href="../reference/coordinate-conversions.html">sphToCart()</a></code> returned x as y coordinate. <code><a href="../reference/coordinate-conversions.html">cartToPol()</a></code> failed for <code>NA</code>s and returned <code>NaN</code> at the origin, which passed on to <code><a href="../reference/coordinate-conversions.html">cartToSph()</a></code>. It is now based on <code><a href="https://rdrr.io/r/base/Trig.html" class="external-link">atan2()</a></code>, so that angles in the third quadrant are negative (-3/4 pi instead of 5/4 pi).</li>
+<li>
+<code><a href="../reference/plotTreemap.html">plotTreemap()</a></code> failed for groups without any positive value, for an empty group name and for a category <code>NA</code>, which is labelled <code>&lt;NA&gt;</code>.</li>
+<li>
+<code><a href="../reference/plotFacet.html">plotFacet()</a></code> with fewer samples than panels draws the x-axis below the last panel of each column, no longer in the last row only.</li>
+<li>
+<code><a href="../reference/strDist.html">strDist()</a></code> rejects negative and non-finite costs.</li>
+<li>
+<code><a href="../reference/strVal.html">strVal()</a></code> read <code>"1.e-3"</code> as 1 and -3.</li>
+<li>
+<code><a href="../reference/as.CI.html">as.CI()</a></code> takes values completely named <code>est</code>, <code>lci</code> and <code>uci</code> by name; in a different order, limits and estimates were interchanged.</li>
+<li>
+<code><a href="../reference/coordinate-conversions.html">cartToPol()</a></code> no longer overflows or underflows for extreme coordinates.</li>
+<li>
+<code><a href="../reference/strPad.html">strPad()</a></code> rejects an empty <code>pad</code>. The documentation claimed that longer strings are cut off; <code>width</code> is the minimum width.</li>
+<li>
+<code><a href="../reference/strDist.html">strDist()</a></code> returned wrong, even negative Levenshtein distances for <code>gap != 1</code>, and treated the empty string as one symbol.</li>
+<li>
+<code><a href="../reference/plotCatDist.html">plotCatDist()</a></code> numbered the categories of an unnamed frequency vector after sorting, so that they were labelled by rank instead of position. A category <code>NA</code> caused an error.</li>
+<li>
+<code><a href="../reference/strVal.html">strVal()</a></code> read <code>"-.5"</code> as 5, returned <code>NA</code> for decimals if <code>getOption("OutDec")</code> was not a point, and kept tabs between sign and number.</li>
+<li>
+<code><a href="../reference/as.CI.html">as.CI()</a></code> dropped the grouping variables beyond the third one in results of <code><a href="https://rdrr.io/r/base/tapply.html" class="external-link">tapply()</a></code>, and failed for empty cells, which now yield rows of <code>NA</code>s.</li>
+<li>
+<code><a href="../reference/strLeftRight.html">strLeft()</a></code> and <code><a href="../reference/strLeftRight.html">strRight()</a></code> returned wrong parts if <code>n</code> exceeded the length of the string.</li>
+<li>
+<code><a href="../reference/strExtractBetween.html">strExtractBetween()</a></code> failed for delimiters with alternations or capture groups.</li>
+<li>
+<code><a href="../reference/strSplit.html">strSplit()</a></code> did not work with its default <code>split = ""</code>; it now splits into characters.</li>
+<li>
+<code>strTrunc(wordBound = TRUE)</code> changed strings that were short enough, and returned <code>NA</code> for strings without a word boundary.</li>
+<li>
+<code><a href="../reference/plotQQ.html">plotQQ()</a></code> with a single value, <code>plotMiss(cluster = TRUE)</code> with a single observation and <code><a href="../reference/plotPropCI.html">plotPropCI()</a></code> with an empty row no longer fail.</li>
+<li>
+<code><a href="../reference/plotTreemap.html">plotTreemap()</a></code> assigned vectors of label colors and sizes to the wrong rectangles, and texts and colors of groups to the wrong groups, if these were not sorted by size; vectors for <code>border</code> and <code>lwd</code> were ignored beyond the first value. Duplicated names caused an error.</li>
+<li>
+<code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> of a <code>BlandAltman</code> object drew no points unless <code>col</code> was given. The labels are placed above their lines, and <code>stamp</code> works as in the other plots.</li>
+<li>
+<code><a href="../reference/plotHeatmap.html">plotHeatmap()</a></code> drew high values light and low values dark, contrary to the documentation. Values are printed in black or white, whichever contrasts better, as in <code><a href="../reference/plotMosaic.html">plotMosaic()</a></code>.</li>
+<li>
+<code><a href="../reference/plotDensBox.html">plotDensBox()</a></code> with <code>box = FALSE</code> or <code>dens = FALSE</code> left half of the figure empty, with the axis in the middle of the density plot.</li>
+<li>
+<code><a href="../reference/strAbbr.html">strAbbr()</a></code> looped endlessly for duplicated strings, which now share their abbreviation. <code><a href="../reference/strAbbr.html">strAbbr()</a></code> and <code><a href="../reference/strPad.html">strPad()</a></code> failed for <code>NA</code>s.</li>
+<li>
+<code><a href="../reference/barText.html">barText()</a></code> mixed up vectors of colors for bars drawn beside each other.</li>
+<li>
+<code><a href="../reference/boxedText.html">boxedText()</a></code> clipped the text, but not its box, at the plot region, also in <code><a href="../reference/barText.html">barText()</a></code> and <code><a href="../reference/plotBar.html">plotBar()</a></code>; with <code>pos</code>, the box stayed behind.</li>
+<li>
+<code><a href="../reference/lineToUser.html">lineToUser()</a></code>, <code><a href="../reference/titleRect.html">titleRect()</a></code>, <code><a href="../reference/abcCoords.html">abcCoords()</a></code> and <code>axisBreak(style = "gap")</code> returned or used wrong positions on logarithmic axes.</li>
+<li>
+<code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> of a <code>Desc.qn</code> object drew two legends for the densities.</li>
+<li>
+<code>plotFreqDist(hist = list(xaxt = "s"))</code> drew the axis over the boxplot.</li>
+<li>
+<code><a href="../reference/plotProbDist.html">plotProbDist()</a></code> without <code>xlim</code> drew the range from 0 to 1, now the range of <code>breaks</code>.</li>
+<li>
+<code><a href="../reference/plotDens2D.html">plotDens2D()</a></code> and <code><a href="../reference/plotTimeSeries.html">plotTimeSeries()</a></code> accept missing values, <code><a href="../reference/binaryTree.html">plotBinaryTree()</a></code> a single value, <code><a href="../reference/findCol.html">findCol()</a></code> an empty vector, and <code><a href="../reference/plotXY.html">plotXY()</a></code> too few points for a loess curve, which is left out with a warning.</li>
+<li>
 <code><a href="../reference/convUnit.html">convUnit()</a></code> never returned for energy units (<code>convUnit(1, "Wh", "J")</code>), as the path search did not stop once all reachable units were visited, and rejected prefixed derived units (<code>"kN"</code>, <code>"kJ"</code>, <code>"hPa"</code>, <code>"MW"</code>) as not dimensionally compatible.</li>
+<li>
+<code><a href="../reference/convUnit.html">convUnit()</a></code> ignored prefixes added by the user (<code>convUnit(..., prefix = )</code>), as the admissible symbols were hard coded.</li>
 <li>Several factors used by <code><a href="../reference/convUnit.html">convUnit()</a></code> were wrong or rounded: the yard is 0.9144 m (was 0.914), the ton of oil equivalent 41.868 GJ as defined by the IEA (was 35 GJ), and the remaining ones now carry their exact definitions. Conversions among non-reference units are calculated from these, so 1 yd is exactly 3 ft and 1 gal exactly 128 fl oz.</li>
 <li>
 <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> of a one-dimensional <code>Desc.table</code> failed with “‘length.out’ must be a finite number”; it now draws <code><a href="../reference/plotCatDist.html">plotCatDist()</a></code>.</li>
